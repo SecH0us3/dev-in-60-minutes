@@ -7,7 +7,7 @@ import { CertificateGenerator } from './components/certificate.js';
 class App {
   constructor() {
     this.currentStep = 'landing';
-    this.currentLang = localStorage.getItem('dev_course_lang') || 'ru';
+    this.currentLang = this.detectInitialLanguage();
 
     const initialAI = getAIAssistants(this.currentLang)[0];
     this.userData = {
@@ -18,6 +18,36 @@ class App {
     };
 
     this.init();
+  }
+
+  getSupportedLang(code) {
+    if (!code) return null;
+    const clean = code.toLowerCase().trim().replace('#', '').replace('lang=', '');
+    const shortCode = clean.split('-')[0];
+    const supported = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt'];
+    return supported.includes(shortCode) ? shortCode : null;
+  }
+
+  detectInitialLanguage() {
+    // 1. Check URL Hash (e.g. #lang=en or #en)
+    const hash = window.location.hash;
+    const validHashLang = this.getSupportedLang(hash);
+    if (validHashLang) return validHashLang;
+
+    // 2. Check localStorage
+    const saved = localStorage.getItem('dev_course_lang');
+    const validSaved = this.getSupportedLang(saved);
+    if (validSaved) return validSaved;
+
+    // 3. Detect from Browser Settings (navigator.languages or navigator.language)
+    const browserLangs = navigator.languages || [navigator.language || 'ru'];
+    for (const bLang of browserLangs) {
+      const validBrowser = this.getSupportedLang(bLang);
+      if (validBrowser) return validBrowser;
+    }
+
+    // 4. Default Fallback
+    return 'ru';
   }
 
   init() {
@@ -45,7 +75,17 @@ class App {
 
     this.attachLandingEvents();
     this.startGraduateCounter();
-    this.applyLanguage();
+
+    // Listen for hash changes in URL
+    window.addEventListener('hashchange', () => {
+      const newHashLang = this.getSupportedLang(window.location.hash);
+      if (newHashLang && newHashLang !== this.currentLang) {
+        this.setLanguage(newHashLang, false);
+      }
+    });
+
+    // Apply language and ensure URL hash reflects current choice
+    this.setLanguage(this.currentLang, true);
   }
 
   getLangFlag(lang) {
@@ -148,12 +188,22 @@ class App {
     this.updateGraduateCounterText();
   }
 
-  toggleLanguage() {
-    const langOrder = ['ru', 'en', 'es', 'zh'];
-    const nextIdx = (langOrder.indexOf(this.currentLang) + 1) % langOrder.length;
-    this.currentLang = langOrder[nextIdx];
-    localStorage.setItem('dev_course_lang', this.currentLang);
+  setLanguage(lang, updateHash = true) {
+    const validLang = this.getSupportedLang(lang) || 'ru';
+    this.currentLang = validLang;
+    localStorage.setItem('dev_course_lang', validLang);
+
+    if (updateHash) {
+      history.replaceState(null, '', `#lang=${validLang}`);
+    }
+
     this.applyLanguage();
+  }
+
+  toggleLanguage() {
+    const langOrder = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt'];
+    const nextIdx = (langOrder.indexOf(this.currentLang) + 1) % langOrder.length;
+    this.setLanguage(langOrder[nextIdx], true);
   }
 
   renderLandingTestimonials() {
@@ -204,7 +254,7 @@ class App {
           e.stopPropagation();
           const targetLang = btn.dataset.lang;
           if (targetLang) {
-            this.setLanguage(targetLang);
+            this.setLanguage(targetLang, true);
           }
           dropdownMenu.classList.add('hidden');
           if (chevron) chevron.classList.remove('rotate-180');
@@ -230,12 +280,6 @@ class App {
         if (preview) preview.scrollIntoView({ behavior: 'smooth' });
       });
     }
-  }
-
-  setLanguage(lang) {
-    this.currentLang = lang;
-    localStorage.setItem('dev_course_lang', this.currentLang);
-    this.applyLanguage();
   }
 
   showStep(stepId) {
