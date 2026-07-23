@@ -57,7 +57,7 @@ export class PathfinderWizard {
 
         <!-- Step 2: Interactive Skill Checkboxes -->
         <div class="space-y-6 pt-4">
-          <h3 class="text-lg font-bold text-white">2. Отметьте изученные технологии (каждый клик ускоряет выпуск)</h3>
+          <h3 class="text-lg font-bold text-white">2. Отметьте технологии для изучения (каждый клик приближает выпуск)</h3>
           
           <!-- Languages -->
           <div class="space-y-3">
@@ -101,8 +101,8 @@ export class PathfinderWizard {
               <span class="text-xs font-normal text-[#4edea3] bg-[#10b981]/20 px-2 py-0.5 rounded border border-[#10b981]/30">+100% Boost</span>
             </div>
           </div>
-          <button id="finish-wizard-btn" class="w-full sm:w-auto bg-[#4edea3] text-[#003824] px-8 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-[0_0_20px_rgba(78,222,163,0.4)]">
-            Сдать экстерн-экзамен за 1 минуту ➔
+          <button id="finish-wizard-btn" class="w-full sm:w-auto bg-[#4edea3] text-[#003824] px-10 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-[0_0_20px_rgba(78,222,163,0.4)]">
+            Продолжить ➔
           </button>
         </div>
       </div>

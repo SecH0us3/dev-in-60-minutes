@@ -68,10 +68,12 @@ class App {
     const navBtn = document.getElementById('nav-cta-btn');
     const heroBtn = document.getElementById('start-course-btn');
     const demoBtn = document.getElementById('scroll-demo-btn');
+    const videoCard = document.getElementById('video-preview-card');
     const logo = document.getElementById('brand-logo');
 
     if (navBtn) navBtn.addEventListener('click', () => this.showStep('wizard'));
     if (heroBtn) heroBtn.addEventListener('click', () => this.showStep('wizard'));
+    if (videoCard) videoCard.addEventListener('click', () => this.showStep('wizard'));
     if (logo) logo.addEventListener('click', () => this.showStep('landing'));
 
     if (demoBtn) {
