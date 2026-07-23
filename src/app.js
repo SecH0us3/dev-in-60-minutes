@@ -170,14 +170,48 @@ class App {
   }
 
   attachLandingEvents() {
-    const langBtn = document.getElementById('lang-toggle-btn');
+    const dropdownBtn = document.getElementById('lang-dropdown-btn');
+    const dropdownMenu = document.getElementById('lang-dropdown-menu');
+    const chevron = document.getElementById('lang-chevron');
     const navBtn = document.getElementById('nav-cta-btn');
     const heroBtn = document.getElementById('start-course-btn');
     const demoBtn = document.getElementById('scroll-demo-btn');
     const videoCard = document.getElementById('video-preview-card');
     const logo = document.getElementById('brand-logo');
 
-    if (langBtn) langBtn.addEventListener('click', () => this.toggleLanguage());
+    if (dropdownBtn && dropdownMenu) {
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          dropdownMenu.classList.remove('hidden');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          dropdownMenu.classList.add('hidden');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      });
+
+      document.querySelectorAll('.lang-option-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetLang = btn.dataset.lang;
+          if (targetLang) {
+            this.setLanguage(targetLang);
+          }
+          dropdownMenu.classList.add('hidden');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      });
+
+      document.addEventListener('click', () => {
+        if (dropdownMenu && !dropdownMenu.classList.contains('hidden')) {
+          dropdownMenu.classList.add('hidden');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      });
+    }
+
     if (navBtn) navBtn.addEventListener('click', () => this.showStep('wizard'));
     if (heroBtn) heroBtn.addEventListener('click', () => this.showStep('wizard'));
     if (videoCard) videoCard.addEventListener('click', () => this.showStep('wizard'));
@@ -189,6 +223,12 @@ class App {
         if (preview) preview.scrollIntoView({ behavior: 'smooth' });
       });
     }
+  }
+
+  setLanguage(lang) {
+    this.currentLang = lang;
+    localStorage.setItem('dev_course_lang', this.currentLang);
+    this.applyLanguage();
   }
 
   showStep(stepId) {
