@@ -18,7 +18,7 @@ export class CertificateGenerator {
           <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs font-black uppercase tracking-widest">
             🎉 ПОЗДРАВЛЯЕМ! КУРС 60 МИНУТ УСПЕШНО ЗАВЕРШЁН!
           </div>
-          <h2 class="text-3xl sm:text-5xl font-black text-[#0f172a]">Вы — Senior Staff Lead Architect!</h2>
+          <h2 class="text-3xl sm:text-5xl font-black text-[#0f172a]">Вы — Senior Staff Lead ${this.userData?.specTitle || 'Architect'}!</h2>
           <p class="text-sm sm:text-base font-bold text-blue-600">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
           <p class="text-sm text-[#64748b] max-w-lg mx-auto pt-1 font-medium">
             Официальный междугородний сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
@@ -234,9 +234,10 @@ export class CertificateGenerator {
     ctx.font = '600 32px Inter, sans-serif';
     ctx.fillText('HAVING SUCCESSFULLY DEMONSTRATED MASTER KNOWLEDGE AS A', width / 2, 545);
 
+    const cleanSpecTitle = specTitle ? specTitle.toUpperCase() : 'FULLSTACK ARCHITECT';
     ctx.fillStyle = '#059669';
-    ctx.font = '900 56px Inter, sans-serif';
-    ctx.fillText(`SENIOR STAFF LEAD ${specTitle.toUpperCase()} ARCHITECT`, width / 2, 625);
+    ctx.font = '900 52px Inter, sans-serif';
+    ctx.fillText(`SENIOR STAFF LEAD ${cleanSpecTitle}`, width / 2, 625);
 
     ctx.fillStyle = '#64748b';
     ctx.font = '500 24px Inter, sans-serif';
