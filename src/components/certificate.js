@@ -75,11 +75,35 @@ export class CertificateGenerator {
     `;
 
     this.attachEvents();
-    this.drawCanvas();
+    this.triggerSignatureAnimation();
     this.triggerConfetti();
   }
 
-  drawCanvas() {
+  triggerSignatureAnimation() {
+    if (this.animFrameId) cancelAnimationFrame(this.animFrameId);
+
+    let startTime = null;
+    const duration = 1400; // 1.4 seconds smooth fountain pen drawing
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(1, elapsed / duration);
+
+      // Ease-out cubic curve
+      const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+      this.drawCanvas(easeProgress);
+
+      if (progress < 1) {
+        this.animFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    this.animFrameId = requestAnimationFrame(animate);
+  }
+
+  drawCanvas(sigProgress = 1) {
     const canvas = this.container.querySelector('#certificate-canvas');
     if (!canvas) return;
 
@@ -238,14 +262,6 @@ export class CertificateGenerator {
     ctx.fillRect(width / 2 - 300, 480, 600, 4);
 
     // 7. Seniority Qualification Title & Multiline Roles
-    const rawRoles = (this.userData.specTitlesList && this.userData.specTitlesList.length > 0)
-      ? this.userData.specTitlesList
-      : (specTitle ? specTitle.split(' & ') : ['Fullstack Architect']);
-
-    const roleLineHeight = 56;
-    const rolesCount = rawRoles.length;
-    const rolesBoxHeight = rolesCount * roleLineHeight;
-
     const rolesStartY = 625;
 
     ctx.fillStyle = '#1e293b';
@@ -301,7 +317,7 @@ export class CertificateGenerator {
     // 10. Official Signatures & Verification Stamp Section
     const footerY = height - 160;
 
-    // Left Signature Block
+    // Left Signature Base Line
     ctx.textAlign = 'center';
     ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 2;
@@ -310,14 +326,17 @@ export class CertificateGenerator {
     ctx.lineTo(550, footerY);
     ctx.stroke();
 
-    // Cursive Canvas Signature Line 1
+    // Animated Cursive Signature 1 (Emerald Fountain Pen)
+    ctx.save();
     ctx.strokeStyle = '#059669';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([sigProgress * 450, 450]);
     ctx.beginPath();
     ctx.moveTo(270, footerY - 25);
     ctx.bezierCurveTo(340, footerY - 60, 390, footerY + 10, 470, footerY - 35);
     ctx.bezierCurveTo(500, footerY - 50, 520, footerY - 15, 540, footerY - 30);
     ctx.stroke();
+    ctx.restore();
 
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
@@ -326,7 +345,7 @@ export class CertificateGenerator {
     ctx.font = '18px Inter, sans-serif';
     ctx.fillText('Head of AI Engineering', 400, footerY + 58);
 
-    // Right Signature Block
+    // Right Signature Base Line
     ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -334,14 +353,17 @@ export class CertificateGenerator {
     ctx.lineTo(width - 250, footerY);
     ctx.stroke();
 
-    // Cursive Canvas Signature Line 2
+    // Animated Cursive Signature 2 (Gold Fountain Pen)
+    ctx.save();
     ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([sigProgress * 450, 450]);
     ctx.beginPath();
     ctx.moveTo(width - 530, footerY - 30);
     ctx.bezierCurveTo(width - 460, footerY - 5, width - 400, footerY - 55, width - 330, footerY - 20);
     ctx.bezierCurveTo(width - 300, footerY - 45, width - 270, footerY - 10, width - 260, footerY - 35);
     ctx.stroke();
+    ctx.restore();
 
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
@@ -422,7 +444,7 @@ export class CertificateGenerator {
     if (updateBtn && input) {
       updateBtn.addEventListener('click', () => {
         this.userName = input.value.trim() || 'Senior Developer';
-        this.drawCanvas();
+        this.triggerSignatureAnimation();
       });
     }
 
