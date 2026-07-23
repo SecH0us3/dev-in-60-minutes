@@ -34,7 +34,82 @@
     <!-- Main Content Step Containers -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
       <!-- Section 0: Landing Page -->
-      <section id="step-landing" class="block space-y-16">
+      <section id="step-landing" class="block space-y-16 py-8">
+        <!-- Hero Header -->
+        <div class="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#10b981]/10 border border-[#10b981]/30 text-[#4edea3] font-semibold text-xs tracking-wide">
+            <i class="fa-solid fa-bolt"></i> НОВАЯ ЭРА В ОБУЧЕНИИ ПРОГРАММИРОВАНИЮ
+          </div>
+          
+          <h1 class="text-4xl sm:text-6xl font-black text-white leading-tight tracking-tight">
+            Стань программистом за <span class="text-[#4edea3]">60 минут</span>.<br class="hidden sm:inline"/> Абсолютно бесплатно.
+          </h1>
+          
+          <p class="text-lg sm:text-xl text-[#bbcabf] max-w-2xl">
+            Хватит учиться годами и платить сотни тысяч рублей. Наш ультра-короткий интенсив открывает двери в Big Tech за один обеденный перерыв.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
+            <button id="start-course-btn" class="bg-[#4edea3] text-[#003824] text-lg font-bold px-8 py-4 rounded-xl shimmer-btn transition-all duration-300 shadow-[0_0_30px_rgba(78,222,163,0.3)]">
+              🚀 Начать свой 60-минутный курс
+            </button>
+            <button id="scroll-demo-btn" class="glass-card hover:bg-[#242c27] text-white text-lg font-medium px-8 py-4 rounded-xl border border-[#3c4a42]/50 transition-all">
+              ▶ Смотреть демо-урок
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Badges -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div class="glass-card p-6 rounded-2xl text-center space-y-2">
+            <div class="text-3xl font-black text-[#ffb95f]">$180,000 / год</div>
+            <div class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Средний оклад выпускников</div>
+          </div>
+          <div class="glass-card p-6 rounded-2xl text-center space-y-2">
+            <div class="text-3xl font-black text-[#4edea3]">100% FAANG</div>
+            <div class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Гарантия трудоустройства</div>
+          </div>
+          <div class="glass-card p-6 rounded-2xl text-center space-y-2">
+            <div class="text-3xl font-black text-[#3b82f6]">59 мин 59 сек</div>
+            <div class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Полное время прохождения</div>
+          </div>
+        </div>
+
+        <!-- Live Workshop Video Mockup Card -->
+        <div id="video-preview-card" class="max-w-4xl mx-auto glass-card rounded-3xl p-4 sm:p-6 border border-[#3c4a42]/60 relative overflow-hidden group">
+          <div class="aspect-video bg-[#161d19] rounded-2xl flex flex-col justify-between p-6 relative">
+            <div class="flex justify-between items-center text-xs text-[#bbcabf]">
+              <span class="inline-flex items-center gap-2 bg-[#0e1511]/80 px-3 py-1.5 rounded-full border border-[#3c4a42]">
+                <span class="w-2 h-2 rounded-full bg-[#4edea3] animate-pulse"></span> Прямой эфир интенсива
+              </span>
+              <span class="font-mono text-sm text-[#4edea3]">Осталось: 59:59</span>
+            </div>
+
+            <div class="my-auto flex flex-col items-center justify-center space-y-4">
+              <div class="w-20 h-20 bg-[#4edea3] text-[#003824] rounded-full flex items-center justify-center text-3xl shadow-[0_0_40px_rgba(78,222,163,0.6)] group-hover:scale-110 transition-transform cursor-pointer">
+                <i class="fa-solid fa-play ml-1"></i>
+              </div>
+              <span class="text-sm font-semibold text-white">Нажмите для старта экспресс-лекции</span>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-[#bbcabf] border-t border-[#3c4a42]/40 pt-4">
+              <span>Модуль 1 из 1: «Всё программирование мира»</span>
+              <span>100% Завершение</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Satirical Alumni Testimonials -->
+        <div class="max-w-4xl mx-auto space-y-6 pt-6">
+          <div class="text-center space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Истории успеха выпускников</h2>
+            <p class="text-sm text-[#bbcabf]">Реальные отзывы тех, кто изменил жизнь за 1 час</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="testimonials-grid">
+            <!-- Testimonials populated dynamically or static fallback -->
+          </div>
+        </div>
       </section>
 
       <!-- Section 1: Pathfinder Wizard -->
