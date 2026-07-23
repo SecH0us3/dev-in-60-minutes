@@ -2,7 +2,7 @@ export class PathfinderWizard {
   constructor(container, onComplete) {
     this.container = container;
     this.onComplete = onComplete;
-    this.selectedSpec = 'fullstack';
+    this.selectedSpecs = new Set(['fullstack']);
     this.selectedSkills = new Set(['ts', 'react', 'postgres', 'docker', 'microservices']);
     this.baseSalary = 120000;
   }
@@ -36,12 +36,12 @@ export class PathfinderWizard {
         <!-- Step 1: Specializations Grid -->
         <div class="space-y-4">
           <div class="flex justify-between items-end">
-            <h3 class="text-lg font-bold text-white">1. Выберите вашу целевую роль</h3>
-            <span class="text-xs text-[#bbcabf]">Кликните на подходящее направление</span>
+            <h3 class="text-lg font-bold text-white">1. Выберите ваши целевые роли</h3>
+            <span class="text-xs text-[#bbcabf]">Можно выбрать несколько направлений сразу</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="specs-grid">
             ${this.specs.map(spec => `
-              <div data-spec="${spec.id}" class="spec-card glass-card-interactive p-4 rounded-xl space-y-2 ${spec.id === this.selectedSpec ? 'glass-card-selected' : ''}">
+              <div data-spec="${spec.id}" class="spec-card glass-card-interactive p-4 rounded-xl space-y-2 ${this.selectedSpecs.has(spec.id) ? 'glass-card-selected' : ''}">
                 <div class="flex justify-between items-center">
                   <div class="w-9 h-9 rounded-lg bg-[#161d19] text-[#4edea3] flex items-center justify-center text-base">
                     <i class="fa-solid ${spec.icon}"></i>
@@ -124,12 +124,19 @@ export class PathfinderWizard {
   }
 
   attachEvents() {
-    // Specialization card click
+    // Specialization cards multi-select click
     this.container.querySelectorAll('.spec-card').forEach(card => {
       card.addEventListener('click', () => {
-        this.container.querySelectorAll('.spec-card').forEach(c => c.classList.remove('glass-card-selected'));
-        card.classList.add('glass-card-selected');
-        this.selectedSpec = card.dataset.spec;
+        const specId = card.dataset.spec;
+        if (this.selectedSpecs.has(specId)) {
+          if (this.selectedSpecs.size > 1) {
+            this.selectedSpecs.delete(specId);
+            card.classList.remove('glass-card-selected');
+          }
+        } else {
+          this.selectedSpecs.add(specId);
+          card.classList.add('glass-card-selected');
+        }
         this.updateStats();
       });
     });
@@ -166,7 +173,7 @@ export class PathfinderWizard {
   }
 
   updateStats() {
-    const count = this.selectedSkills.size;
+    const count = this.selectedSkills.size + (this.selectedSpecs.size * 2);
     const calculatedSalary = this.baseSalary + (count * 15000);
     const seniority = Math.min(99, 70 + (count * 2.5));
 
@@ -180,8 +187,16 @@ export class PathfinderWizard {
   }
 
   getSelections() {
-    const specObj = this.specs.find(s => s.id === this.selectedSpec) || this.specs[0];
+    const selectedSpecObjs = this.specs.filter(s => this.selectedSpecs.has(s.id));
+    const specTitles = selectedSpecObjs.map(s => s.name);
     
+    let combinedSpecTitle = 'Fullstack Architect';
+    if (specTitles.length === 1) {
+      combinedSpecTitle = specTitles[0];
+    } else if (specTitles.length > 1) {
+      combinedSpecTitle = specTitles.slice(0, 3).join(' & ');
+    }
+
     // Extract human-readable skill names
     const allSkillsList = [
       ...this.techStack.languages,
@@ -196,8 +211,8 @@ export class PathfinderWizard {
     });
 
     return {
-      specId: this.selectedSpec,
-      specTitle: specObj.name,
+      specIds: Array.from(this.selectedSpecs),
+      specTitle: combinedSpecTitle,
       skills: skillNames,
       salary: this.baseSalary + (this.selectedSkills.size * 15000)
     };
