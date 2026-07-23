@@ -51,8 +51,10 @@ class App {
   applyLanguage() {
     const t = translations[this.currentLang] || translations.ru;
 
-    // Update Lang Switcher Badge
+    // Update Lang Switcher Badge & Flag
+    const langFlagEl = document.getElementById('current-lang-flag');
     const langTextEl = document.getElementById('current-lang-text');
+    if (langFlagEl) langFlagEl.textContent = this.currentLang === 'ru' ? '🇷🇺' : '🇬🇧';
     if (langTextEl) langTextEl.textContent = this.currentLang.toUpperCase();
 
     // Update Navbar & Hero
