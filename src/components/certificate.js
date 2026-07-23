@@ -214,6 +214,9 @@ export class CertificateGenerator {
     drawCorner(75, height - 75, false, true);
     drawCorner(width - 75, height - 75, true, true);
 
+    // Official Gold Star Sticker / Rosette Badge
+    this.drawOfficialStarSticker(ctx, width - 250, 210);
+
     // 5. Header Emblem & Crest
     ctx.textAlign = 'center';
     
@@ -516,5 +519,79 @@ export class CertificateGenerator {
         origin: { y: 0.6 }
       });
     }
+  }
+
+  drawOfficialStarSticker(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(0.12); // Slightly tilted like a real physical official sticker!
+
+    // 16-point Scalloped Starburst
+    const numPoints = 16;
+    const outerRadius = 82;
+    const innerRadius = 72;
+
+    ctx.beginPath();
+    for (let i = 0; i < numPoints * 2; i++) {
+      const r = i % 2 === 0 ? outerRadius : innerRadius;
+      const angle = (i * Math.PI) / numPoints;
+      const px = r * Math.cos(angle);
+      const py = r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+
+    // Metallic Gold Gradient for Sticker
+    const stickerGrad = ctx.createRadialGradient(-20, -20, 10, 0, 0, outerRadius);
+    stickerGrad.addColorStop(0, '#fffbeb');
+    stickerGrad.addColorStop(0.25, '#fef08a');
+    stickerGrad.addColorStop(0.65, '#f59e0b');
+    stickerGrad.addColorStop(1, '#b45309');
+
+    ctx.fillStyle = stickerGrad;
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetX = 5;
+    ctx.shadowOffsetY = 7;
+    ctx.fill();
+
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Inner Dark Navy Ring
+    ctx.beginPath();
+    ctx.arc(0, 0, 58, 0, Math.PI * 2);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Center Big Gold 5-Point Star
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '900 38px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('★', 0, -14);
+
+    // Official Sticker Wording
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px Inter, sans-serif';
+    ctx.fillText('OFFICIAL', 0, 12);
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '900 11px Inter, sans-serif';
+    ctx.fillText('QUALITY SEAL', 0, 27);
+
+    // Subtle Glass Reflection Arc Over Sticker
+    ctx.beginPath();
+    ctx.arc(0, 0, 58, -Math.PI * 0.75, -Math.PI * 0.25);
+    ctx.lineTo(35, -35);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.fill();
+
+    ctx.restore();
   }
 }
