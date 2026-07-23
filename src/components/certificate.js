@@ -14,15 +14,10 @@ export class CertificateGenerator {
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
         <!-- Congratulations Banner -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-3 border-2 border-emerald-200 bg-white relative overflow-hidden shadow-xl">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs font-black uppercase tracking-widest">
+        <div class="glass-card p-4 sm:p-6 rounded-3xl text-center border-2 border-emerald-200 bg-white relative overflow-hidden shadow-xl">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs sm:text-sm font-black uppercase tracking-widest">
             🎉 ПОЗДРАВЛЯЕМ! КУРС 60 МИНУТ УСПЕШНО ЗАВЕРШЁН!
           </div>
-          <h2 class="text-3xl sm:text-5xl font-black text-[#0f172a]">Вы — Senior Staff Lead ${this.userData?.specTitle || 'Architect'}!</h2>
-          <p class="text-sm sm:text-base font-bold text-blue-600">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
-          <p class="text-sm text-[#64748b] max-w-lg mx-auto pt-1 font-medium">
-            Официальный междугородний сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
-          </p>
         </div>
 
         <!-- Name Customizer Bar -->
@@ -35,8 +30,11 @@ export class CertificateGenerator {
         </div>
 
         <!-- Canvas Display Container -->
-        <div class="glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex justify-center shadow-2xl relative">
+        <div class="glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex flex-col items-center gap-3 shadow-2xl relative">
           <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-xl border border-slate-200"></canvas>
+          <p class="text-center text-sm sm:text-base font-bold text-blue-600 pt-1">
+            при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}
+          </p>
         </div>
 
         <!-- Action & Share Toolbar -->
