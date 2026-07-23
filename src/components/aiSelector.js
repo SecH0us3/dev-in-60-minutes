@@ -57,7 +57,7 @@ export class AISelector {
             После нажатия кнопки ИИ-ассистент сгенерирует ваш официальный диплом Senior-инженера!
           </div>
           <button id="generate-cert-btn" class="w-full sm:w-auto bg-[#4edea3] text-[#003824] px-10 py-4 rounded-xl font-black text-base shimmer-btn shadow-[0_0_30px_rgba(78,222,163,0.4)]">
-            🎓 Выдать диплом Senior-инженера ➔
+            Продолжить ➔
           </button>
         </div>
       </div>
