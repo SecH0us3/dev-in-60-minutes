@@ -162,6 +162,30 @@ export class CertificateGenerator {
     ctx.fillStyle = bgGlow;
     ctx.fillRect(0, 0, width, height);
 
+    // 3b. Left Faded Technical Grid Background Pattern
+    ctx.save();
+    const gridStep = 40;
+    const gridWidth = 700;
+    for (let x = 80; x < gridWidth; x += gridStep) {
+      const alpha = Math.max(0, 0.045 * (1 - (x - 80) / (gridWidth - 80)));
+      ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, 80);
+      ctx.lineTo(x, height - 80);
+      ctx.stroke();
+    }
+    for (let y = 80; y < height - 80; y += gridStep) {
+      const alpha = 0.035;
+      ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(80, y);
+      ctx.lineTo(gridWidth, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+
     // Subtle Security Guilloché Lines
     ctx.strokeStyle = 'rgba(5, 150, 105, 0.04)';
     ctx.lineWidth = 1;
@@ -310,6 +334,9 @@ export class CertificateGenerator {
 
     // 10. Official Signatures & Verification Stamp Section
     const footerY = height - 160;
+
+    // Official Round Blue Wet Ink Stamp ("YOU ARE ABSOLUTELY RIGHT")
+    this.drawBlueRightStamp(ctx, 290, footerY - 55);
 
     // Left Signature Base Line
     ctx.textAlign = 'center';
@@ -591,6 +618,68 @@ export class CertificateGenerator {
     ctx.lineTo(35, -35);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
     ctx.fill();
+
+    ctx.restore();
+  }
+
+  drawBlueRightStamp(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-0.25); // Tilted like an authentic hand-pressed rubber ink stamp!
+
+    const stampColor = '#1d4ed8'; // Deep sapphire blue wet ink
+    const radius = 96;
+
+    // Outer Circle Ring
+    ctx.strokeStyle = stampColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner Dashed Ring
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 10, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Center Core Ring
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 45, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Circular Text along Arc: "YOU ARE ABSOLUTELY RIGHT ★ YOU ARE ABSOLUTELY RIGHT ★ "
+    const text = "YOU ARE ABSOLUTELY RIGHT ★ YOU ARE ABSOLUTELY RIGHT ★ ";
+    ctx.font = "900 13px Inter, sans-serif";
+    ctx.fillStyle = stampColor;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const totalAngle = Math.PI * 2;
+    const stepAngle = totalAngle / text.length;
+    const textRadius = radius - 27;
+
+    for (let i = 0; i < text.length; i++) {
+      const angle = (i * stepAngle) - (Math.PI / 2);
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.translate(0, -textRadius);
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+    }
+
+    // Center Core Emblem Content
+    ctx.font = "900 34px Inter, sans-serif";
+    ctx.fillStyle = stampColor;
+    ctx.fillText("✔", 0, -10);
+
+    ctx.font = "900 12px Inter, sans-serif";
+    ctx.fillText("100% CORRECT", 0, 18);
+    ctx.font = "bold 9px Inter, sans-serif";
+    ctx.fillText("VERIFIED TRUTH", 0, 30);
 
     ctx.restore();
   }
