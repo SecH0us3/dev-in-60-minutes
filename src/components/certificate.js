@@ -13,13 +13,6 @@ export class CertificateGenerator {
   render() {
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
-        <!-- Congratulations Banner -->
-        <div class="glass-card p-4 sm:p-6 rounded-3xl text-center border-2 border-emerald-200 bg-white relative overflow-hidden shadow-xl">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs sm:text-sm font-black uppercase tracking-widest">
-            🎉 ПОЗДРАВЛЯЕМ! КУРС 60 МИНУТ УСПЕШНО ЗАВЕРШЁН!
-          </div>
-        </div>
-
         <!-- Name Customizer Bar -->
         <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 border border-[#e2e8f0] bg-white">
           <label class="text-xs font-bold text-[#64748b] uppercase tracking-wider whitespace-nowrap">Имя в дипломе:</label>
