@@ -14,6 +14,12 @@
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-surface);
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    radial-gradient(circle, rgba(5, 150, 105, 0.08) 1.5px, transparent 1.5px);
+  background-size: 36px 36px, 36px 36px, 18px 18px;
+  background-position: -1px -1px, -1px -1px, 8px 8px;
   color: var(--color-text-on-surface);
   min-height: 100vh;
   margin: 0;
@@ -51,13 +57,13 @@ body {
 }
 
 .hero-glow {
-  position: absolute;
-  width: 80vw;
-  height: 80vw;
-  max-width: 1000px;
-  max-height: 1000px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(37, 99, 235, 0.05) 45%, transparent 70%);
-  top: -200px;
+  position: fixed;
+  width: 90vw;
+  height: 90vw;
+  max-width: 1200px;
+  max-height: 1200px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(37, 99, 235, 0.07) 45%, transparent 70%);
+  top: -300px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 0;
