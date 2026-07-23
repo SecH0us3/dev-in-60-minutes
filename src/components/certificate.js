@@ -136,16 +136,16 @@ export class CertificateGenerator {
       ? this.userData.specTitlesList
       : (specTitle ? specTitle.split(' & ') : ['Fullstack Architect']);
 
-    const roleLineHeight = 56;
+    const roleLineHeight = 68;
     const rolesCount = rawRoles.length;
     const rolesBoxHeight = rolesCount * roleLineHeight;
 
     // 2. Dynamic Height Calculation
-    const skillLineHeight = 46;
-    const skillBoxHeight = 85 + (skillLines.length * skillLineHeight) + 20;
-    const baseTopHeight = 620 + rolesBoxHeight;
-    const bottomSpace = 440;
-    const height = Math.max(1450, baseTopHeight + skillBoxHeight + bottomSpace);
+    const skillLineHeight = 56;
+    const skillBoxHeight = 90 + (skillLines.length * skillLineHeight) + 30;
+    const baseTopHeight = 670 + rolesBoxHeight;
+    const bottomSpace = 480;
+    const height = Math.max(1550, baseTopHeight + skillBoxHeight + bottomSpace);
 
     canvas.width = width;
     canvas.height = height;
@@ -256,7 +256,7 @@ export class CertificateGenerator {
     ctx.fillRect(width / 2 - 300, 480, 600, 4);
 
     // 7. Seniority Qualification Title & Multiline Roles
-    const rolesStartY = 625;
+    const rolesStartY = 640;
 
     ctx.fillStyle = '#1e293b';
     ctx.font = '600 30px Inter, sans-serif';
@@ -264,7 +264,7 @@ export class CertificateGenerator {
 
     ctx.fillStyle = '#2563eb';
     ctx.font = '800 32px Inter, sans-serif';
-    ctx.fillText('SENIOR STAFF LEAD', width / 2, 578);
+    ctx.fillText('SENIOR STAFF LEAD', width / 2, 582);
 
     // Draw each profession on its own line
     ctx.fillStyle = '#059669';
@@ -273,13 +273,13 @@ export class CertificateGenerator {
       ctx.fillText(roleName.toUpperCase(), width / 2, rolesStartY + (idx * roleLineHeight));
     });
 
-    const subtextY = rolesStartY + rolesBoxHeight + 15;
+    const subtextY = rolesStartY + rolesBoxHeight + 25;
     ctx.fillStyle = '#64748b';
     ctx.font = '500 24px Inter, sans-serif';
     ctx.fillText('CONFIRMED AND VERIFIED BY GLOBAL INDUSTRY STANDARDS', width / 2, subtextY);
 
     // 8. Mastered Skills Container Box
-    const skillBoxY = subtextY + 40;
+    const skillBoxY = subtextY + 50;
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(200, skillBoxY, width - 400, skillBoxHeight);
     ctx.strokeStyle = '#059669';
@@ -292,17 +292,17 @@ export class CertificateGenerator {
 
     ctx.fillStyle = '#059669';
     ctx.font = 'bold 24px Inter, sans-serif';
-    ctx.fillText('VERIFIED MASTERED TECH STACK & ARCHITECTURE:', width / 2, skillBoxY + 48);
+    ctx.fillText('VERIFIED MASTERED TECH STACK & ARCHITECTURE:', width / 2, skillBoxY + 54);
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '600 24px Inter, sans-serif';
     skillLines.forEach((lineText, idx) => {
-      ctx.fillText(lineText, width / 2, skillBoxY + 98 + (idx * skillLineHeight));
+      ctx.fillText(lineText, width / 2, skillBoxY + 108 + (idx * skillLineHeight));
     });
 
     // 9. AI Co-Pilot Credential Badge
     const aiName = aiAssistant ? aiAssistant.name : 'Google Antigravity';
-    const aiBadgeY = skillBoxY + skillBoxHeight + 55;
+    const aiBadgeY = skillBoxY + skillBoxHeight + 65;
 
     ctx.fillStyle = '#2563eb';
     ctx.font = 'bold 30px Inter, sans-serif';
