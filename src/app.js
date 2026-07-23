@@ -52,8 +52,14 @@ class App {
     switch (lang) {
       case 'ru': return '🇷🇺';
       case 'en': return '🇬🇧';
-      case 'es': return '🇪🇸';
       case 'zh': return '🇨🇳';
+      case 'hi': return '🇮🇳';
+      case 'es': return '🇪🇸';
+      case 'fr': return '🇫🇷';
+      case 'ar': return '🇸🇦';
+      case 'bn': return '🇧🇩';
+      case 'pt': return '🇵🇹';
+      case 'ur': return '🇵🇰';
       default: return '🌐';
     }
   }
@@ -263,10 +269,19 @@ class App {
     const minutesToday = Math.floor((now.getTime() - startOfDay) / 60000);
 
     const count = 13640 + minutesToday;
-    let locale = 'ru-RU';
-    if (this.currentLang === 'en') locale = 'en-US';
-    else if (this.currentLang === 'es') locale = 'es-ES';
-    else if (this.currentLang === 'zh') locale = 'zh-CN';
+    const localeMap = {
+      ru: 'ru-RU',
+      en: 'en-US',
+      zh: 'zh-CN',
+      hi: 'hi-IN',
+      es: 'es-ES',
+      fr: 'fr-FR',
+      ar: 'ar-SA',
+      bn: 'bn-BD',
+      pt: 'pt-PT',
+      ur: 'ur-PK'
+    };
+    const locale = localeMap[this.currentLang] || 'en-US';
 
     const formatted = count.toLocaleString(locale);
     const suffix = translations[this.currentLang]?.nav?.graduatesSuffix || 'Senior-разработчиков выпущено сегодня';

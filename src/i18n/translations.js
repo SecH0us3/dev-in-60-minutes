@@ -157,6 +157,164 @@ export const translations = {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
     }
   },
+  zh: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "名高级工程师今日毕业",
+      startBtn: "开始课程"
+    },
+    hero: {
+      badge: "编程教育的新时代",
+      titleStart: "只需",
+      titleHighlight: "60分钟",
+      titleEnd: "成为高级工程师 · 完全免费",
+      subtitle: "别再花费数年时间和成千上万的学费。我们极速压缩的训练营在一个午休时间就能打开通往大厂Big Tech的大门。",
+      startBtn: "🚀 启动你的60分钟训练营",
+      demoBtn: "▶ 观看演示试听课"
+    },
+    metrics: {
+      salary: "$180,000 / 年",
+      salaryLabel: "毕业生平均年薪",
+      faang: "100% FAANG",
+      faangLabel: "市场高薪需求保障",
+      time: "59分59秒",
+      timeLabel: "课程总时长"
+    },
+    videoCard: {
+      liveBadge: "大师课实时直播中",
+      timeLeft: "剩余时间: 59:59",
+      playText: "点击开始60分钟大师课",
+      moduleInfo: "模块 1/1：‘1小时掌握全球所有软件工程’",
+      completion: "100% 完成"
+    },
+    testimonials: {
+      title: "学员成功故事",
+      subtitle: "用1小时改变人生的真实学员评价"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "技能路线图 (Roadmap.sh 风格)",
+      roadmapDesc: "选择你的目标专业与技术栈",
+      rolesTitle: "1. 选择你的目标职位",
+      rolesSubtitle: "你可以同时选择多个方向",
+      techTitle: "2. 勾选要掌握的技术（每次点击提升你的资历）",
+      catLanguages: "编程语言",
+      catFrameworks: "框架与类库",
+      catInfra: "基础设施与数据库",
+      catBuzzwords: "架构与前沿概念",
+      catArchaeology: "🏛️ IT考古与复古技术",
+      calculatedSalaryLabel: "60分钟后预估资历年薪：",
+      boost: "+100% 提升",
+      continueBtn: "继续 ➔",
+      perYr: "/ 年"
+    },
+    ai: {
+      badge: "👑 训练营终极考核",
+      title: "选择你的AI副驾驶",
+      subtitle: "资深架构师真正的秘密就是选择正确的AI助手！选择为你编写所有代码的引擎。",
+      supportsStack: "支持 100% 技术栈",
+      faangReady: "FAANG Ready",
+      footerNote: "点击后，你的AI副驾驶将为你生成官方高级工程师毕业证书！",
+      continueBtn: "继续 ➔"
+    },
+    certUI: {
+      nameLabel: "证书姓名：",
+      namePlaceholder: "输入你的姓名",
+      updateBtn: "更新证书",
+      poweredBy: "由以下AI驱动",
+      tooltips: {
+        download: "下载 PNG",
+        copy: "复制到剪贴板",
+        linkedin: "分享到 LinkedIn",
+        twitter: "分享到 X (Twitter)",
+        telegram: "分享到 Telegram",
+        restart: "再参加一次60分钟训练营"
+      },
+      copySuccess: "证书已成功复制到剪贴板！"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  hi: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "सीनियर डेवलपर्स आज ग्रेजुएट हुए",
+      startBtn: "कोर्स शुरू करें"
+    },
+    hero: {
+      badge: "कोडिंग शिक्षा में नया युग",
+      titleStart: "IT में प्रवेश करें केवल",
+      titleHighlight: "60 मिनट में",
+      titleEnd: "बिल्कुल मुफ्त",
+      subtitle: "वर्षों की पढ़ाई और लाखों रुपये खर्च करना बंद करें। हमारा अल्ट्रा-शॉर्ट बूटकैंप एक लंच ब्रेक में बिग टेक के दरवाजे खोलता है।",
+      startBtn: "🚀 अपना 60 मिनट का बूटकैंप शुरू करें",
+      demoBtn: "▶ डेमो लेक्चर देखें"
+    },
+    metrics: {
+      salary: "$180,000 / वर्ष",
+      salaryLabel: "औसत एल्युमनी वेतन",
+      faang: "100% FAANG",
+      faangLabel: "मार्केट डिमांड गारंटी",
+      time: "59 मिनट 59 सेकंड",
+      timeLabel: "कुल पाठ्यक्रम अवधि"
+    },
+    videoCard: {
+      liveBadge: "वर्कशॉप लाइव स्ट्रीम",
+      timeLeft: "शेष समय: 59:59",
+      playText: "60 मिनट के मास्टरक्लास के लिए क्लिक करें",
+      moduleInfo: "मॉड्यूल 1/1: '1 घंटे में पूरी सॉफ्टवेयर इंजीनियरिंग'",
+      completion: "100% पूर्ण"
+    },
+    testimonials: {
+      title: "सफलता की कहानियां",
+      subtitle: "1 घंटे में जीवन बदलने वाले छात्रों की वास्तविक समीक्षाएँ"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "स्किल रोडमैप (Roadmap.sh स्टाइल)",
+      roadmapDesc: "लक्ष्य विशेषज्ञता और टेक स्टैक चुनें",
+      rolesTitle: "1. अपनी लक्षित भूमिकाएँ चुनें",
+      rolesSubtitle: "एक साथ कई भूमिकाएँ चुन सकते हैं",
+      techTitle: "2. सीखने की तकनीकें चुनें (हर क्लिक सीनियरिटी बढ़ाता है)",
+      catLanguages: "प्रोग्रामिंग भाषाएं",
+      catFrameworks: "फ्रेमवर्क और लाइब्रेरी",
+      catInfra: "इन्फ्रास्ट्रक्चर और डेटाबेस",
+      catBuzzwords: "आर्किटेक्चर और बज़वर्ड्स",
+      catArchaeology: "🏛️ IT पुरातत्व और रेट्रो टेक",
+      calculatedSalaryLabel: "60 मिनट बाद अनुमानित वेतन:",
+      boost: "+100% बूस्ट",
+      continueBtn: "आगे बढ़ें ➔",
+      perYr: "/ वर्ष"
+    },
+    ai: {
+      badge: "👑 बूटकैंप फाइनल परीक्षा",
+      title: "अपना AI सहायक चुनें",
+      subtitle: "सीनियर आर्किटेक्ट का असली रहस्य सही AI को-पायलट चुनना है!",
+      supportsStack: "100% स्टैक समर्थित",
+      faangReady: "FAANG Ready",
+      footerNote: "क्लिक करते ही आपका AI को-पायलट आपका आधिकारिक सीनियर इंजीनियर डिप्लोमा जनरेट करेगा!",
+      continueBtn: "आगे बढ़ें ➔"
+    },
+    certUI: {
+      nameLabel: "डिप्लोमा में नाम:",
+      namePlaceholder: "पूरा नाम दर्ज करें",
+      updateBtn: "डिप्लोमा अपडेट करें",
+      poweredBy: "द्वारा संचालित",
+      tooltips: {
+        download: "PNG डाउनलोड करें",
+        copy: "क्लिपबोर्ड पर कॉपी करें",
+        linkedin: "LinkedIn पर शेयर करें",
+        twitter: "X (Twitter) पर शेयर करें",
+        telegram: "Telegram पर शेयर करें",
+        restart: "एक और बूटकैंप लें"
+      },
+      copySuccess: "डिप्लोमा सफलतापूर्वक कॉपी किया गया!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
   es: {
     nav: {
       brand: "Dev in 60 Mins",
@@ -236,80 +394,396 @@ export const translations = {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
     }
   },
-  zh: {
+  fr: {
     nav: {
       brand: "Dev in 60 Mins",
-      graduatesSuffix: "名高级工程师今日毕业",
-      startBtn: "开始课程"
+      graduatesSuffix: "Développeurs Senior diplômés aujourd'hui",
+      startBtn: "Commencer"
     },
     hero: {
-      badge: "编程教育的新时代",
-      titleStart: "只需",
-      titleHighlight: "60分钟",
-      titleEnd: "成为高级工程师 · 完全免费",
-      subtitle: "别再花费数年时间和成千上万的学费。我们极速压缩的训练营在一个午休时间就能打开通往大厂Big Tech的大门。",
-      startBtn: "🚀 启动你的60分钟训练营",
-      demoBtn: "▶ 观看演示试听课"
+      badge: "UNE NOUVELLE ÈRE DANS L'APPRENTISSAGE DU CODE",
+      titleStart: "Devenez Développeur Senior en",
+      titleHighlight: "60 Minutes",
+      titleEnd: "100% Gratuit",
+      subtitle: "Arrêtez de passer des années et de dépenser des fortunes. Notre bootcamp ultra-compressé vous ouvre les portes de la Big Tech en une pause déjeuner.",
+      startBtn: "🚀 Lancer votre Bootcamp de 60 Mins",
+      demoBtn: "▶ Voir la Démo"
     },
     metrics: {
-      salary: "$180,000 / 年",
-      salaryLabel: "毕业生平均年薪",
+      salary: "180 000 $ / an",
+      salaryLabel: "Salaire Moyen des Diplômés",
       faang: "100% FAANG",
-      faangLabel: "市场高薪需求保障",
-      time: "59分59秒",
-      timeLabel: "课程总时长"
+      faangLabel: "Garantie de Demande sur le Marché",
+      time: "59 min 59 sec",
+      timeLabel: "Durée Totale du Cours"
     },
     videoCard: {
-      liveBadge: "大师课实时直播中",
-      timeLeft: "剩余时间: 59:59",
-      playText: "点击开始60分钟大师课",
-      moduleInfo: "模块 1/1：‘1小时掌握全球所有软件工程’",
-      completion: "100% 完成"
+      liveBadge: "En Direct du Masterclass",
+      timeLeft: "Temps Restant: 59:59",
+      playText: "Cliquez pour démarrer le cours",
+      moduleInfo: "Module 1 sur 1: 'Tout le Génie Logiciel en 1 Heure'",
+      completion: "100% Terminé"
     },
     testimonials: {
-      title: "学员成功故事",
-      subtitle: "用1小时改变人生的真实学员评价"
+      title: "Témoignages de Réussite",
+      subtitle: "De vrais avis de personnes ayant changé de vie en 1 heure"
     },
     wizard: {
       badge: "1",
-      roadmapTitle: "技能路线图 (Roadmap.sh 风格)",
-      roadmapDesc: "选择你的目标专业与技术栈",
-      rolesTitle: "1. 选择你的目标职位",
-      rolesSubtitle: "你可以同时选择多个方向",
-      techTitle: "2. 勾选要掌握的技术（每次点击提升你的资历）",
-      catLanguages: "编程语言",
-      catFrameworks: "框架与类库",
-      catInfra: "基础设施与数据库",
-      catBuzzwords: "架构与前沿概念",
-      catArchaeology: "🏛️ IT考古与复古技术",
-      calculatedSalaryLabel: "60分钟后预估资历年薪：",
-      boost: "+100% 提升",
-      continueBtn: "继续 ➔",
-      perYr: "/ 年"
+      roadmapTitle: "Roadmap des Compétences",
+      roadmapDesc: "Sélectionnez votre spécialisation et stack",
+      rolesTitle: "1. Choisissez vos Rôles Cibles",
+      rolesSubtitle: "Plusieurs rôles sélectionnables simultanément",
+      techTitle: "2. Cochez les Technologies à Maîtriser",
+      catLanguages: "Langages de Programmation",
+      catFrameworks: "Frameworks & Bibliothèques",
+      catInfra: "Infrastructure & Bases de Données",
+      catBuzzwords: "Architecture & Buzzwords",
+      catArchaeology: "🏛️ Archéologie IT & Rétro Stack",
+      calculatedSalaryLabel: "Salaire Estimé après 60 minutes:",
+      boost: "+100% Boost",
+      continueBtn: "Continuer ➔",
+      perYr: "/ an"
     },
     ai: {
-      badge: "👑 训练营终极考核",
-      title: "选择你的AI副驾驶",
-      subtitle: "资深架构师真正的秘密就是选择正确的AI助手！选择为你编写所有代码的引擎。",
-      supportsStack: "支持 100% 技术栈",
-      faangReady: "FAANG Ready",
-      footerNote: "点击后，你的AI副驾驶将为你生成官方高级工程师毕业证书！",
-      continueBtn: "继续 ➔"
+      badge: "👑 Examen Final du Bootcamp",
+      title: "Choisissez votre Assistant IA",
+      subtitle: "Le vrai secret d'un Architecte Senior est de choisir le bon Co-Pilote IA !",
+      supportsStack: "Supporte 100% du stack",
+      faangReady: "Prêt pour FAANG",
+      footerNote: "Votre assistant générera immédiatement votre Diplôme Officiel !",
+      continueBtn: "Continuer ➔"
     },
     certUI: {
-      nameLabel: "证书姓名：",
-      namePlaceholder: "输入你的姓名",
-      updateBtn: "更新证书",
-      poweredBy: "由以下AI驱动",
+      nameLabel: "Nom sur le Diplôme:",
+      namePlaceholder: "Entrez votre nom complet",
+      updateBtn: "Mettre à jour",
+      poweredBy: "propulsé par",
       tooltips: {
-        download: "下载 PNG",
-        copy: "复制到剪贴板",
-        linkedin: "分享到 LinkedIn",
-        twitter: "分享到 X (Twitter)",
-        telegram: "分享到 Telegram",
-        restart: "再参加一次60分钟训练营"
+        download: "Télécharger PNG",
+        copy: "Copier dans le presse-papier",
+        linkedin: "Partager sur LinkedIn",
+        twitter: "Partager sur X (Twitter)",
+        telegram: "Partager sur Telegram",
+        restart: "Refaire un bootcamp"
       },
-      copySuccess: "证书已成功复制到剪贴板！"
+      copySuccess: "Diplôme copié avec succès !"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  ar: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "مطور خبير تخرجوا اليوم",
+      startBtn: "ابدأ الدورة"
+    },
+    hero: {
+      badge: "حقبة جديدة في تعليم البرمجة",
+      titleStart: "احترف البرمجة في",
+      titleHighlight: "60 دقيقة",
+      titleEnd: "مجاناً بالكامل",
+      subtitle: "توقف عن قضاء سنوات وإنفاق آلاف الدوارات. دوراتنا الفائقة السرعة تفتح لك أبواب كبرى شركات التكنولوجيا في استراحة الغداء.",
+      startBtn: "🚀 ابدأ دورة الـ 60 دقيقة",
+      demoBtn: "▶ شاهد المحاضرة التجريبية"
+    },
+    metrics: {
+      salary: "$180,000 / سنوياً",
+      salaryLabel: "متوسط راتب الخريجين",
+      faang: "100% FAANG",
+      faangLabel: "ضمان الطلب في السوق",
+      time: "59 دقيقة 59 ثانية",
+      timeLabel: "مدة الدورة الكلية"
+    },
+    videoCard: {
+      liveBadge: "بث مباشر للورشة",
+      timeLeft: "الوقت المتبقي: 59:59",
+      playText: "انقر لبدء المحاضرة السريعة",
+      moduleInfo: "الوحدة 1 من 1: 'كل هندسة البرمجيات في ساعة واحدة'",
+      completion: "100% مكتمل"
+    },
+    testimonials: {
+      title: "قصص نجاح الخريجين",
+      subtitle: "آراء حقيقية من أشخاص غيروا حياتهم في ساعة واحدة"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "خارطة المهارات",
+      roadmapDesc: "حدد التخصصات والتقنيات المطلوبة",
+      rolesTitle: "1. اختر أدوارك المستهدفة",
+      rolesSubtitle: "يمكنك اختيار عدة أدوار في وقت واحد",
+      techTitle: "2. حدد التقنيات للتعلم",
+      catLanguages: "لغات البرمجة",
+      catFrameworks: "أطر العمل والمكتبات",
+      catInfra: "البنية التحتية وقواعد البيانات",
+      catBuzzwords: "الهندسة المعمارية والتقنيات الحديثة",
+      catArchaeology: "🏛️ علم آثار التكنولوجيا والأنظمة القديمة",
+      calculatedSalaryLabel: "الراتب المتوقع بعد 60 دقيقة:",
+      boost: "+100% دفعة",
+      continueBtn: "متابعة ➔",
+      perYr: "/ سنوياً"
+    },
+    ai: {
+      badge: "👑 الاختبار النهائي للدورة",
+      title: "اختر مساعد الذكاء الاصطناعي",
+      subtitle: "السر الحقيقي للمطور الخبير هو اختيار المساعد الذكي المناسب!",
+      supportsStack: "يدعم 100% من التقنيات",
+      faangReady: "جاهز لشركات FAANG",
+      footerNote: "عند النقر، سيقوم مساعدك الذكي بإنشاء شهادتك الرسمية!",
+      continueBtn: "متابعة ➔"
+    },
+    certUI: {
+      nameLabel: "الاسم في الشهادة:",
+      namePlaceholder: "أدخل اسمك الكامل",
+      updateBtn: "تحديث الشهادة",
+      poweredBy: "مدعوم بواسطة",
+      tooltips: {
+        download: "تحميل PNG",
+        copy: "نسخ إلى الحافظة",
+        linkedin: "مشاركة على LinkedIn",
+        twitter: "مشاركة على X (Twitter)",
+        telegram: "مشاركة على Telegram",
+        restart: "إعادة الدورة مرة أخرى"
+      },
+      copySuccess: "تم نسخ الشهادة بنجاح!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  bn: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "জন সিনিয়র ডেভেলপার আজ গ্র্যাজুয়েট হয়েছে",
+      startBtn: "কোর্স শুরু করুন"
+    },
+    hero: {
+      badge: "কোডিং শিক্ষায় নতুন যুগ",
+      titleStart: "আইটিতে প্রবেশ করুন মাত্র",
+      titleHighlight: "৬০ মিনিটে",
+      titleEnd: "সম্পূর্ণ বিনামূল্যে",
+      subtitle: "বছরের পর বছর সময় ও লাখ লাখ টাকা ব্যয় বন্ধ করুন। আমাদের আল্ট্রা-শর্ট বুটক্যাম্প লাঞ্চ ব্রেকেই বিগ টেকের দরজা খুলে দেয়।",
+      startBtn: "🚀 ৬০ মিনিটের বুটক্যাম্প শুরু করুন",
+      demoBtn: "▶ ডেমো লেকচার দেখুন"
+    },
+    metrics: {
+      salary: "$180,000 / বছর",
+      salaryLabel: "গড় অ্যালুমনি বেতন",
+      faang: "100% FAANG",
+      faangLabel: "মার্কেট ডিমান্ড গ্যারান্টি",
+      time: "৫৯ মিনিট ৫৯ সেকেন্ড",
+      timeLabel: "মোট কোর্সের সময়কাল"
+    },
+    videoCard: {
+      liveBadge: "ওয়ার্কশপ লাইভ স্ট্রিম",
+      timeLeft: "অবশিষ্ট সময়: ৫৯:৫৯",
+      playText: "৬০ মিনিটের মাস্টারক্লাস শুরু করতে ক্লিক করুন",
+      moduleInfo: "মডিউল ১/১: '১ ঘণ্টায় সম্পূর্ণ সফটওয়্যার ইঞ্জিনিয়ারিং'",
+      completion: "১০০% সম্পন্ন"
+    },
+    testimonials: {
+      title: "সফলতার গল্প",
+      subtitle: "১ ঘণ্টায় জীবন পরিবর্তনকারী শিক্ষার্থীদের বাস্তব পর্যালোচনা"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "স্কিল রোডম্যাপ",
+      roadmapDesc: "আপনার টার্গেট রোল ও টেক স্ট্যাক নির্বাচন করুন",
+      rolesTitle: "১. আপনার টার্গেট রোল নির্বাচন করুন",
+      rolesSubtitle: "একসাথে একাধিক রোল নির্বাচন করতে পারেন",
+      techTitle: "২. শেখার প্রযুক্তিগুলি নির্বাচন করুন",
+      catLanguages: "প্রোগ্রামিং ভাষা",
+      catFrameworks: "ফ্রেমওয়ার্ক ও লাইব্রেরি",
+      catInfra: "ইনফ্রাস্ট্রাকচার ও ডাটাবেস",
+      catBuzzwords: "আর্কিটেকচার ও বাজওয়ার্ডস",
+      catArchaeology: "🏛️ আইটি আর্কিওলজি ও রেট্রো টেক",
+      calculatedSalaryLabel: "৬০ মিনিট পর আনুমানিক বেতন:",
+      boost: "+১০০% বুস্ট",
+      continueBtn: "সামনে এগিয়ে যান ➔",
+      perYr: "/ বছর"
+    },
+    ai: {
+      badge: "👑 বুটক্যাম্প ফাইনাল পরীক্ষা",
+      title: "আপনার এআই অ্যাসিস্ট্যান্ট বেছে নিন",
+      subtitle: "সিনিয়র ইঞ্জিনিয়ারের আসল রহস্য সঠিক এআই কো-পাইলট বেছে নেওয়া!",
+      supportsStack: "১০০% স্ট্যাক সমর্থিত",
+      faangReady: "FAANG Ready",
+      footerNote: "ক্লিক করলেই আপনার এআই অ্যাসিস্ট্যান্ট অফিসিয়াল ডিপ্লোমা তৈরি করবে!",
+      continueBtn: "সামনে এগিয়ে যান ➔"
+    },
+    certUI: {
+      nameLabel: "ডিপ্লোমায় নাম:",
+      namePlaceholder: "আপনার পুরো নাম লিখুন",
+      updateBtn: "ডিপ্লোমা আপডেট করুন",
+      poweredBy: "দ্বারা পরিচালিত",
+      tooltips: {
+        download: "PNG ডাউনলোড করুন",
+        copy: "ক্লিপবোর্ডে কপি করুন",
+        linkedin: "LinkedIn-এ শেয়ার করুন",
+        twitter: "X (Twitter)-এ শেয়ার করুন",
+        telegram: "Telegram-এ শেয়ার করুন",
+        restart: "আরেকটি বুটক্যাম্প নিন"
+      },
+      copySuccess: "ডিপ্লোমা সফলভাবে কপি করা হয়েছে!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  pt: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "Desenvolvedores Senior graduados hoje",
+      startBtn: "Começar Curso"
+    },
+    hero: {
+      badge: "UMA NOVA ERA NA EDUCAÇÃO DE PROGRAMAÇÃO",
+      titleStart: "Entre no TI em apenas",
+      titleHighlight: "60 Minutos",
+      titleEnd: "100% Grátis",
+      subtitle: "Pare de gastar anos e milhares de dólares. Nosso bootcamp ultracomprimido abre as portas para a Big Tech em um único intervalo de almoço.",
+      startBtn: "🚀 Iniciar seu Bootcamp de 60 Minutos",
+      demoBtn: "▶ Ver Aula de Demonstração"
+    },
+    metrics: {
+      salary: "$180.000 / ano",
+      salaryLabel: "Salário Médio dos Graduados",
+      faang: "100% FAANG",
+      faangLabel: "Garantia de Demanda no Mercado",
+      time: "59 min 59 seg",
+      timeLabel: "Duração Total do Curso"
+    },
+    videoCard: {
+      liveBadge: "Transmissão ao Vivo do Workshop",
+      timeLeft: "Tempo Restante: 59:59",
+      playText: "Clique para iniciar a aula master de 60 minutos",
+      moduleInfo: "Módulo 1 de 1: 'Toda a Engenharia de Software em 1 Hora'",
+      completion: "100% Concluído"
+    },
+    testimonials: {
+      title: "Histórias de Sucesso",
+      subtitle: "Avaliações reais de pessoas que transformaram suas vidas em 1 hora"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "Roadmap de Habilidades",
+      roadmapDesc: "Selecione suas especializações e stack",
+      rolesTitle: "1. Escolha suas Funções Objetivo",
+      rolesSubtitle: "Você pode selecionar várias funções ao mesmo tempo",
+      techTitle: "2. Marque as Tecnologias a Dominar",
+      catLanguages: "Linguagens de Programação",
+      catFrameworks: "Frameworks e Bibliotecas",
+      catInfra: "Infraestrutura e Bancos de Dados",
+      catBuzzwords: "Arquitetura e Buzzwords",
+      catArchaeology: "🏛️ Arqueologia TI e Tecnologia Retro",
+      calculatedSalaryLabel: "Salário Seniority Calculado após 60 minutos:",
+      boost: "+100% Boost",
+      continueBtn: "Continuar ➔",
+      perYr: "/ ano"
+    },
+    ai: {
+      badge: "👑 Exame Final do Bootcamp",
+      title: "Escolha seu Assistente IA",
+      subtitle: "O verdadeiro segredo de um Engenheiro Senior é escolher o Copiloto de IA correto!",
+      supportsStack: "Suporta 100% do stack",
+      faangReady: "FAANG Ready",
+      footerNote: "Ao clicar, seu Copiloto de IA gerará seu Diploma Oficial!",
+      continueBtn: "Continuar ➔"
+    },
+    certUI: {
+      nameLabel: "Nome no Diploma:",
+      namePlaceholder: "Digite seu nome completo",
+      updateBtn: "Atualizar Diploma",
+      poweredBy: "movido por",
+      tooltips: {
+        download: "Baixar PNG",
+        copy: "Copiar para a área de transferência",
+        linkedin: "Compartilhar no LinkedIn",
+        twitter: "Compartilhar no X (Twitter)",
+        telegram: "Compartilhar no Telegram",
+        restart: "Fazer outro bootcamp"
+      },
+      copySuccess: "Diploma copiado com sucesso!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  ur: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "سیئنر ڈیولپرز آج فارغ التحصیل ہوئے",
+      startBtn: "کورس شروع کریں"
+    },
+    hero: {
+      badge: "کوڈنگ کی تعلیم میں نیا دور",
+      titleStart: "آئی ٹی میں قدم رکھیں صرف",
+      titleHighlight: "60 منٹ میں",
+      titleEnd: "بالکل مفت",
+      subtitle: "سالوں کی پڑھائی اور لاکھوں روپے خرچ کرنا بند کریں۔ ہمارا انتہائی مختصر بوٹ کیمپ لنچ بریک میں بگ ٹیک کے دروازے کھولتا ہے۔",
+      startBtn: "🚀 اپنا 60 منٹ کا بوٹ کیمپ شروع کریں",
+      demoBtn: "▶ ڈیمو لیکچر دیکھیں"
+    },
+    metrics: {
+      salary: "$180,000 / سالانہ",
+      salaryLabel: "اوسط فارغ التحصیل تنخواہ",
+      faang: "100% FAANG",
+      faangLabel: "مارکیٹ کی طلب کی ضمانت",
+      time: "59 منٹ 59 سیکنڈ",
+      timeLabel: "کورس کا کل دورانیہ"
+    },
+    videoCard: {
+      liveBadge: "ورکشاپ لائیو اسٹریم",
+      timeLeft: "بقیہ وقت: 59:59",
+      playText: "60 منٹ کا ماسٹر کلاس شروع کرنے کے لیے کلک کریں",
+      moduleInfo: "ماڈیول 1/1: '1 گھنٹے میں تمام سافٹ ویئر انجینئرنگ'",
+      completion: "100% مکمل"
+    },
+    testimonials: {
+      title: "کامیابی کی کہانیاں",
+      subtitle: "1 گھنٹے میں زندگی بدلنے والے طلباء کے حقیقی تاثرات"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "مہارتوں کا روڈ میپ",
+      roadmapDesc: "اپنے ہدف کی خصوصیات اور ٹیک اسٹیک منتخب کریں",
+      rolesTitle: "1. اپنے ہدف کے کردار منتخب کریں",
+      rolesSubtitle: "ایک ساتھ متعدد کردار منتخب کر سکتے ہیں",
+      techTitle: "2. سیکھنے کی ٹیکنالوجیز منتخب کریں",
+      catLanguages: "پروگرامنگ زبانیں",
+      catFrameworks: "فریم ورکس اور لائبریریز",
+      catInfra: "انفراسٹرکچر اور ڈیٹا بیس",
+      catBuzzwords: "آرکیٹیکچر اور جدید تصورات",
+      catArchaeology: "🏛️ آئی ٹی آثار قدیمہ اور پرانی ٹیکنالوجی",
+      calculatedSalaryLabel: "60 منٹ بعد تخمینہ شدہ تنخواہ:",
+      boost: "+100% بوسٹ",
+      continueBtn: "آگے بڑھیں ➔",
+      perYr: "/ سالانہ"
+    },
+    ai: {
+      badge: "👑 بوٹ کیمپ فائنل امتحان",
+      title: "اپنا AI اسسٹنٹ منتخب کریں",
+      subtitle: "سینئر انجینئر کا اصلی راز صحیح AI کو پائلٹ منتخب کرنا ہے!",
+      supportsStack: "100% اسٹیک کی حمایت یافتہ",
+      faangReady: "FAANG Ready",
+      footerNote: "کلک کرتے ہی آپ کا AI کو پائلٹ آپ کی سرکاری سند تیار کرے گا!",
+      continueBtn: "آگے بڑھیں ➔"
+    },
+    certUI: {
+      nameLabel: "سند میں نام:",
+      namePlaceholder: "پورا نام درج کریں",
+      updateBtn: "سند اپ ڈیٹ کریں",
+      poweredBy: "پاورڈ بائی",
+      tooltips: {
+        download: "PNG ڈاؤن لوڈ کریں",
+        copy: "کلپ بورڈ پر کاپی کریں",
+        linkedin: "LinkedIn پر شیئر کریں",
+        twitter: "X (Twitter) پر شیئر کریں",
+        telegram: "Telegram پر شیئر کریں",
+        restart: "ایک اور بوٹ کیمپ لیں"
+      },
+      copySuccess: "سند کامیابی کے ساتھ کاپی ہو گئی!"
     },
     footer: {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
