@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev in 60 Minutes — Своя IT-карьера за 1 час (100% Бесплатно)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body class="bg-[#0e1511] text-[#dde4dd] antialiased selection:bg-[#4edea3] selection:text-[#003824]">
+  <div class="hero-glow"></div>
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-[#0e1511]/80 backdrop-blur-xl border-b border-[#3c4a42]/40 px-6 py-4">
+      <div class="max-w-7xl w-full mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-3 cursor-pointer" id="brand-logo">
+          <span class="text-2xl">⚡</span>
+          <span class="text-xl font-extrabold tracking-tight text-white">Dev <span class="text-[#4edea3]">in 60 Mins</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10b981]/10 text-[#4edea3] border border-[#10b981]/25 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#4edea3] animate-pulse"></span>
+            14,892 Senior-разработчиков выпущено сегодня
+          </span>
+          <button id="nav-cta-btn" class="bg-[#4edea3] text-[#003824] px-5 py-2 rounded-full font-bold text-sm shimmer-btn">
+            Начать курс
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Step Containers -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+      <!-- Section 0: Landing Page -->
+      <section id="step-landing" class="block space-y-16">
+      </section>
+
+      <!-- Section 1: Pathfinder Wizard -->
+      <section id="step-wizard" class="hidden space-y-10">
+      </section>
+
+      <!-- Section 2: AI Assistant Selection -->
+      <section id="step-ai" class="hidden space-y-10">
+      </section>
+
+      <!-- Section 3: Final Certificate -->
+      <section id="step-certificate" class="hidden space-y-8">
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#3c4a42]/30 py-6 text-center text-xs text-[#bbcabf] mt-12">
+      <p>© 2026 Dev in 60 Minutes International Academy. 100% Satirical Parody Project for Developers.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
