@@ -21,30 +21,33 @@ class App {
   }
 
   getSupportedLang(code) {
-    if (!code) return null;
+    if (!code || typeof code !== 'string') return null;
     const clean = code.toLowerCase().trim().replace('#', '').replace('lang=', '');
-    const shortCode = clean.split('-')[0];
+    const shortCode = clean.split('-')[0].split('_')[0];
     const supported = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt'];
     return supported.includes(shortCode) ? shortCode : null;
   }
 
   detectInitialLanguage() {
-    // 1. Check URL Hash (e.g. #lang=en or #en)
+    // 1. Check URL Hash (highest priority for explicit deep-links, e.g. #lang=en or #en)
     const hash = window.location.hash;
     const validHashLang = this.getSupportedLang(hash);
     if (validHashLang) return validHashLang;
 
-    // 2. Check localStorage
-    const saved = localStorage.getItem('dev_course_lang');
-    const validSaved = this.getSupportedLang(saved);
-    if (validSaved) return validSaved;
+    // 2. Check Browser Settings (navigator.languages or navigator.language, e.g. en-US -> en)
+    const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language || 'en'];
 
-    // 3. Detect from Browser Settings (navigator.languages or navigator.language)
-    const browserLangs = navigator.languages || [navigator.language || 'ru'];
     for (const bLang of browserLangs) {
       const validBrowser = this.getSupportedLang(bLang);
       if (validBrowser) return validBrowser;
     }
+
+    // 3. Check localStorage saved choice
+    const saved = localStorage.getItem('dev_course_lang');
+    const validSaved = this.getSupportedLang(saved);
+    if (validSaved) return validSaved;
 
     // 4. Default Fallback
     return 'ru';
