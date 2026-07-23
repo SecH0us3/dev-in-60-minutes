@@ -1,12 +1,13 @@
 # Dev in 60 Minutes
 
-> Dev in 60 Minutes is a satirical 1-hour Senior Engineer bootcamp, skill pathfinder, AI assistant engine selector, and 4K canvas diploma generator built with modern Vanilla JS, HTML5 Canvas, and TailwindCSS.
+> Dev in 60 Minutes is a satirical 1-hour Senior Engineer bootcamp, interactive skill pathfinder, AI assistant engine selector, and 4K canvas diploma generator built with modern Vanilla JS, HTML5 Canvas, and TailwindCSS.
 
-## Core Documentation
+## Technical Documentation
 - [Full Technical Documentation](llms-full.txt): Comprehensive guide covering architecture, i18n engine, 12 locales, canvas 4K certificate generator, SEO, and Cloudflare Workers deployment.
 - [Application Index](index.html): HTML5 entrypoint featuring responsive glassmorphism UI, Open Graph tags, and Schema.org JSON-LD structured data.
+- [GitHub Repository](https://github.com/SecH0us3/dev-in-60-minutes): Official open-source repository containing source code and deployment scripts.
 
-## Key Modules
+## Optional
 - [Application Controller](src/app.js): Main controller managing router, i18n state, browser language auto-detection, and URL hash synchronization.
 - [Skill Pathfinder Component](src/components/wizard.js): Interactive skill tree and role picker inspired by roadmap.sh.
 - [AI Selector Component](src/components/aiSelector.js): AI Assistant engine selection step (Google Antigravity, Cursor AI, Grok, Codex, etc.).
