@@ -1,0 +1,124 @@
+# Dev in 60 Minutes Documentation Full
+
+> A comprehensive, self-contained technical guide and full documentation for **Dev in 60 Minutes**, a satirical 1-hour Senior Engineer bootcamp, skill pathfinder, AI assistant engine selector, and 4K canvas diploma generator.
+
+---
+
+## 1. Executive Overview
+
+**Dev in 60 Minutes** is an interactive web application designed to parody the modern tech industry's obsession with short bootcamps and rapid career transitions.
+
+### Core Features
+- **Instant Seniority Progression:** Users navigate through an interactive skill pathfinder ("Roadmap.sh Style"), select target tech stacks, choose an AI Assistant engine, and receive a high-resolution 4K canvas diploma.
+- **Dynamic 12-Language i18n Architecture:** Native client-side internationalization supporting 12 locales: Russian (RU), English (EN), Chinese (ZH), Hindi (HI), Spanish (ES), French (FR), Arabic (AR), Bengali (BN), Portuguese (PT), Urdu (UR), Tatar (TT), and Old Church Slavonic (CU).
+- **Browser Language Auto-Detection & URL Hash Sync:** Automatically parses `navigator.languages` / `navigator.language` on first load, respecting user locale and reflecting language selection in the URL hash (`#lang=en`, `#lang=cu`, etc.).
+- **Strict English-Only 4K Canvas Certificate:** Renders a 300 DPI high-resolution diploma on HTML5 Canvas using deep sapphire rubber stamps (`YOU ARE ABSOLUTELY RIGHT ★`), custom serif fonts, and verified authenticity seals.
+- **Production-Ready SEO & Cloudflare Support:** Includes Open Graph, Twitter Cards, Schema.org `Course` JSON-LD metadata, custom Thor's Hammer (Mjölnir 🔨⚡) SVG favicon, and `wrangler.toml` for Cloudflare Workers / Pages deployment.
+
+---
+
+## 2. Technology Stack & Architecture
+
+- **Core Logic:** Pure Modern Vanilla JavaScript (ES6+ Modules, Object-Oriented Component Architecture).
+- **Styling:** Vanilla CSS3 + TailwindCSS CDN for responsive utility layout, HSL color tokens, and custom glassmorphism components (`.glass-card`, `.glass-card-interactive`).
+- **Graphics Engine:** HTML5 Canvas 2D Rendering Context for high-density 4K certificate export (`2400px x 1700px`).
+- **Icons & Visuals:** FontAwesome 6.4 Free + Custom Inline Vector SVGs.
+- **Deployment & Hosting:** Cloudflare Workers Assets & Cloudflare Pages Git Integration via `wrangler.toml`.
+
+---
+
+## 3. Project File Structure
+
+```
+dev-in-60-minutes/
+├── favicon.svg             # High-res Thor's Hammer (Mjölnir) SVG favicon
+├── index.html              # Main HTML entrypoint with SEO, OG, & Schema.org JSON-LD
+├── llms.txt                # Curated LLM index file (https://llmstxt.org)
+├── llms-full.txt           # Comprehensive concatenated documentation for LLMs
+├── README.md               # Standard GitHub project README
+├── wrangler.toml           # Cloudflare Workers & Pages deployment configuration
+└── src/
+    ├── app.js              # Application controller, router, lang switcher & hash sync
+    ├── components/
+    │   ├── aiSelector.js   # AI Assistant engine picker component
+    │   ├── certificate.js  # HTML5 Canvas 4K Diploma generator & social share tools
+    │   └── wizard.js       # Interactive Skill Pathfinder (Roadmap.sh style) component
+    ├── data/
+    │   └── mockData.js     # 12-language localized data models (roles, stacks, testimonials, AI tools)
+    ├── i18n/
+    │   └── translations.js # 12-language translation dictionaries (RU, EN, ZH, HI, ES, FR, AR, BN, PT, UR, TT, CU)
+    └── styles/
+        └── main.css        # Core design system, blueprint grid background & glassmorphism
+```
+
+---
+
+## 4. Internationalization (i18n) Engine
+
+### Supported Languages (12 Total)
+1. 🇷🇺 **Russian (`ru`):** Default fallback locale.
+2. 🇬🇧 **English (`en`):** International English.
+3. 🇨🇳 **Chinese (`zh`):** Simplified Chinese (中文).
+4. 🇮🇳 **Hindi (`hi`):** Devanagari Hindi (हिन्दी).
+5. 🇪🇸 **Spanish (`es`):** Castilian Spanish (Español).
+6. 🇫🇷 **French (`fr`):** Standard French (Français).
+7. 🇸🇦 **Arabic (`ar`):** Modern Standard Arabic (العربية).
+8. 🇧🇩 **Bengali (`bn`):** Standard Bengali (বাংলা).
+9. 🇵🇹 **Portuguese (`pt`):** European & Brazilian Portuguese (Português).
+10. 🇵🇰 **Urdu (`ur`):** Nastaliq Urdu (اردو).
+11. 🟢 **Tatar (`tt`):** Tatar language (Татарча).
+12. 📜 **Old Church Slavonic (`cu`):** Epic 12th-century Slavic orthography (Старослѣвяньскъ).
+
+### Resolution Priority Order (`App.detectInitialLanguage()`)
+1. **URL Hash (`#lang=code` or `#code`):** Explicit link deep-link override.
+2. **Browser Preference (`navigator.languages` / `navigator.language`):** Automatic detection of user browser settings (e.g. `en-US` -> `en`).
+3. **Local Storage (`localStorage.getItem('dev_course_lang')`):** User's manual selection persistence.
+4. **Fallback:** Russian (`ru`).
+
+---
+
+## 5. Canvas 4K Certificate Generator & Stamp Specification
+
+### Rules & Design System
+- **Strict English-Only Rule:** All text rendered on the canvas diploma remains 100% in English (`DIPLOMA OF SENIORITY`, `INTERCITY INSTITUTE OF SENIOR SOFTWARE ENGINEERING`, `HAVING SUCCESSFULLY DEMONSTRATED SUPREME INCOMPETENCE...`), regardless of the active UI locale.
+- **Dimensions:** Base `2400px x 1700px` (exported as PNG).
+- **Blue Wet-Ink Rubber Stamp:**
+  - **Outer Circle Radius:** `135px`.
+  - **Arc Text:** `YOU ARE ABSOLUTELY RIGHT ★` (`17px Inter ExtraBold`).
+  - **Center Icon:** Heavy Checkmark `✔` (`48px`).
+  - **Inner Label:** `100% CORRECT` (`16px`) and `VERIFIED TRUTH` (`12px`).
+
+---
+
+## 6. Local Development & Deployment
+
+### Running Locally
+To launch a local development HTTP server:
+```bash
+python3 -m http.server 8080
+# or
+npx serve -l 3000
+```
+Then open `http://localhost:8080` in your web browser.
+
+### Cloudflare Workers & Pages Deployment
+The repository includes a root `wrangler.toml`:
+```toml
+name = "dev-in-60-minutes"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "."
+```
+
+To deploy via Wrangler CLI:
+```bash
+npx wrangler deploy
+```
+
+---
+
+## 7. License & Disclaimer
+
+© 2026 Dev in 60 Minutes Intercity Academy.
+100% Satirical Parody Project for Developers. Created for entertainment and Pair Programming demonstration purposes.
