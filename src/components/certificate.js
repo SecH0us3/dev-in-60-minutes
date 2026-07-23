@@ -12,7 +12,7 @@ export class CertificateGenerator {
 
   render() {
     this.container.innerHTML = `
-      <div class="space-y-8 max-w-4xl mx-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
         <!-- Name Customizer Bar -->
         <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 border border-[#e2e8f0] bg-white">
           <label class="text-xs font-bold text-[#64748b] uppercase tracking-wider whitespace-nowrap">Имя в дипломе:</label>
@@ -22,43 +22,42 @@ export class CertificateGenerator {
           </button>
         </div>
 
-        <!-- Canvas Display Container -->
-        <div class="glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex flex-col items-center gap-3 shadow-2xl relative">
-          <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-xl border border-slate-200"></canvas>
-          <p class="text-center text-sm sm:text-base font-bold text-blue-600 pt-1">
-            при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}
-          </p>
-        </div>
-
-        <!-- Action & Share Toolbar -->
-        <div class="glass-card p-6 rounded-2xl space-y-4 bg-white border border-[#e2e8f0]">
-          <h4 class="text-xs uppercase font-bold text-[#64748b] tracking-widest text-center">Поделиться успехами и трудоустроиться:</h4>
-          
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <button id="download-cert-btn" class="bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-3 rounded-xl shimmer-btn shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
-              <i class="fa-solid fa-download"></i> Скачать PNG
-            </button>
-
-            <button id="copy-cert-btn" class="bg-blue-600 text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
-              <i class="fa-solid fa-copy"></i> Копировать
-            </button>
-
-            <button id="share-linkedin-btn" class="bg-[#0077b5] text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
-              <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </button>
-
-            <button id="share-twitter-btn" class="bg-[#1da1f2] text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-sky-600 transition-colors flex items-center justify-center gap-2">
-              <i class="fa-brands fa-x-twitter"></i> Twitter/X
-            </button>
-
-            <button id="share-telegram-btn" class="bg-[#24a1de] text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-sky-500 transition-colors col-span-2 sm:col-span-1 flex items-center justify-center gap-2">
-              <i class="fa-brands fa-telegram"></i> Telegram
-            </button>
+        <!-- Main Content Area: Canvas + Icon Action Toolbar on the Right -->
+        <div class="flex flex-col lg:flex-row items-center lg:items-start gap-5">
+          <!-- Canvas Display Container -->
+          <div class="flex-1 w-full glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex flex-col items-center gap-3 shadow-2xl relative">
+            <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-xl border border-slate-200"></canvas>
+            <p class="text-center text-sm sm:text-base font-bold text-blue-600 pt-1">
+              при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}
+            </p>
           </div>
 
-          <div class="pt-4 text-center border-t border-[#e2e8f0]">
-            <button id="restart-btn" class="text-xs font-semibold text-[#64748b] hover:text-[#059669] transition-colors underline">
-              🔄 Пройти еще один 60-минутный курс и стать CTO
+          <!-- Icon-Only Action Toolbar (Placed to the Right) -->
+          <div class="glass-card p-3 rounded-2xl bg-white border border-[#e2e8f0] flex flex-row lg:flex-col items-center justify-center gap-3 shadow-xl shrink-0">
+            <button id="download-cert-btn" title="Скачать PNG" class="w-12 h-12 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-emerald-600/20 hover:scale-110">
+              <i class="fa-solid fa-download"></i>
+            </button>
+
+            <button id="copy-cert-btn" title="Копировать в буфер обмена" class="w-12 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-blue-600/20 hover:scale-110">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+
+            <button id="share-linkedin-btn" title="Поделиться в LinkedIn" class="w-12 h-12 rounded-xl bg-[#0077b5] hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+              <i class="fa-brands fa-linkedin"></i>
+            </button>
+
+            <button id="share-twitter-btn" title="Поделиться в Twitter/X" class="w-12 h-12 rounded-xl bg-[#1da1f2] hover:bg-sky-600 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+              <i class="fa-brands fa-x-twitter"></i>
+            </button>
+
+            <button id="share-telegram-btn" title="Поделиться в Telegram" class="w-12 h-12 rounded-xl bg-[#24a1de] hover:bg-sky-500 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+              <i class="fa-brands fa-telegram"></i>
+            </button>
+
+            <div class="hidden lg:block w-8 h-[1px] bg-slate-200 my-1"></div>
+
+            <button id="restart-btn" title="Пройти ещё один курс" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#64748b] hover:text-[#059669] text-lg flex items-center justify-center transition-all hover:scale-110 border border-slate-200">
+              <i class="fa-solid fa-rotate-right"></i>
             </button>
           </div>
         </div>
