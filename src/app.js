@@ -19,6 +19,7 @@ class App {
   init() {
     this.renderLandingTestimonials();
     this.attachLandingEvents();
+    this.startGraduateCounter();
 
     // Initialize Sub-Components
     const wizardContainer = document.getElementById('step-wizard');
@@ -100,6 +101,25 @@ class App {
       }
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  startGraduateCounter() {
+    const counterEl = document.getElementById('graduate-counter-text');
+    if (!counterEl) return;
+
+    const updateCounter = () => {
+      const now = new Date();
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const minutesToday = Math.floor((now.getTime() - startOfDay) / 60000);
+
+      // Base count (13,640 at midnight) + 1 graduate added for every minute elapsed today
+      const count = 13640 + minutesToday;
+      const formatted = count.toLocaleString('ru-RU');
+      counterEl.textContent = `${formatted} Senior-разработчиков выпущено сегодня`;
+    };
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
   }
 }
 
