@@ -46,8 +46,8 @@ export class CertificateGenerator {
               <i class="fa-brands fa-linkedin"></i>
             </button>
 
-            <button id="share-twitter-btn" title="Поделиться в Twitter/X" class="w-12 h-12 rounded-xl bg-[#1da1f2] hover:bg-sky-600 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
-              <i class="fa-brands fa-x-twitter"></i>
+            <button id="share-twitter-btn" title="Поделиться в X (Twitter)" class="w-12 h-12 rounded-xl bg-black hover:bg-slate-800 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+              <span class="font-black text-lg leading-none">X</span>
             </button>
 
             <button id="share-telegram-btn" title="Поделиться в Telegram" class="w-12 h-12 rounded-xl bg-[#24a1de] hover:bg-sky-500 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
