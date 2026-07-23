@@ -21,7 +21,7 @@ export class CertificateGenerator {
           <h2 class="text-3xl sm:text-5xl font-black text-[#0f172a]">Вы — Senior Staff Lead Architect!</h2>
           <p class="text-sm sm:text-base font-bold text-blue-600">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
           <p class="text-sm text-[#64748b] max-w-lg mx-auto pt-1 font-medium">
-            Официальный международный сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
+            Официальный междугородний сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
           </p>
         </div>
 
@@ -201,7 +201,7 @@ export class CertificateGenerator {
 
     ctx.fillStyle = '#059669';
     ctx.font = '900 28px Inter, sans-serif';
-    ctx.fillText('INTERNATIONAL INSTITUTE OF SOFTWARE ENGINEERING & AI ARCHITECTURE', width / 2, 165);
+    ctx.fillText('INTERCITY INSTITUTE OF SOFTWARE ENGINEERING & AI ARCHITECTURE', width / 2, 165);
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '900 72px Inter, sans-serif';
