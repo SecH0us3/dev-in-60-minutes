@@ -9,7 +9,7 @@ export const translations = {
       badge: "НОВАЯ ЭРА В ОБУЧЕНИИ ПРОГРАММИРОВАНИЮ",
       titleStart: "Войти в IT за",
       titleHighlight: "60 минут",
-      titleEnd: ". Абсолютно бесплатно.",
+      titleEnd: "Абсолютно бесплатно",
       subtitle: "Хватит учиться годами и платить сотни тысяч рублей. Наш ультра-короткий интенсив открывает двери в Big Tech за один обеденный перерыв.",
       startBtn: "🚀 Начать свой 60-минутный курс",
       demoBtn: "▶ Смотреть демо-урок"
@@ -88,7 +88,7 @@ export const translations = {
       badge: "A NEW ERA IN CODING EDUCATION",
       titleStart: "Break into IT in",
       titleHighlight: "60 Minutes",
-      titleEnd: ". 100% Free.",
+      titleEnd: "100% Free",
       subtitle: "Stop spending years and tens of thousands of dollars. Our ultra-compressed bootcamp opens doors to Big Tech in a single lunch break.",
       startBtn: "🚀 Start Your 60-Minute Bootcamp",
       demoBtn: "▶ Watch Demo Lecture"
@@ -167,7 +167,7 @@ export const translations = {
       badge: "UNA NUEVA ERA EN LA EDUCACIÓN DE PROGRAMACIÓN",
       titleStart: "Conviértete en Senior Dev en",
       titleHighlight: "60 Minutos",
-      titleEnd: ". 100% Gratis.",
+      titleEnd: "100% Gratis",
       subtitle: "Deja de gastar años y miles de dólares. Nuestro bootcamp ultracomprimido abre las puertas a Big Tech en un solo descanso para almorzar.",
       startBtn: "🚀 Iniciar tu Bootcamp de 60 Minutos",
       demoBtn: "▶ Ver Lección de Demostración"
@@ -246,7 +246,7 @@ export const translations = {
       badge: "编程教育的新时代",
       titleStart: "只需",
       titleHighlight: "60分钟",
-      titleEnd: "成为高级工程师。完全免费。",
+      titleEnd: "成为高级工程师 · 完全免费",
       subtitle: "别再花费数年时间和成千上万的学费。我们极速压缩的训练营在一个午休时间就能打开通往大厂Big Tech的大门。",
       startBtn: "🚀 启动你的60分钟训练营",
       demoBtn: "▶ 观看演示试听课"
