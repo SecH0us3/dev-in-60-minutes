@@ -156,5 +156,163 @@ export const translations = {
     footer: {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
     }
+  },
+  es: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "Desarrolladores Senior graduados hoy",
+      startBtn: "Iniciar Curso"
+    },
+    hero: {
+      badge: "UNA NUEVA ERA EN LA EDUCACIÓN DE PROGRAMACIÓN",
+      titleStart: "Conviértete en Senior Dev en",
+      titleHighlight: "60 Minutos",
+      titleEnd: ". 100% Gratis.",
+      subtitle: "Deja de gastar años y miles de dólares. Nuestro bootcamp ultracomprimido abre las puertas a Big Tech en un solo descanso para almorzar.",
+      startBtn: "🚀 Iniciar tu Bootcamp de 60 Minutos",
+      demoBtn: "▶ Ver Lección de Demostración"
+    },
+    metrics: {
+      salary: "$180,000 / año",
+      salaryLabel: "Salario Promedio de Graduados",
+      faang: "100% FAANG",
+      faangLabel: "Demanda Garantizada en el Mercado",
+      time: "59 min 59 seg",
+      timeLabel: "Duración Total del Curso"
+    },
+    videoCard: {
+      liveBadge: "Transmisión en Vivo del Taller",
+      timeLeft: "Tiempo Restante: 59:59",
+      playText: "Haz clic para iniciar la clase magistral de 60 minutos",
+      moduleInfo: "Módulo 1 de 1: 'Toda la Ingeniería de Software en 1 Hora'",
+      completion: "100% Completado"
+    },
+    testimonials: {
+      title: "Historias de Éxito de Graduados",
+      subtitle: "Reseñas reales de personas que transformaron sus vidas en 1 hora"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "Mapa de Habilidades (Estilo Roadmap.sh)",
+      roadmapDesc: "Selecciona tus especializaciones y stack tecnológico",
+      rolesTitle: "1. Elige tus Especializaciones Objetivo",
+      rolesSubtitle: "Puedes seleccionar múltiples roles a la vez",
+      techTitle: "2. Marca las Tecnologías a Dominar (Cada clic aumenta tu seniority)",
+      catLanguages: "Lenguajes de Programación",
+      catFrameworks: "Frameworks y Librerías",
+      catInfra: "Infraestructura y Bases de Datos",
+      catBuzzwords: "Arquitectura y Buzzwords",
+      catArchaeology: "🏛️ Arqueología IT y Tecnología Retro",
+      calculatedSalaryLabel: "Salario Seniority Calculado tras 60 minutos:",
+      boost: "+100% Boost",
+      continueBtn: "Continuar ➔",
+      perYr: "/ año"
+    },
+    ai: {
+      badge: "👑 Examen Final del Bootcamp",
+      title: "Elige tu Asistente",
+      subtitle: "¡El verdadero secreto de un Senior Architect es elegir el Copiloto de IA correcto! Selecciona el motor que escribirá todo tu código por ti.",
+      supportsStack: "Soporta 100% del stack",
+      faangReady: "FAANG Ready",
+      footerNote: "¡Al hacer clic, tu Copiloto de IA generará tu Diploma Oficial de Senior Engineer!",
+      continueBtn: "Continuar ➔"
+    },
+    certUI: {
+      nameLabel: "Nombre en el Diploma:",
+      namePlaceholder: "Ingresa tu nombre completo",
+      updateBtn: "Actualizar Diploma",
+      poweredBy: "impulsado por",
+      tooltips: {
+        download: "Descargar PNG",
+        copy: "Copiar al portapapeles",
+        linkedin: "Compartir en LinkedIn",
+        twitter: "Compartir en X (Twitter)",
+        telegram: "Compartir en Telegram",
+        restart: "Tomar otro bootcamp de 60 minutos"
+      },
+      copySuccess: "¡Diploma copiado con éxito al portapapeles!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
+  },
+  zh: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "名高级工程师今日毕业",
+      startBtn: "开始课程"
+    },
+    hero: {
+      badge: "编程教育的新时代",
+      titleStart: "只需",
+      titleHighlight: "60分钟",
+      titleEnd: "成为高级工程师。完全免费。",
+      subtitle: "别再花费数年时间和成千上万的学费。我们极速压缩的训练营在一个午休时间就能打开通往大厂Big Tech的大门。",
+      startBtn: "🚀 启动你的60分钟训练营",
+      demoBtn: "▶ 观看演示试听课"
+    },
+    metrics: {
+      salary: "$180,000 / 年",
+      salaryLabel: "毕业生平均年薪",
+      faang: "100% FAANG",
+      faangLabel: "市场高薪需求保障",
+      time: "59分59秒",
+      timeLabel: "课程总时长"
+    },
+    videoCard: {
+      liveBadge: "大师课实时直播中",
+      timeLeft: "剩余时间: 59:59",
+      playText: "点击开始60分钟大师课",
+      moduleInfo: "模块 1/1：‘1小时掌握全球所有软件工程’",
+      completion: "100% 完成"
+    },
+    testimonials: {
+      title: "学员成功故事",
+      subtitle: "用1小时改变人生的真实学员评价"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "技能路线图 (Roadmap.sh 风格)",
+      roadmapDesc: "选择你的目标专业与技术栈",
+      rolesTitle: "1. 选择你的目标职位",
+      rolesSubtitle: "你可以同时选择多个方向",
+      techTitle: "2. 勾选要掌握的技术（每次点击提升你的资历）",
+      catLanguages: "编程语言",
+      catFrameworks: "框架与类库",
+      catInfra: "基础设施与数据库",
+      catBuzzwords: "架构与前沿概念",
+      catArchaeology: "🏛️ IT考古与复古技术",
+      calculatedSalaryLabel: "60分钟后预估资历年薪：",
+      boost: "+100% 提升",
+      continueBtn: "继续 ➔",
+      perYr: "/ 年"
+    },
+    ai: {
+      badge: "👑 训练营终极考核",
+      title: "选择你的AI副驾驶",
+      subtitle: "资深架构师真正的秘密就是选择正确的AI助手！选择为你编写所有代码的引擎。",
+      supportsStack: "支持 100% 技术栈",
+      faangReady: "FAANG Ready",
+      footerNote: "点击后，你的AI副驾驶将为你生成官方高级工程师毕业证书！",
+      continueBtn: "继续 ➔"
+    },
+    certUI: {
+      nameLabel: "证书姓名：",
+      namePlaceholder: "输入你的姓名",
+      updateBtn: "更新证书",
+      poweredBy: "由以下AI驱动",
+      tooltips: {
+        download: "下载 PNG",
+        copy: "复制到剪贴板",
+        linkedin: "分享到 LinkedIn",
+        twitter: "分享到 X (Twitter)",
+        telegram: "分享到 Telegram",
+        restart: "再参加一次60分钟训练营"
+      },
+      copySuccess: "证书已成功复制到剪贴板！"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
   }
 };

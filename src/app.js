@@ -48,13 +48,23 @@ class App {
     this.applyLanguage();
   }
 
+  getLangFlag(lang) {
+    switch (lang) {
+      case 'ru': return '🇷🇺';
+      case 'en': return '🇬🇧';
+      case 'es': return '🇪🇸';
+      case 'zh': return '🇨🇳';
+      default: return '🌐';
+    }
+  }
+
   applyLanguage() {
     const t = translations[this.currentLang] || translations.ru;
 
     // Update Lang Switcher Badge & Flag
     const langFlagEl = document.getElementById('current-lang-flag');
     const langTextEl = document.getElementById('current-lang-text');
-    if (langFlagEl) langFlagEl.textContent = this.currentLang === 'ru' ? '🇷🇺' : '🇬🇧';
+    if (langFlagEl) langFlagEl.textContent = this.getLangFlag(this.currentLang);
     if (langTextEl) langTextEl.textContent = this.currentLang.toUpperCase();
 
     // Update Navbar & Hero
@@ -132,7 +142,9 @@ class App {
   }
 
   toggleLanguage() {
-    this.currentLang = this.currentLang === 'ru' ? 'en' : 'ru';
+    const langOrder = ['ru', 'en', 'es', 'zh'];
+    const nextIdx = (langOrder.indexOf(this.currentLang) + 1) % langOrder.length;
+    this.currentLang = langOrder[nextIdx];
     localStorage.setItem('dev_course_lang', this.currentLang);
     this.applyLanguage();
   }
@@ -211,9 +223,13 @@ class App {
     const minutesToday = Math.floor((now.getTime() - startOfDay) / 60000);
 
     const count = 13640 + minutesToday;
-    const locale = this.currentLang === 'en' ? 'en-US' : 'ru-RU';
+    let locale = 'ru-RU';
+    if (this.currentLang === 'en') locale = 'en-US';
+    else if (this.currentLang === 'es') locale = 'es-ES';
+    else if (this.currentLang === 'zh') locale = 'zh-CN';
+
     const formatted = count.toLocaleString(locale);
-    const suffix = translations[this.currentLang]?.nav?.graduatesSuffix || 'Senior Developers Graduated Today';
+    const suffix = translations[this.currentLang]?.nav?.graduatesSuffix || 'Senior-разработчиков выпущено сегодня';
     
     counterEl.textContent = `${formatted} ${suffix}`;
   }
