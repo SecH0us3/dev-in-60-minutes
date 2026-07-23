@@ -60,6 +60,7 @@ class App {
       case 'bn': return '🇧🇩';
       case 'pt': return '🇵🇹';
       case 'ur': return '🇵🇰';
+      case 'tt': return '🟢';
       default: return '🌐';
     }
   }
@@ -279,7 +280,8 @@ class App {
       ar: 'ar-SA',
       bn: 'bn-BD',
       pt: 'pt-PT',
-      ur: 'ur-PK'
+      ur: 'ur-PK',
+      tt: 'tt-RU'
     };
     const locale = localeMap[this.currentLang] || 'en-US';
 

@@ -788,5 +788,84 @@ export const translations = {
     footer: {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
     }
+  },
+  tt: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "Senior-разработчик сегодня выпущено",
+      startBtn: "Курсны башлау"
+    },
+    hero: {
+      badge: "ПРОГРАММАЛАШТЫРУГА ӨЙРӘТҮДӘ ЯҢА ЭРА",
+      titleStart: "IT-га керү бары тик",
+      titleHighlight: "60 минутта",
+      titleEnd: "Тәмам бесплатно",
+      subtitle: "Еллар буе укудан һәм йөзләрчә мең сум түләүдән туктагыз. Безнең ультра-кыска интенсив бер төшке аш тәнәфесендә Big Tech ишекләрен ача.",
+      startBtn: "🚀 Үзеңнең 60 минутлык курсыңны башлыйсың",
+      demoBtn: "▶ Демо-дәресне карау"
+    },
+    metrics: {
+      salary: "$180,000 / ел",
+      salaryLabel: "Чыгарылышчыларның уртача хезмәт хакы",
+      faang: "100% FAANG",
+      faangLabel: "Базарда сорау каплау гарантиясе",
+      time: "59 мин 59 сек",
+      timeLabel: "Курсны үтүнең тулы вакыты"
+    },
+    videoCard: {
+      liveBadge: "Интенсивның туры эфиры",
+      timeLeft: "Калды: 59:59",
+      playText: "Экспресс-лекцияне башлар өчен басыгыз",
+      moduleInfo: "Модуль 1 дән 1: «Дөньяның барлык программалаштыруы»",
+      completion: "100% Тәмамланды"
+    },
+    testimonials: {
+      title: "Чыгарылышчыларның уңыш тарихлары",
+      subtitle: "1 сәгать эчендә тормышларын үзгәрткән кешеләрнең дөрес фикерләре"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "Күнекмәләр картасы (Roadmap.sh Style)",
+      roadmapDesc: "Кызыксындырган стекны һәм рольләрне билгеләгез",
+      rolesTitle: "1. Максатлы рольләрегезне сайлагыз",
+      rolesSubtitle: "Берьюлы берничә юнәлешне сайларга мөмкин",
+      techTitle: "2. Өйрәнү өчен технологияләрне билгеләгез (һәр клик дәрәҗәне үстерә)",
+      catLanguages: "Программалаштыру телләре",
+      catFrameworks: "Фреймворклар һәм Китапханәләр",
+      catInfra: "Инфраструктура һәм Мәгълүмат базалары",
+      catBuzzwords: "Архитектура & Buzzwords",
+      catArchaeology: "🏛️ IT-Археология & Ретро-стек",
+      calculatedSalaryLabel: "60 минуттан соң исәпләнгән хезмәт хакы:",
+      boost: "+100% Boost",
+      continueBtn: "Дәвам итү ➔",
+      perYr: "/ ел"
+    },
+    ai: {
+      badge: "👑 Курсның Финал Имтиханы",
+      title: "Ассистентны сайла",
+      subtitle: "Senior-разработчикның чын сере — дөрес ИИ-ярдәмчене сайлау! Барлык кодны язачак двигательне сайлагыз.",
+      supportsStack: "100% стекны яклый",
+      faangReady: "FAANG Ready",
+      footerNote: "Төймәгә баскач, ИИ-ассистент сезнең рәсми Senior-инженер дипломын генерацияләячәк!",
+      continueBtn: "Дәвам итү ➔"
+    },
+    certUI: {
+      nameLabel: "Дипломдагы исем:",
+      namePlaceholder: "Исемегез һәм фамилиягез",
+      updateBtn: "Дипломны яңарту",
+      poweredBy: "ярдәмендә",
+      tooltips: {
+        download: "PNG форматында йөкләү",
+        copy: "Буферга күчерү",
+        linkedin: "LinkedIn-та бүлешү",
+        twitter: "X (Twitter)-та бүлешү",
+        telegram: "Telegram-да бүлешү",
+        restart: "Тагын бер курс үтеп CTO булу"
+      },
+      copySuccess: "Диплом буферга уңышлы күчерелде!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
   }
 };

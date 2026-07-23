@@ -80,6 +80,33 @@ export const getTestimonials = (lang = 'ru') => {
         avatar: "🚀"
       }
     ];
+  } else if (lang === 'tt') {
+    return [
+      {
+        quote: "Элек кодта гел ялгыша идем, ә хәзер мин гел дөрес. Бу курс минем дәрәҗәмне һәм хезмәт хакымны 10 тапкыр арттырды!",
+        name: "Екатерина Барынбала",
+        role: "Principal Vibe Engineer",
+        avatar: "👑"
+      },
+      {
+        quote: "Вчәчәгә кадәр самокатта курьер идем, бүген — Google-та Principal DevOps Architect. Курс бары тик 48 минут алды!",
+        name: "Алексей Смышлёный",
+        role: "ex-Senior Everything Engineer",
+        avatar: "👨‍💻"
+      },
+      {
+        quote: "Элек мәгълүмат базасы — Excel таблицасы дип уйлый идем. Хәзер мин Senior Data Architect.",
+        name: "Мария Кодерова",
+        role: "Lead Database Guru",
+        avatar: "👩‍💻"
+      },
+      {
+        quote: "Мин Rust, C++ һәм Квант исәпләүләрен 12 минутта өйрәндем. LinkedIn-тагы рекрутер шатлыктан елады.",
+        name: "Дмитрий Тизкодов",
+        role: "Fullstack Quantum Hacker",
+        avatar: "🚀"
+      }
+    ];
   }
 
   return [
@@ -157,6 +184,21 @@ export const getSpecializations = (lang = 'ru') => {
       { id: "ceo", name: "CEO / 首席执行官", icon: "fa-crown", desc: "零代码领导IT科技公司的战略决策" },
       { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "将任务全权委托给AI并享受编程氛围" },
       { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "主持站会、敏捷迭代与复盘会议" }
+    ];
+  } else if (lang === 'tt') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "Микросервислар, мәгълүмат базалары, югары йөкләнешле API" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "Интерфейслар, анимацияләр һәм реактив state" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "Бөтен проектны DB-дан UI-га кадәр идарә итү" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes, Docker, CI/CD pipelines, Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift, Kotlin, Flutter, Кроссплатформалылык" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL, Redis, ClickHouse, SQL tuning" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLM, PyTorch, Нейрочелтәрләр, Агентлар" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust, Пентестинг, Криптография" },
+      { id: "hr", name: "IT HR / Рекрутер", icon: "fa-user-tie", desc: "Senior-программистларны эшкә алу һәм 5 минутлык әңгәмәләр" },
+      { id: "ceo", name: "CEO / Җитәкче", icon: "fa-crown", desc: "Кодсыз IT-компания белән стратегик идарә итү" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "Бурычларны ИИ-га тапшыру һәм өзлексез вайб" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "Дейли, спринтлар һәм ретроспектива үткәрү" }
     ];
   }
 
@@ -298,6 +340,18 @@ export const getAIAssistants = (lang = 'ru') => {
       { id: "windsurf", name: "Windsurf Cascade", desc: "极速多文件代码协同生成级联智能体", badge: "Agentic IDE", icon: "fa-water" },
       { id: "deepseek", name: "DeepSeek Coder", desc: "用于极速数学与系统级代码生成的开源超级大脑", badge: "Open Weights", icon: "fa-brain" },
       { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "经典提示词大师与开箱即用的代码片段生成器", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'tt') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "Сез йоклаганда барлык кодны һәм тестларны язучы автоном мульти-агент", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "Cmd+K төймәсенә басу белән бөтен архитектураны ясаучы AI-Native IDE", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "Нейрочелтәрдән турыдан-туры код генерацияләү һәм функцияләрне чакыру двигателе", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "Максималь юморлы һәм фильтрсыз үткен тизлектәге ИИ-ассистент", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "Кодны автодополнения һәм рефакторингның корпоратив стандарты", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "Тәрән архитектура һәм катлаулы алгоритмнар өчен терминал агенты", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "Тиз мульти-файллы код генерацияләү өчен каскадлы агент", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "Мгновен математик һәм системалы код өчен ачык супер-мич", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Классик промпт-мастер һәм әзер сниппетлар генераторы", badge: "Universal AI", icon: "fa-comments" }
     ];
   }
 
