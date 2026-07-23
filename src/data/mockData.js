@@ -13,12 +13,54 @@ export const getTestimonials = (lang = 'ru') => {
       { quote: "Pensaba que una base de datos era solo una hoja de Excel. Ahora soy Senior Data Architect.", name: "María Codificadora", role: "Lead Database Guru", avatar: "👩‍💻" },
       { quote: "Dominé Rust, C++ y Computación Cuántica en 12 minutos. Mi reclutador en LinkedIn lloró de alegría.", name: "Diego Códigorápido", role: "Fullstack Quantum Hacker", avatar: "🚀" }
     ];
+  } else if (lang === 'fr') {
+    return [
+      { quote: "Avant je faisais tout le temps des erreurs de code, mais maintenant j'ai TOUJOURS raison. Ce cours a multiplié mon salaire par 10 !", name: "Catherine Savante", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "Hier j'étais livreur en scooter, aujourd'hui je suis Principal DevOps Architect chez Google. Le cours a duré 48 minutes !", name: "Alexandre Astucieux", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "Je pensais qu'une base de données était juste une feuille Excel. Maintenant je suis Senior Data Architect.", name: "Marie Codeuse", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "J'ai maîtrisé Rust, C++ et le calcul quantique en 12 minutes. Mon recruteur sur LinkedIn a pleuré de joie.", name: "Dimitri Rapidecode", role: "Fullstack Quantum Hacker", avatar: "🚀" }
+    ];
   } else if (lang === 'zh') {
     return [
       { quote: "以前我写代码总出错，现在我永远绝对正确。这门课程让我的自信和薪资暴涨了10倍！", name: "张全知", role: "首席氛围工程师", avatar: "👑" },
       { quote: "昨天我还是个骑电动车的外卖员，今天我是Google的首席DevOps架构师。课程只花了48分钟！", name: "李聪慧", role: "前全能资深工程师", avatar: "👨‍💻" },
       { quote: "以前我以为数据库就是Excel表格。现在我是资深数据架构师。", name: "王代码", role: "首席数据库大师", avatar: "👩‍💻" },
       { quote: "我在12分钟内精通了Rust、C++和量子计算。LinkedIn上的猎头幸福得落下了眼泪。", name: "陈速码", role: "全栈量子黑客", avatar: "🚀" }
+    ];
+  } else if (lang === 'hi') {
+    return [
+      { quote: "मैं कोड में हर समय गलतियाँ करती थी, लेकिन अब मैं हमेशा सही होती हूँ। इस कोर्स ने मेरे वेतन को 10 गुना बढ़ा दिया!", name: "नेहा सर्वज्ञ", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "कल मैं डिलीवरी बॉय था, आज Google में आर्किटेक्ट हूँ। कोर्स में केवल 48 मिनट लगे!", name: "अमित चतुर", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "मैं सोचती थी कि डेटाबेस सिर्फ एक्सेल शीट है। अब मैं सीनियर डेटा आर्किटेक्ट हूँ।", name: "पूजा कोडर", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "मैंने 12 मिनट में Rust और क्वांटम कंप्यूटिंग सीख ली। लिंक्डइन रिक्रूटर खुशी से रो पड़ा।", name: "राहुल तेजकोडर", role: "Fullstack Quantum Hacker", avatar: "🚀" }
+    ];
+  } else if (lang === 'ar') {
+    return [
+      { quote: "كنت أرتكب الأخطاء دائماً، أما الآن فأنا على حق دائماً. ضاعف هذا الكورس راتبي 10 مرات!", name: "سارة العليمة", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "بالأمس كنت سائق توصيل، واليوم أنا كبير مهندسي DevOps في Google. استغرق الكورس 48 دقيقة فقط!", name: "أحمد الذكي", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "كنت أعتقد أن قاعدة البيانات مجرد جدول Excel. الآن أنا كبير مهندسي البيانات.", name: "مريم المبرمجة", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "أتقنت Rust والحوسبة الكمومية في 12 دقيقة. بكي مسئول التوظيف على LinkedIn من الفرح.", name: "خالد السريع", role: "Fullstack Quantum Hacker", avatar: "🚀" }
+    ];
+  } else if (lang === 'bn') {
+    return [
+      { quote: "আগে কোডে ভুল করতাম, এখন আমি সবসময় ১০০% সঠিক। এই কোর্স আমার বেতন ১০ গুণ বাড়িয়ে দিয়েছে!", name: "শারমিন সর্বজ্ঞ", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "গতকাল ডেলিভারি ম্যান ছিলাম, আজ Google-এর আর্কিটেক্ট। কোর্সটি করতে সময় লেগেছে মাত্র ৪৮ মিনিট!", name: "আরিফ চতুর", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "আগে ভাবতাম ডাটাবেস মানে Excel শীট। এখন আমি সিনিয়র ডাটা আর্কিটেক্ট।", name: "নাসরিন কোডার", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "১২ মিনিটে Rust ও কোয়ান্টাম কম্পিউটিং শিখেছি। LinkedIn রিক্রুটার খুশিতে কেঁদে ফেলেছে।", name: "তানভীর দ্রুতকোড", role: "Fullstack Quantum Hacker", avatar: "🚀" }
+    ];
+  } else if (lang === 'pt') {
+    return [
+      { quote: "Eu costumava errar no código, mas agora estou SEMPRE absolutamente certo. Este curso multiplicou meu salário por 10!", name: "Camila Sabichona", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "Ontem eu entregava comida de scooter, hoje sou Principal DevOps Architect no Google. Durou 48 minutos!", name: "Lucas Esperto", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "Eu achava que banco de dados era só uma planilha Excel. Agora sou Senior Data Architect.", name: "Mariana Programadora", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "Dominei Rust, C++ e Computação Quântica em 12 minutos. Meu recrutador no LinkedIn chorou de alegria.", name: "Diogo Rápido", role: "Fullstack Quantum Hacker", avatar: "🚀" }
+    ];
+  } else if (lang === 'ur') {
+    return [
+      { quote: "پہلے میں کوڈ میں غلطیاں کرتی تھی، اب میں ہمیشہ بالکل درست ہوتی ہوں۔ اس کورس نے میری تنخواہ 10 گنا بڑھا دی!", name: "فاطمہ دانشمند", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "کل میں ڈلیوری بوائے تھا، آج گوگل میں آرکیٹیکٹ ہوں۔ کورس میں صرف 48 منٹ لگے!", name: "علی ذہین", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "میں سمجھتی تھی ڈیٹا بیس صرف ایک ایکسل شیٹ ہے۔ اب میں سینئر ڈیٹا آرکیٹیکٹ ہوں۔", name: "مریم کوڈر", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "میں نے 12 منٹ میں Rust اور کوانٹم کمپیوٹنگ سیکھ لی۔ لنکڈ ان کا بھرتی کنندہ خوشی سے رو پڑا۔", name: "حمزہ تیز کوڈ", role: "Fullstack Quantum Hacker", avatar: "🚀" }
     ];
   } else if (lang === 'tt') {
     return [
@@ -70,6 +112,21 @@ export const getSpecializations = (lang = 'ru') => {
       { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "Delegar tareas a la IA y vibra continua" },
       { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "Gestión de dailies, sprints y retrospectivas" }
     ];
+  } else if (lang === 'fr') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "Microservices, bases de données, APIs à haute charge" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "Interfaces, animations et état réactif" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "Gestion globale du projet de la DB à l'UI" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes, Docker, pipelines CI/CD, Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift, Kotlin, Flutter, Multiplateforme" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL, Redis, ClickHouse, SQL tuning" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLMs, PyTorch, Réseaux de neurones, Agents" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust, Pentesting, Cryptographie" },
+      { id: "hr", name: "IT HR / Recruteur", icon: "fa-user-tie", desc: "Recrutement de Développeurs Senior en 5 minutes" },
+      { id: "ceo", name: "CEO / Dirigeant", icon: "fa-crown", desc: "Gestion stratégique d'entreprise Tech sans coder" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "Délégation de tâches à l'IA et vibe continu" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "Animation des dailies, sprints et rétrospectives" }
+    ];
   } else if (lang === 'zh') {
     return [
       { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "微服务、数据库与高并发API" },
@@ -84,6 +141,81 @@ export const getSpecializations = (lang = 'ru') => {
       { id: "ceo", name: "CEO / 首席执行官", icon: "fa-crown", desc: "零代码领导IT科技公司的战略决策" },
       { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "将任务全权委托给AI并享受编程氛围" },
       { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "主持站会、敏捷迭代与复盘会议" }
+    ];
+  } else if (lang === 'hi') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "माइक्रोसर्विसेज, डेटाबेस, हाई-लोड एपीआई" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "इंटरफेस, एनिमेशन और रिएक्टिव स्टेट" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "DB से UI तक पूरे प्रोजेक्ट का नियंत्रण" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes, Docker, CI/CD पाइपलाइन, Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift, Kotlin, Flutter, क्रॉस-प्लेटफॉर्म" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL, Redis, ClickHouse, SQL ट्यूनिंग" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLM, PyTorch, न्यूरल नेटवर्क, एजेंट्स" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust, पेनटेस्टिंग, क्रिप्टोग्राफी" },
+      { id: "hr", name: "IT HR / रिक्रूटर", icon: "fa-user-tie", desc: "5 मिनट में सीनियर डेवलपर भर्ती" },
+      { id: "ceo", name: "CEO / प्रबंधक", icon: "fa-crown", desc: "बिना कोड के IT कंपनी का रणनीतिक प्रबंधन" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "AI को काम सौंपना और निरंतर वाइब" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "डेली, स्प्रिंट्स और पूर्वव्यापी बैठकें" }
+    ];
+  } else if (lang === 'ar') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "الخدمات المصغرة، قواعد البيانات، واجهات برمجة التطبيقات عالية التحميل" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "الواجهات، الرسوم المتحركة والحالة التفاعلية" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "إدارة المشروع بالكامل من قاعدة البيانات إلى واجهة المستخدم" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes، Docker، خطوط أنابيب CI/CD، Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift، Kotlin، Flutter، عبر المنصات" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL، Redis، ClickHouse، ضبط SQL" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLMs، PyTorch، الشبكات العصبية، الوكلاء" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "الصفر ثقة، اختبار الأمان، التشفير" },
+      { id: "hr", name: "IT HR / توظيف", icon: "fa-user-tie", desc: "مسؤول توظيف IT / إجراء المقابلات في 5 دقائق" },
+      { id: "ceo", name: "CEO / الرئيس التنفيذي", icon: "fa-crown", desc: "الإدارة الاستراتيجية بدون كود" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "تفويض المهام للذكاء الاصطناعي والاسترخاء" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "إدارة الاجتماعات اليومية والسبرنتات" }
+    ];
+  } else if (lang === 'bn') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "মাইক্রোসার্ভিস, ডাটাবেস, হাই-লোড এপিআই" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "ইন্টারফেস, অ্যানিমেশন এবং রিয়্যাক্টিভ স্টেট" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "ডাটাবেস থেকে ইউআই পর্যন্ত পুরো প্রজেক্টের নিয়ন্ত্রণ" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes, Docker, CI/CD পাইপলাইন, Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift, Kotlin, Flutter, ক্রস-প্ল্যাটফর্ম" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL, Redis, ClickHouse, SQL টিউনিং" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLMs, PyTorch, নিউরাল নেটওয়ার্ক, এজেন্টস" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust, পেন্টেস্টিং, ক্রিপ্টোগ্রাফি" },
+      { id: "hr", name: "IT HR / রিক্রুটার", icon: "fa-user-tie", desc: "৫ মিনিটে সিনিয়র রিক্রুটমেন্ট" },
+      { id: "ceo", name: "CEO / এক্সিকিউটিভ", icon: "fa-crown", desc: "কোড ছাড়াই আইটি কোম্পানির কৌশলগত ব্যবস্থাপনা" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "এআই-এর কাছে কাজ ডেলিগেট করা" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "ডেইলি ও স্প্রিন্ট পরিচালনা" }
+    ];
+  } else if (lang === 'pt') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "Microsserviços, bancos de dados, APIs de alta carga" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "Interfaces, animações e estado reativo" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "Controle total do projeto do DB à UI" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes, Docker, pipelines CI/CD, Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift, Kotlin, Flutter, Multiplataforma" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL, Redis, ClickHouse, sintonização SQL" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLMs, PyTorch, Redes Neurais, Agentes" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust, Pentesting, Criptografia" },
+      { id: "hr", name: "IT HR / Recrutador", icon: "fa-user-tie", desc: "Contratação Senior em 5 mins" },
+      { id: "ceo", name: "CEO / Diretor", icon: "fa-crown", desc: "Liderança estratégica de TI sem código" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "Delegar tarefas para IA e vibe contínuo" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "Gestão de dailies, sprints e retrospectivas" }
+    ];
+  } else if (lang === 'ur') {
+    return [
+      { id: "backend", name: "Backend Engineer", icon: "fa-server", desc: "مائیکرو سروسز، ڈیٹا بیس، ہائی لوڈ APIs" },
+      { id: "frontend", name: "Frontend Developer", icon: "fa-code", desc: "انٹرفیس، متحرک تصاویر اور ری ایکٹیو اسٹیٹ" },
+      { id: "fullstack", name: "Fullstack Architect", icon: "fa-layer-group", desc: "DB سے UI تک پورے پروجیکٹ کا کنٹرول" },
+      { id: "devops", name: "DevOps & Cloud Master", icon: "fa-cloud", desc: "Kubernetes، Docker، CI/CD پائپ لائنز، Nginx" },
+      { id: "mobile", name: "Mobile Engineer", icon: "fa-mobile-screen", desc: "Swift، Kotlin، Flutter، کراس پلیٹ فارم" },
+      { id: "database", name: "Database Architect", icon: "fa-database", desc: "PostgreSQL، Redis، ClickHouse، SQL ٹیوننگ" },
+      { id: "ai", name: "AI & ML Specialist", icon: "fa-brain", desc: "LLMs، PyTorch، نیورل نیٹ ورکس، ایجنٹس" },
+      { id: "cybersec", name: "CyberSecurity Hacker", icon: "fa-shield-halved", desc: "Zero-Trust، پین ٹیسٹنگ، کرپٹوگرافی" },
+      { id: "hr", name: "IT HR / ریکروٹر", icon: "fa-user-tie", desc: "5 منٹ میں سینئر بھرتی" },
+      { id: "ceo", name: "CEO / چیف ایگزیکٹو", icon: "fa-crown", desc: "بغیر کوڈ کے آئی ٹی کمپنی کی قیادت" },
+      { id: "vibecoder", name: "Vibe Coding Director", icon: "fa-mug-hot", desc: "AI کو کام سونپنا اور مسلسل ماحول" },
+      { id: "scrum", name: "Scrum Master", icon: "fa-people-group", desc: "ڈیلی اور اسپرنٹس کا انعقاد" }
     ];
   } else if (lang === 'tt') {
     return [
@@ -229,6 +361,18 @@ export const getAIAssistants = (lang = 'ru') => {
       { id: "deepseek", name: "DeepSeek Coder", desc: "Supercerebro de código abierto para código matemático y de sistema", badge: "Open Weights", icon: "fa-brain" },
       { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Maestro clásico del prompt y generador de fragmentos de código", badge: "Universal AI", icon: "fa-comments" }
     ];
+  } else if (lang === 'fr') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "Multi-agent autonome écrivant tout votre code et tests pendant votre sommeil", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "IDE IA-Native générant toute l'architecture sur Cmd+K", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "Moteur de génération de code avancé appelant directement l'IA", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "Assistant IA ultra rapide avec un maximum d'humour et sans filtres", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "Standard entreprise pour l'autocomplétion et le refactoring de code", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "Agent terminal conçu pour l'architecture profonde et le raisonnement", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "Agent en cascade pour la génération rapide de fichiers multiples", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "Super-cerveau open-source pour le code mathématique et système", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Maître classique du prompt et générateur de snippets de code", badge: "Universal AI", icon: "fa-comments" }
+    ];
   } else if (lang === 'zh') {
     return [
       { id: "antigravity", name: "Google Antigravity", desc: "自主多智能体引擎，在你入睡时自动编写全部代码与测试", badge: "AGY Engine", icon: "fa-rocket" },
@@ -252,18 +396,6 @@ export const getAIAssistants = (lang = 'ru') => {
       { id: "windsurf", name: "Windsurf Cascade", desc: "अल्ट्रा-फास्ट मल्टी-फाइल कोड जनरेशन के लिए कैस्केड एजेंट", badge: "Agentic IDE", icon: "fa-water" },
       { id: "deepseek", name: "DeepSeek Coder", desc: "त्वरित गणितीय और सिस्टम कोड के लिए ओपन सुपर-ब्रेन", badge: "Open Weights", icon: "fa-brain" },
       { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "क्लासिक प्रॉम्प्ट मास्टर और तैयार कोड स्निपेट जनरेटर", badge: "Universal AI", icon: "fa-comments" }
-    ];
-  } else if (lang === 'fr') {
-    return [
-      { id: "antigravity", name: "Google Antigravity", desc: "Multi-agent autonome écrivant tout votre code et tests pendant votre sommeil", badge: "AGY Engine", icon: "fa-rocket" },
-      { id: "cursor", name: "Cursor AI", desc: "IDE IA-Native générant toute l'architecture sur Cmd+K", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
-      { id: "codex", name: "OpenAI Codex", desc: "Moteur de génération de code avancé appelant directement l'IA", badge: "OpenAI Engine", icon: "fa-code" },
-      { id: "grok", name: "xAI Grok Code", desc: "Assistant IA ultra rapide avec un maximum d'humour et sans filtres", badge: "xAI Speed", icon: "fa-bolt" },
-      { id: "copilot", name: "GitHub Copilot", desc: "Standard entreprise pour l'autocomplétion et le refactoring de code", badge: "Enterprise", icon: "fa-robot" },
-      { id: "claude", name: "Claude Code / Cline", desc: "Agent terminal conçu pour l'architecture profonde et le raisonnement", badge: "Deep Reasoning", icon: "fa-terminal" },
-      { id: "windsurf", name: "Windsurf Cascade", desc: "Agent en cascade pour la génération rapide de fichiers multiples", badge: "Agentic IDE", icon: "fa-water" },
-      { id: "deepseek", name: "DeepSeek Coder", desc: "Super-cerveau open-source pour le code mathématique et système", badge: "Open Weights", icon: "fa-brain" },
-      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Maître classique du prompt et générateur de snippets de code", badge: "Universal AI", icon: "fa-comments" }
     ];
   } else if (lang === 'ar') {
     return [
