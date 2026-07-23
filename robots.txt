@@ -1,0 +1,29 @@
+# robots.txt for Dev in 60 Minutes
+# Official Specification: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+
+User-agent: *
+Allow: /
+
+# Explicitly Allow AI Search & Discovery Indexers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+# LLM Documentation & Sitemap References
+# https://llmstxt.org/
+# https://site.spawning.ai/spawning-ai-txt
+Sitemap: https://dev60mins.com/sitemap.xml
