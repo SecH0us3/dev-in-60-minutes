@@ -1,139 +1,39 @@
 export const getTestimonials = (lang = 'ru') => {
   if (lang === 'en') {
     return [
-      {
-        quote: "I used to make mistakes in code all the time, but now I am ALWAYS absolutely right. This course boosted my ego and salary by 10x!",
-        name: "Kate All-Knowing",
-        role: "Principal Vibe Engineer",
-        avatar: "👑"
-      },
-      {
-        quote: "Yesterday I was a scooter delivery guy, today I'm Principal DevOps Architect at Google. The course took only 48 minutes!",
-        name: "Alex Smartov",
-        role: "ex-Senior Everything Engineer",
-        avatar: "👨‍💻"
-      },
-      {
-        quote: "I used to think a database was just an Excel spreadsheet. Now I am a Senior Data Architect.",
-        name: "Maria Coderova",
-        role: "Lead Database Guru",
-        avatar: "👩‍💻"
-      },
-      {
-        quote: "I mastered Rust, C++, and Quantum Computing in 12 minutes. My recruiter on LinkedIn literally cried with joy.",
-        name: "Dmitry Fastcode",
-        role: "Fullstack Quantum Hacker",
-        avatar: "🚀"
-      }
+      { quote: "I used to make mistakes in code all the time, but now I am ALWAYS absolutely right. This course boosted my ego and salary by 10x!", name: "Kate All-Knowing", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "Yesterday I was a scooter delivery guy, today I'm Principal DevOps Architect at Google. The course took only 48 minutes!", name: "Alex Smartov", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "I used to think a database was just an Excel spreadsheet. Now I am a Senior Data Architect.", name: "Maria Coderova", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "I mastered Rust, C++, and Quantum Computing in 12 minutes. My recruiter on LinkedIn literally cried with joy.", name: "Dmitry Fastcode", role: "Fullstack Quantum Hacker", avatar: "🚀" }
     ];
   } else if (lang === 'es') {
     return [
-      {
-        quote: "Antes solía cometer errores en el código todo el tiempo, pero ahora SIEMPRE tengo toda la razón. ¡Este curso multiplicó mi salario por 10!",
-        name: "Catarina Sabionda",
-        role: "Principal Vibe Engineer",
-        avatar: "👑"
-      },
-      {
-        quote: "Ayer repartía comida en scooter, hoy soy Principal DevOps Architect en Google. ¡El curso solo duró 48 minutos!",
-        name: "Alejandro Listo",
-        role: "ex-Senior Everything Engineer",
-        avatar: "👨‍💻"
-      },
-      {
-        quote: "Pensaba que una base de datos era solo una hoja de Excel. Ahora soy Senior Data Architect.",
-        name: "María Codificadora",
-        role: "Lead Database Guru",
-        avatar: "👩‍💻"
-      },
-      {
-        quote: "Dominé Rust, C++ y Computación Cuántica en 12 minutos. Mi reclutador en LinkedIn lloró de alegría.",
-        name: "Diego Códigorápido",
-        role: "Fullstack Quantum Hacker",
-        avatar: "🚀"
-      }
+      { quote: "Antes solía cometer errores en el código todo el tiempo, pero ahora SIEMPRE tengo toda la razón. ¡Este curso multiplicó mi salario por 10!", name: "Catarina Sabionda", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "Ayer repartía comida en scooter, hoy soy Principal DevOps Architect en Google. ¡El curso solo duró 48 minutos!", name: "Alejandro Listo", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "Pensaba que una base de datos era solo una hoja de Excel. Ahora soy Senior Data Architect.", name: "María Codificadora", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "Dominé Rust, C++ y Computación Cuántica en 12 minutos. Mi reclutador en LinkedIn lloró de alegría.", name: "Diego Códigorápido", role: "Fullstack Quantum Hacker", avatar: "🚀" }
     ];
   } else if (lang === 'zh') {
     return [
-      {
-        quote: "以前我写代码总出错，现在我永远绝对正确。这门课程让我的自信和薪资暴涨了10倍！",
-        name: "张全知",
-        role: "首席氛围工程师 (Principal Vibe Engineer)",
-        avatar: "👑"
-      },
-      {
-        quote: "昨天我还是个骑电动车的外卖员，今天我是Google的首席DevOps架构师。课程只花了48分钟！",
-        name: "李聪慧",
-        role: "前全能资深工程师",
-        avatar: "👨‍💻"
-      },
-      {
-        quote: "以前我以为数据库就是Excel表格。现在我是资深数据架构师。",
-        name: "王代码",
-        role: "首席数据库大师",
-        avatar: "👩‍💻"
-      },
-      {
-        quote: "我在12分钟内精通了Rust、C++和量子计算。LinkedIn上的猎头幸福得落下了眼泪。",
-        name: "陈速码",
-        role: "全栈量子黑客",
-        avatar: "🚀"
-      }
+      { quote: "以前我写代码总出错，现在我永远绝对正确。这门课程让我的自信和薪资暴涨了10倍！", name: "张全知", role: "首席氛围工程师", avatar: "👑" },
+      { quote: "昨天我还是个骑电动车的外卖员，今天我是Google的首席DevOps架构师。课程只花了48分钟！", name: "李聪慧", role: "前全能资深工程师", avatar: "👨‍💻" },
+      { quote: "以前我以为数据库就是Excel表格。现在我是资深数据架构师。", name: "王代码", role: "首席数据库大师", avatar: "👩‍💻" },
+      { quote: "我在12分钟内精通了Rust、C++和量子计算。LinkedIn上的猎头幸福得落下了眼泪。", name: "陈速码", role: "全栈量子黑客", avatar: "🚀" }
     ];
   } else if (lang === 'tt') {
     return [
-      {
-        quote: "Элек кодта гел ялгыша идем, ә хәзер мин гел дөрес. Бу курс минем дәрәҗәмне һәм хезмәт хакымны 10 тапкыр арттырды!",
-        name: "Екатерина Барынбала",
-        role: "Principal Vibe Engineer",
-        avatar: "👑"
-      },
-      {
-        quote: "Вчәчәгә кадәр самокатта курьер идем, бүген — Google-та Principal DevOps Architect. Курс бары тик 48 минут алды!",
-        name: "Алексей Смышлёный",
-        role: "ex-Senior Everything Engineer",
-        avatar: "👨‍💻"
-      },
-      {
-        quote: "Элек мәгълүмат базасы — Excel таблицасы дип уйлый идем. Хәзер мин Senior Data Architect.",
-        name: "Мария Кодерова",
-        role: "Lead Database Guru",
-        avatar: "👩‍💻"
-      },
-      {
-        quote: "Мин Rust, C++ һәм Квант исәпләүләрен 12 минутта өйрәндем. LinkedIn-тагы рекрутер шатлыктан елады.",
-        name: "Дмитрий Тизкодов",
-        role: "Fullstack Quantum Hacker",
-        avatar: "🚀"
-      }
+      { quote: "Элек кодта гел ялгыша идем, ә хәзер мин гел дөрес. Бу курс минем дәрәҗәмне һәм хезмәт хакымны 10 тапкыр арттырды!", name: "Екатерина Барынбала", role: "Principal Vibe Engineer", avatar: "👑" },
+      { quote: "Вчәчәгә кадәр самокатта курьер идем, бүген — Google-та Principal DevOps Architect. Курс бары тик 48 минут алды!", name: "Алексей Смышлёный", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+      { quote: "Элек мәгълүмат базасы — Excel таблицасы дип уйлый идем. Хәзер мин Senior Data Architect.", name: "Мария Кодерова", role: "Lead Database Guru", avatar: "👩‍💻" },
+      { quote: "Мин Rust, C++ һәм Квант исәпләүләрен 12 минутта өйрәндем. LinkedIn-тагы рекрутер шатлыктан елады.", name: "Дмитрий Тизкодов", role: "Fullstack Quantum Hacker", avatar: "🚀" }
     ];
   }
 
   return [
-    {
-      quote: "Раньше я часто ошибалась в коде, а теперь я всегда абсолютно права. Этот курс поднял мою самооценку и оклад в 10 раз!",
-      name: "Екатерина Всезнающая",
-      role: "Principal Vibe Engineer",
-      avatar: "👑"
-    },
-    {
-      quote: "Вчера я был курьером на самокате, сегодня — Principal DevOps Architect в Google. Курс занял всего 48 минут!",
-      name: "Алексей Смышлёный",
-      role: "ex-Senior Everything Engineer",
-      avatar: "👨‍💻"
-    },
-    {
-      quote: "Раньше думала, что база данных — это табличка в Excel. Теперь я Senior Data Architect.",
-      name: "Мария Кодерова",
-      role: "Lead Database Guru",
-      avatar: "👩‍💻"
-    },
-    {
-      quote: "Я выучил Rust, C++ и Квантовые вычисления за 12 минут. Мой рекрутер в LinkedIn плакал от счастья.",
-      name: "Дмитрий Быстрокодов",
-      role: "Fullstack Quantum Hacker",
-      avatar: "🚀"
-    }
+    { quote: "Раньше я часто ошибалась в коде, а теперь я всегда абсолютно права. Этот курс поднял мою самооценку и оклад в 10 раз!", name: "Екатерина Всезнающая", role: "Principal Vibe Engineer", avatar: "👑" },
+    { quote: "Вчера я был курьером на самокате, сегодня — Principal DevOps Architect в Google. Курс занял всего 48 минут!", name: "Алексей Смышлёный", role: "ex-Senior Everything Engineer", avatar: "👨‍💻" },
+    { quote: "Раньше думала, что база данных — это табличка в Excel. Теперь я Senior Data Architect.", name: "Мария Кодерова", role: "Lead Database Guru", avatar: "👩‍💻" },
+    { quote: "Я выучил Rust, C++ и Квантовые вычисления за 12 минут. Мой рекрутер в LinkedIn плакал от счастья.", name: "Дмитрий Быстрокодов", role: "Fullstack Quantum Hacker", avatar: "🚀" }
   ];
 };
 
@@ -340,6 +240,78 @@ export const getAIAssistants = (lang = 'ru') => {
       { id: "windsurf", name: "Windsurf Cascade", desc: "极速多文件代码协同生成级联智能体", badge: "Agentic IDE", icon: "fa-water" },
       { id: "deepseek", name: "DeepSeek Coder", desc: "用于极速数学与系统级代码生成的开源超级大脑", badge: "Open Weights", icon: "fa-brain" },
       { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "经典提示词大师与开箱即用的代码片段生成器", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'hi') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "स्वायत्त मल्टी-एजेंट जो आपके सोते समय सभी कोड और टेस्ट लिखता है", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "Cmd+K पर पूरे एप्लिकेशन आर्किटेक्चर को जनरेट करने वाली AI-Native IDE", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "न्यूरल नेटवर्क एपीआई को सीधे कॉल करने वाला उन्नत कोड जनरेशन इंजन", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "अधिकतम हास्य और बिना फिल्टर वाला सुपर फास्ट AI सहायक", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "कोड ऑटो-कम्प्लीशन और रिफैक्टरिंग के लिए एंटरप्राइज मानक", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "गहरे आर्किटेक्चर और जटिल तर्क के लिए बनाया गया टर्मिनल एजेंट", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "अल्ट्रा-फास्ट मल्टी-फाइल कोड जनरेशन के लिए कैस्केड एजेंट", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "त्वरित गणितीय और सिस्टम कोड के लिए ओपन सुपर-ब्रेन", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "क्लासिक प्रॉम्प्ट मास्टर और तैयार कोड स्निपेट जनरेटर", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'fr') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "Multi-agent autonome écrivant tout votre code et tests pendant votre sommeil", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "IDE IA-Native générant toute l'architecture sur Cmd+K", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "Moteur de génération de code avancé appelant directement l'IA", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "Assistant IA ultra rapide avec un maximum d'humour et sans filtres", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "Standard entreprise pour l'autocomplétion et le refactoring de code", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "Agent terminal conçu pour l'architecture profonde et le raisonnement", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "Agent en cascade pour la génération rapide de fichiers multiples", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "Super-cerveau open-source pour le code mathématique et système", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Maître classique du prompt et générateur de snippets de code", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'ar') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "وكيل ذكي يستقل بكتابة جميع الكود والاختبارات أثناء نومك", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "بيئة تطوير ذكية تنشئ هيكل التطبيق بالكامل عند الضغط على Cmd+K", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "محرك توليد كود متقدم يدعو واجهات البرمجة مباشرة", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "مساعد ذكاء اصطناعي فائق السرعة بأقصى درجات الفكاهة وبدون قيود", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "المعيار المؤسسي لإكمال الكود وإعادة صياغته", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "وكيل موجه للأوامر مصمم للهندسة المعقدة والتفكير العميق", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "وكيل متتابع لتوليد ملفات متعددة بسرعة فائقة", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "عقل متميز مفتوح المصدر للكود الرياضي والأنظمة", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "سيد الأوامر الكلاسيكي ومولد المقاطع البرمجية الجاهزة", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'bn') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "আপনার ঘুমের সময় সমস্ত কোড ও টেস্ট লেখার স্বায়ত্তশাসিত মাল্টি-এজেন্ট", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "Cmd+K চাপলেই সম্পূর্ণ অ্যাপ্লিকেশন আর্কিটেকচার তৈরি করার এআই-নেটিভ আইডিই", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "সরাসরি নিউরাল নেটওয়ার্ক এপিআই কল করার উন্নত কোড জেনারেশন ইঞ্জিন", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "সর্বোচ্চ হাস্যরস এবং জিরো ফিল্টার সহ দ্রুততম এআই অ্যাসিস্ট্যান্ট", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "কোড অটো-কমপ্লিশন এবং রিফ্যাক্টরিংয়ের জন্য এন্টারপ্রাইজ মানদণ্ড", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "গভীর আর্কিটেকচার ও জটিল যুক্তির জন্য তৈরি টার্মিনাল এজেন্ট", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "আল্ট্রা-ফাস্ট মাল্টি-ফাইল কোড জেনারেশনের জন্য ক্যাসকেড এজেন্ট", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "দ্রুত গাণিতিক ও সিস্টেম কোডের জন্য ওপেন সুপার-ব্রেন", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "ক্লাসিক প্রম্পট মাস্টার এবং প্রস্তুত কোড সনিপেট জেনারেটর", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'pt') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "Multi-agente autónomo que escreve todo o seu código e testes enquanto dorme", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "IDE Nativa de IA que gera arquiteturas completas com Cmd+K", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "Motor avançado de geração de código chamando diretamente a IA", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "Assistente de IA ultra-rápido com máximo humor e sem filtros", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "Padrão empresarial para autocompletar código e refatorar", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "Agente de terminal construído para arquitetura profunda e raciocínio", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "Agente em cascada para geração rápida de múltiplos arquivos", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "Supercérebro open-source para código matemático e de sistema", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "Mestre clássico do prompt e gerador de snippets de código", badge: "Universal AI", icon: "fa-comments" }
+    ];
+  } else if (lang === 'ur') {
+    return [
+      { id: "antigravity", name: "Google Antigravity", desc: "خود مختار ملٹی ایجنٹ جو آپ کے سوتے ہوئے تمام کوڈ اور ٹیسٹ لکھتا ہے", badge: "AGY Engine", icon: "fa-rocket" },
+      { id: "cursor", name: "Cursor AI", desc: "Cmd+K پر پوری ایپلی کیشن کا آرکیٹیکچر بنانے والی AI-Native IDE", badge: "Most Popular", icon: "fa-wand-magic-sparkles" },
+      { id: "codex", name: "OpenAI Codex", desc: "نیورل نیٹ ورک APIs کو براہ راست کال کرنے والا جدید کوڈ جنریشن انجن", badge: "OpenAI Engine", icon: "fa-code" },
+      { id: "grok", name: "xAI Grok Code", desc: "زیادہ سے زیادہ مزاح اور بغیر فلٹرز کے ساتھ تیز ترین AI اسسٹنٹ", badge: "xAI Speed", icon: "fa-bolt" },
+      { id: "copilot", name: "GitHub Copilot", desc: "کوڈ آٹو مکمل کرنے اور ری فیکٹرنگ کے لیے انٹرپرائز معیار", badge: "Enterprise", icon: "fa-robot" },
+      { id: "claude", name: "Claude Code / Cline", desc: "گہرے آرکیٹیکچر اور پیچیدہ منطق کے لیے بنایا گیا ٹرمینل ایجنٹ", badge: "Deep Reasoning", icon: "fa-terminal" },
+      { id: "windsurf", name: "Windsurf Cascade", desc: "الٹرا فاسٹ ملٹی فائل کوڈ جنریشن کے لیے کیسکیڈ ایجنٹ", badge: "Agentic IDE", icon: "fa-water" },
+      { id: "deepseek", name: "DeepSeek Coder", desc: "فوری ریاضیاتی اور سسٹم کوڈ کے لیے اوپن سپر برین", badge: "Open Weights", icon: "fa-brain" },
+      { id: "chatgpt", name: "ChatGPT / OpenAI", desc: "کلاسیکی پرامپٹ ماسٹر اور تیار شدہ کوڈ اسنیپٹ جنریٹر", badge: "Universal AI", icon: "fa-comments" }
     ];
   } else if (lang === 'tt') {
     return [

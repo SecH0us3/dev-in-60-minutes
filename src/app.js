@@ -181,6 +181,12 @@ class App {
     const specs = getSpecializations(this.currentLang);
     const aiTools = getAIAssistants(this.currentLang);
 
+    if (this.userData.aiAssistant) {
+      const currentId = this.userData.aiAssistant.id;
+      const updatedAI = aiTools.find(a => a.id === currentId) || aiTools[0];
+      this.userData.aiAssistant = updatedAI;
+    }
+
     this.wizard.init(specs, TECH_STACK, t.wizard, this.currentLang);
     this.aiSelector.init(aiTools, t.ai, this.currentLang);
     this.certGen.init(this.userData, t.certUI);
