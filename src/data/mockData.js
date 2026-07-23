@@ -93,6 +93,22 @@ export const AI_ASSISTANTS = [
     color: "border-[#3b82f6] hover:shadow-[0_0_25px_rgba(59,130,246,0.3)]"
   },
   {
+    id: "codex",
+    name: "OpenAI Codex",
+    desc: "Продвинутый движок кодогенерации и вызова функций напрямую из нейросети",
+    badge: "OpenAI Engine",
+    icon: "fa-code",
+    color: "border-green-500 hover:shadow-[0_0_25px_rgba(34,197,94,0.3)]"
+  },
+  {
+    id: "grok",
+    name: "xAI Grok Code",
+    desc: "Сверхскоростной ИИ-ассистент с максимальным юмором и без фильтров",
+    badge: "xAI Speed",
+    icon: "fa-bolt",
+    color: "border-[#ffb95f] hover:shadow-[0_0_25px_rgba(255,185,95,0.3)]"
+  },
+  {
     id: "copilot",
     name: "GitHub Copilot",
     desc: "Корпоративный стандарт автодополнения кода и рефакторинга",
@@ -117,11 +133,27 @@ export const AI_ASSISTANTS = [
     color: "border-cyan-500 hover:shadow-[0_0_25px_rgba(6,182,212,0.3)]"
   },
   {
+    id: "deepseek",
+    name: "DeepSeek Coder",
+    desc: "Открытый супер-мозг для мгновенного математического и системного кода",
+    badge: "Open Weights",
+    icon: "fa-brain",
+    color: "border-blue-400 hover:shadow-[0_0_25px_rgba(96,165,250,0.3)]"
+  },
+  {
     id: "chatgpt",
     name: "ChatGPT / OpenAI",
     desc: "Классический промпт-мастер и генератор готовых сниппетов",
     badge: "Universal AI",
     icon: "fa-comments",
     color: "border-emerald-500 hover:shadow-[0_0_25px_rgba(16,185,129,0.3)]"
+  },
+  {
+    id: "ollama",
+    name: "Ollama / Local LLM",
+    desc: "100% локальный ИИ, работающий на вашем домашнем ноутбуке без интернета",
+    badge: "Privacy First",
+    icon: "fa-[#laptop-code]",
+    color: "border-gray-400 hover:shadow-[0_0_25px_rgba(156,163,175,0.3)]"
   }
 ];

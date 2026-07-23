@@ -18,9 +18,9 @@ export class AISelector {
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3b82f6]/10 text-[#3b82f6] border border-[#3b82f6]/30 text-xs font-bold uppercase tracking-wider">
             👑 Финальный Экзамен Курса
           </div>
-          <h2 class="text-2xl sm:text-4xl font-black text-white">Выбери своего главного ИИ-соавтора (AI Engine)</h2>
+          <h2 class="text-3xl sm:text-5xl font-black text-white">Выбери ассистента</h2>
           <p class="text-sm text-[#bbcabf] max-w-xl mx-auto">
-            Настоящий секрет Senior-программиста 2026 года — это правильный выбора AI-соавтора! Выберите нейродвижок, который будет писать за вас весь реальный код.
+            Настоящий секрет Senior-разработчика — правильный выбор ИИ-помощника! Выберите движок, который будет писать за вас весь код.
           </p>
         </div>
 
