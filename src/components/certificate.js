@@ -19,7 +19,8 @@ export class CertificateGenerator {
             🎉 ПОЗДРАВЛЯЕМ! КУРС 60 МИНУТ УСПЕШНО ЗАВЕРШЁН!
           </div>
           <h2 class="text-3xl sm:text-5xl font-black text-white">Вы — Senior Staff Lead Architect!</h2>
-          <p class="text-sm text-[#bbcabf] max-w-lg mx-auto">
+          <p class="text-sm sm:text-base font-semibold text-[#3b82f6]">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
+          <p class="text-sm text-[#bbcabf] max-w-lg mx-auto pt-1">
             Официальный международный сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
           </p>
         </div>
