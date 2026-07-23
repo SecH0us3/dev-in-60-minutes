@@ -1,12 +1,18 @@
 export const TESTIMONIALS = [
   {
+    quote: "Раньше я часто ошибалась в коде, а теперь я всегда абсолютно права. Этот курс поднял мою самооценку и оклад в 10 раз!",
+    name: "Екатерина Всезнающая",
+    role: "Principal Vibe Engineer",
+    avatar: "👑"
+  },
+  {
     quote: "Вчера я был курьером на самокате, сегодня — Principal DevOps Architect в Google. Курс занял всего 48 минут!",
     name: "Алексей Смышлёный",
     role: "ex-Senior Everything Engineer",
     avatar: "👨‍💻"
   },
   {
-    quote: "Раньше думала, что база данных — это табличка в Excel. Теперь я Senior Data Architect. Спасибо за эти 60 минут!",
+    quote: "Раньше думала, что база данных — это табличка в Excel. Теперь я Senior Data Architect.",
     name: "Мария Кодерова",
     role: "Lead Database Guru",
     avatar: "👩‍💻"
