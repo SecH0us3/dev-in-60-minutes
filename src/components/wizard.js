@@ -17,39 +17,39 @@ export class PathfinderWizard {
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
         <!-- Progress Segment Header -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4 border border-[#3c4a42]/60">
+        <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4 border border-[#e2e8f0] bg-white">
           <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-[#10b981]/20 text-[#4edea3] flex items-center justify-center font-bold text-sm">1</span>
+            <span class="w-8 h-8 rounded-full bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">1</span>
             <div>
-              <h3 class="text-sm font-bold text-white">Карта навыков (Roadmap.sh Style)</h3>
-              <p class="text-xs text-[#bbcabf]">Отметьте интересующий стек и роли</p>
+              <h3 class="text-sm font-bold text-[#0f172a]">Карта навыков (Roadmap.sh Style)</h3>
+              <p class="text-xs text-[#64748b]">Отметьте интересующий стек и роли</p>
             </div>
           </div>
           <div class="flex items-center gap-4 w-full sm:w-auto">
-            <div class="flex-1 sm:w-48 bg-[#161d19] h-2.5 rounded-full overflow-hidden border border-[#3c4a42]/40">
-              <div id="seniority-progress-bar" class="bg-[#4edea3] h-full transition-all duration-500 shadow-[0_0_10px_#4edea3]" style="width: 75%;"></div>
+            <div class="flex-1 sm:w-48 bg-slate-100 h-3 rounded-full overflow-hidden border border-[#e2e8f0]">
+              <div id="seniority-progress-bar" class="bg-[#059669] h-full transition-all duration-500 shadow-md shadow-emerald-500/50" style="width: 75%;"></div>
             </div>
-            <span id="seniority-badge" class="text-xs font-bold font-mono text-[#4edea3] bg-[#10b981]/10 px-2.5 py-1 rounded-full border border-[#10b981]/30">Seniority: 98%</span>
+            <span id="seniority-badge" class="text-xs font-bold font-mono text-[#059669] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Seniority: 98%</span>
           </div>
         </div>
 
         <!-- Step 1: Specializations Grid -->
         <div class="space-y-4">
           <div class="flex justify-between items-end">
-            <h3 class="text-lg font-bold text-white">1. Выберите ваши целевые роли</h3>
-            <span class="text-xs text-[#bbcabf]">Можно выбрать несколько направлений сразу</span>
+            <h3 class="text-lg font-bold text-[#0f172a]">1. Выберите ваши целевые роли</h3>
+            <span class="text-xs text-[#64748b] font-medium">Можно выбрать несколько направлений сразу</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="specs-grid">
             ${this.specs.map(spec => `
               <div data-spec="${spec.id}" class="spec-card glass-card-interactive p-4 rounded-xl space-y-2 ${this.selectedSpecs.has(spec.id) ? 'glass-card-selected' : ''}">
                 <div class="flex justify-between items-center">
-                  <div class="w-9 h-9 rounded-lg bg-[#161d19] text-[#4edea3] flex items-center justify-center text-base">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center text-base font-bold shadow-inner">
                     <i class="fa-solid ${spec.icon}"></i>
                   </div>
-                  <span class="text-[10px] uppercase font-bold text-[#ffb95f] bg-[#ffb95f]/10 px-2 py-0.5 rounded">High Demand</span>
+                  <span class="text-[10px] uppercase font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">High Demand</span>
                 </div>
-                <h4 class="font-bold text-sm text-white">${spec.name}</h4>
-                <p class="text-xs text-[#bbcabf] leading-snug">${spec.desc}</p>
+                <h4 class="font-bold text-sm text-[#0f172a]">${spec.name}</h4>
+                <p class="text-xs text-[#64748b] leading-snug">${spec.desc}</p>
               </div>
             `).join('')}
           </div>
@@ -57,11 +57,11 @@ export class PathfinderWizard {
 
         <!-- Step 2: Interactive Skill Checkboxes -->
         <div class="space-y-6 pt-4">
-          <h3 class="text-lg font-bold text-white">2. Отметьте технологии для изучения (каждый клик приближает выпуск)</h3>
+          <h3 class="text-lg font-bold text-[#0f172a]">2. Отметьте технологии для изучения (каждый клик приближает выпуск)</h3>
           
           <!-- Languages -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Языки программирования</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Языки программирования</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.languages.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -69,7 +69,7 @@ export class PathfinderWizard {
 
           <!-- Frameworks -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Фреймворки и Библиотеки</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Фреймворки и Библиотеки</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.frameworks.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -77,7 +77,7 @@ export class PathfinderWizard {
 
           <!-- Infra & DB -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Инфраструктура и Базы данных</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Инфраструктура и Базы данных</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.infrastructure.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -85,7 +85,7 @@ export class PathfinderWizard {
 
           <!-- Architecture & Buzzwords -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#bbcabf] font-semibold">Архитектура & Buzzwords</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Архитектура & Buzzwords</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.buzzwords.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -93,15 +93,15 @@ export class PathfinderWizard {
         </div>
 
         <!-- Dynamic Seniority & Salary Bar -->
-        <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-6 border-t-2 border-t-[#4edea3]">
+        <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-6 border-t-4 border-t-[#059669] bg-white">
           <div class="space-y-1 text-center sm:text-left">
-            <div class="text-xs text-[#bbcabf]">Расчётный уровень и оклад после 60 минут:</div>
-            <div class="text-2xl font-extrabold text-white flex items-center justify-center sm:justify-start gap-3">
-              <span id="calculated-salary" class="text-[#ffb95f]">$195,000 / год</span>
-              <span class="text-xs font-normal text-[#4edea3] bg-[#10b981]/20 px-2 py-0.5 rounded border border-[#10b981]/30">+100% Boost</span>
+            <div class="text-xs text-[#64748b] font-medium">Расчётный уровень и оклад после 60 минут:</div>
+            <div class="text-2xl font-extrabold text-[#0f172a] flex items-center justify-center sm:justify-start gap-3">
+              <span id="calculated-salary" class="text-amber-600">$195,000 / год</span>
+              <span class="text-xs font-bold text-[#059669] bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">+100% Boost</span>
             </div>
           </div>
-          <button id="finish-wizard-btn" class="w-full sm:w-auto bg-[#4edea3] text-[#003824] px-10 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-[0_0_20px_rgba(78,222,163,0.4)]">
+          <button id="finish-wizard-btn" class="w-full sm:w-auto bg-[#059669] hover:bg-emerald-700 text-white px-10 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-lg shadow-emerald-600/25">
             Продолжить ➔
           </button>
         </div>
@@ -115,9 +115,9 @@ export class PathfinderWizard {
   renderSkillPill(item) {
     const isSelected = this.selectedSkills.has(item.id);
     return `
-      <label data-skill="${item.id}" class="skill-pill cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'bg-[#10b981]/20 border-[#4edea3] text-white shadow-[0_0_12px_rgba(78,222,163,0.25)]' : 'bg-[#161d19] border-[#3c4a42]/60 text-[#bbcabf] hover:border-[#4edea3]/50'}">
+      <label data-skill="${item.id}" class="skill-pill cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'bg-emerald-50 border-[#059669] text-[#0f172a] font-bold shadow-sm shadow-emerald-500/10' : 'bg-white border-[#cbd5e1] text-[#334155] hover:border-[#059669]'}">
         <input type="checkbox" class="hidden" value="${item.id}" ${isSelected ? 'checked' : ''}>
-        <i class="fa-solid ${isSelected ? 'fa-square-check text-[#4edea3]' : 'fa-square text-[#3c4a42]'}"></i>
+        <i class="fa-solid ${isSelected ? 'fa-square-check text-[#059669]' : 'fa-square text-slate-300'}"></i>
         <span>${item.name}</span>
       </label>
     `;
@@ -154,8 +154,8 @@ export class PathfinderWizard {
         
         // Re-render skill pill
         const isSelected = this.selectedSkills.has(skillId);
-        pill.className = `skill-pill cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'bg-[#10b981]/20 border-[#4edea3] text-white shadow-[0_0_12px_rgba(78,222,163,0.25)]' : 'bg-[#161d19] border-[#3c4a42]/60 text-[#bbcabf] hover:border-[#4edea3]/50'}`;
-        pill.querySelector('i').className = `fa-solid ${isSelected ? 'fa-square-check text-[#4edea3]' : 'fa-square text-[#3c4a42]'}`;
+        pill.className = `skill-pill cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'bg-emerald-50 border-[#059669] text-[#0f172a] font-bold shadow-sm shadow-emerald-500/10' : 'bg-white border-[#cbd5e1] text-[#334155] hover:border-[#059669]'}`;
+        pill.querySelector('i').className = `fa-solid ${isSelected ? 'fa-square-check text-[#059669]' : 'fa-square text-slate-300'}`;
 
         this.updateStats();
       });

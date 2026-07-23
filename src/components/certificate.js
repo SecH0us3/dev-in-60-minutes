@@ -14,41 +14,41 @@ export class CertificateGenerator {
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
         <!-- Congratulations Banner -->
-        <div class="glass-card p-6 rounded-3xl text-center space-y-3 border-2 border-[#4edea3]/50 relative overflow-hidden">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#10b981]/20 text-[#4edea3] border border-[#10b981]/40 text-xs font-black uppercase tracking-widest">
+        <div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-3 border-2 border-emerald-200 bg-white relative overflow-hidden shadow-xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs font-black uppercase tracking-widest">
             🎉 ПОЗДРАВЛЯЕМ! КУРС 60 МИНУТ УСПЕШНО ЗАВЕРШЁН!
           </div>
-          <h2 class="text-3xl sm:text-5xl font-black text-white">Вы — Senior Staff Lead Architect!</h2>
-          <p class="text-sm sm:text-base font-semibold text-[#3b82f6]">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
-          <p class="text-sm text-[#bbcabf] max-w-lg mx-auto pt-1">
+          <h2 class="text-3xl sm:text-5xl font-black text-[#0f172a]">Вы — Senior Staff Lead Architect!</h2>
+          <p class="text-sm sm:text-base font-bold text-blue-600">при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}</p>
+          <p class="text-sm text-[#64748b] max-w-lg mx-auto pt-1 font-medium">
             Официальный международный сертификат успешно сгенерирован в высоком разрешении 4K. Введите своё имя и сохраните результат!
           </p>
         </div>
 
         <!-- Name Customizer Bar -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 border border-[#3c4a42]/60">
-          <label class="text-xs font-bold text-[#bbcabf] uppercase tracking-wider whitespace-nowrap">Имя в дипломе:</label>
-          <input type="text" id="cert-name-input" value="${this.userName}" placeholder="Введите имя и фамилию" class="w-full bg-[#161d19] border border-[#3c4a42] rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#4edea3]">
-          <button id="update-name-btn" class="w-full sm:w-auto bg-[#3b82f6] hover:bg-blue-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap">
+        <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 border border-[#e2e8f0] bg-white">
+          <label class="text-xs font-bold text-[#64748b] uppercase tracking-wider whitespace-nowrap">Имя в дипломе:</label>
+          <input type="text" id="cert-name-input" value="${this.userName}" placeholder="Введите имя и фамилию" class="w-full bg-slate-50 border border-[#cbd5e1] rounded-xl px-4 py-2.5 text-sm font-bold text-[#0f172a] focus:outline-none focus:border-[#059669]">
+          <button id="update-name-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-sm">
             Обновить диплом
           </button>
         </div>
 
         <!-- Canvas Display Container -->
-        <div class="glass-card p-3 sm:p-6 rounded-3xl border border-[#3c4a42] flex justify-center shadow-2xl relative">
-          <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-2xl border border-[#3c4a42]/40"></canvas>
+        <div class="glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex justify-center shadow-2xl relative">
+          <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-xl border border-slate-200"></canvas>
         </div>
 
         <!-- Action & Share Toolbar -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <h4 class="text-xs uppercase font-bold text-[#bbcabf] tracking-widest text-center">Поделиться успехами и трудоустроиться:</h4>
+        <div class="glass-card p-6 rounded-2xl space-y-4 bg-white border border-[#e2e8f0]">
+          <h4 class="text-xs uppercase font-bold text-[#64748b] tracking-widest text-center">Поделиться успехами и трудоустроиться:</h4>
           
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <button id="download-cert-btn" class="bg-[#4edea3] text-[#003824] font-extrabold text-xs px-4 py-3 rounded-xl shimmer-btn flex items-center justify-center gap-2">
+            <button id="download-cert-btn" class="bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-3 rounded-xl shimmer-btn shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
               <i class="fa-solid fa-download"></i> Скачать PNG
             </button>
 
-            <button id="copy-cert-btn" class="bg-[#3b82f6] text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-blue-600 transition-colors flex items-center justify-center gap-2">
+            <button id="copy-cert-btn" class="bg-blue-600 text-white font-extrabold text-xs px-4 py-3 rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
               <i class="fa-solid fa-copy"></i> Копировать
             </button>
 
@@ -65,8 +65,8 @@ export class CertificateGenerator {
             </button>
           </div>
 
-          <div class="pt-4 text-center border-t border-[#3c4a42]/40">
-            <button id="restart-btn" class="text-xs font-semibold text-[#bbcabf] hover:text-[#4edea3] transition-colors underline">
+          <div class="pt-4 text-center border-t border-[#e2e8f0]">
+            <button id="restart-btn" class="text-xs font-semibold text-[#64748b] hover:text-[#059669] transition-colors underline">
               🔄 Пройти еще один 60-минутный курс и стать CTO
             </button>
           </div>
@@ -127,20 +127,20 @@ export class CertificateGenerator {
     canvas.width = width;
     canvas.height = height;
 
-    // 3. Deep Obsidian Background
-    ctx.fillStyle = '#080c09';
+    // 3. Clean Light Porcelain Background
+    ctx.fillStyle = '#fcfdfd';
     ctx.fillRect(0, 0, width, height);
 
     // Subtle Radial Background Glow
     const bgGlow = ctx.createRadialGradient(width / 2, height / 2, 100, width / 2, height / 2, Math.max(width, height) / 1.5);
-    bgGlow.addColorStop(0, 'rgba(78, 222, 163, 0.07)');
-    bgGlow.addColorStop(0.5, 'rgba(59, 130, 246, 0.04)');
-    bgGlow.addColorStop(1, 'rgba(8, 12, 9, 0)');
+    bgGlow.addColorStop(0, 'rgba(5, 150, 105, 0.05)');
+    bgGlow.addColorStop(0.5, 'rgba(37, 99, 235, 0.03)');
+    bgGlow.addColorStop(1, 'rgba(252, 253, 253, 0)');
     ctx.fillStyle = bgGlow;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle Guilloché Watermark Lines (Security Lines)
-    ctx.strokeStyle = 'rgba(78, 222, 163, 0.03)';
+    // Subtle Security Guilloché Lines
+    ctx.strokeStyle = 'rgba(5, 150, 105, 0.04)';
     ctx.lineWidth = 1;
     for (let i = 0; i < height; i += 40) {
       ctx.beginPath();
@@ -149,22 +149,22 @@ export class CertificateGenerator {
       ctx.stroke();
     }
 
-    // 4. Premium Triple Border Framing (Gold + Emerald + Blue)
-    const goldGrad = ctx.createLinearGradient(0, 0, width, height);
-    goldGrad.addColorStop(0, '#ffe29a');
-    goldGrad.addColorStop(0.3, '#4edea3');
-    goldGrad.addColorStop(0.6, '#3b82f6');
-    goldGrad.addColorStop(1, '#ffb95f');
+    // 4. Premium Triple Border Framing (Navy + Gold + Emerald)
+    const borderGrad = ctx.createLinearGradient(0, 0, width, height);
+    borderGrad.addColorStop(0, '#0f172a');
+    borderGrad.addColorStop(0.35, '#059669');
+    borderGrad.addColorStop(0.7, '#2563eb');
+    borderGrad.addColorStop(1, '#b45309');
 
-    ctx.strokeStyle = goldGrad;
+    ctx.strokeStyle = borderGrad;
     ctx.lineWidth = 22;
     ctx.strokeRect(40, 40, width - 80, height - 80);
 
-    ctx.strokeStyle = 'rgba(255, 226, 154, 0.35)';
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.4)';
     ctx.lineWidth = 2;
     ctx.strokeRect(60, 60, width - 120, height - 120);
 
-    ctx.strokeStyle = 'rgba(78, 222, 163, 0.2)';
+    ctx.strokeStyle = 'rgba(5, 150, 105, 0.25)';
     ctx.lineWidth = 1;
     ctx.strokeRect(70, 70, width - 140, height - 140);
 
@@ -173,7 +173,7 @@ export class CertificateGenerator {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
-      ctx.fillStyle = '#ffb95f';
+      ctx.fillStyle = '#b45309';
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(40, 0);
@@ -192,32 +192,30 @@ export class CertificateGenerator {
     drawCorner(width - 75, height - 75, true, true);
 
     // 5. Header Emblem & Crest
-    ctx.fillStyle = '#4edea3';
-    ctx.font = 'bold 16px Inter, sans-serif';
     ctx.textAlign = 'center';
     
     // Top Star Row
-    ctx.fillStyle = '#ffb95f';
+    ctx.fillStyle = '#d97706';
     ctx.font = '24px Inter, sans-serif';
     ctx.fillText('★   ★   ★   ★   ★', width / 2, 125);
 
-    ctx.fillStyle = '#4edea3';
+    ctx.fillStyle = '#059669';
     ctx.font = '900 28px Inter, sans-serif';
     ctx.fillText('INTERNATIONAL INSTITUTE OF SOFTWARE ENGINEERING & AI ARCHITECTURE', width / 2, 165);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#0f172a';
     ctx.font = '900 72px Inter, sans-serif';
     ctx.fillText('DIPLOMA OF SENIORITY', width / 2, 255);
 
-    ctx.fillStyle = '#bbcabf';
+    ctx.fillStyle = '#475569';
     ctx.font = '600 26px Inter, sans-serif';
     ctx.fillText('THIS CREDENTIAL IS OFFICIALLY AWARDED TO', width / 2, 345);
 
-    // 6. Student Name in Metallic Gold Gradient
+    // 6. Student Name in Rich Gold Metallic Gradient
     const nameGrad = ctx.createLinearGradient(width / 2 - 400, 0, width / 2 + 400, 0);
-    nameGrad.addColorStop(0, '#ffe29a');
-    nameGrad.addColorStop(0.5, '#ffffff');
-    nameGrad.addColorStop(1, '#ffb95f');
+    nameGrad.addColorStop(0, '#b45309');
+    nameGrad.addColorStop(0.5, '#d97706');
+    nameGrad.addColorStop(1, '#92400e');
 
     ctx.fillStyle = nameGrad;
     ctx.font = '900 84px Inter, sans-serif';
@@ -225,42 +223,42 @@ export class CertificateGenerator {
 
     // Underline Bar for Name
     const barGrad = ctx.createLinearGradient(width / 2 - 300, 0, width / 2 + 300, 0);
-    barGrad.addColorStop(0, 'rgba(78, 222, 163, 0)');
-    barGrad.addColorStop(0.5, '#4edea3');
-    barGrad.addColorStop(1, 'rgba(78, 222, 163, 0)');
+    barGrad.addColorStop(0, 'rgba(5, 150, 105, 0)');
+    barGrad.addColorStop(0.5, '#059669');
+    barGrad.addColorStop(1, 'rgba(5, 150, 105, 0)');
     ctx.fillStyle = barGrad;
     ctx.fillRect(width / 2 - 300, 480, 600, 4);
 
     // 7. Seniority Qualification Title
-    ctx.fillStyle = '#dde4dd';
+    ctx.fillStyle = '#1e293b';
     ctx.font = '600 32px Inter, sans-serif';
     ctx.fillText('HAVING SUCCESSFULLY DEMONSTRATED MASTER KNOWLEDGE AS A', width / 2, 545);
 
-    ctx.fillStyle = '#4edea3';
+    ctx.fillStyle = '#059669';
     ctx.font = '900 56px Inter, sans-serif';
     ctx.fillText(`SENIOR STAFF LEAD ${specTitle.toUpperCase()} ARCHITECT`, width / 2, 625);
 
-    ctx.fillStyle = '#bbcabf';
-    ctx.font = '400 24px Inter, sans-serif';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 24px Inter, sans-serif';
     ctx.fillText('CONFIRMED AND VERIFIED BY GLOBAL INDUSTRY STANDARDS', width / 2, 675);
 
     // 8. Mastered Skills Container Box
     const skillBoxY = 715;
-    ctx.fillStyle = 'rgba(22, 29, 25, 0.9)';
+    ctx.fillStyle = '#f8fafc';
     ctx.fillRect(200, skillBoxY, width - 400, skillBoxHeight);
-    ctx.strokeStyle = 'rgba(78, 222, 163, 0.4)';
+    ctx.strokeStyle = '#059669';
     ctx.lineWidth = 2;
     ctx.strokeRect(200, skillBoxY, width - 400, skillBoxHeight);
 
-    // Inner subtle glow border
-    ctx.strokeStyle = 'rgba(255, 226, 154, 0.2)';
+    // Inner subtle border
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.25)';
     ctx.strokeRect(206, skillBoxY + 6, width - 412, skillBoxHeight - 12);
 
-    ctx.fillStyle = '#4edea3';
+    ctx.fillStyle = '#059669';
     ctx.font = 'bold 24px Inter, sans-serif';
     ctx.fillText('VERIFIED MASTERED TECH STACK & ARCHITECTURE:', width / 2, skillBoxY + 48);
 
-    ctx.fillStyle = '#dde4dd';
+    ctx.fillStyle = '#0f172a';
     ctx.font = '600 24px Inter, sans-serif';
     skillLines.forEach((lineText, idx) => {
       ctx.fillText(lineText, width / 2, skillBoxY + 98 + (idx * skillLineHeight));
@@ -270,7 +268,7 @@ export class CertificateGenerator {
     const aiName = aiAssistant ? aiAssistant.name : 'Google Antigravity';
     const aiBadgeY = skillBoxY + skillBoxHeight + 55;
 
-    ctx.fillStyle = '#3b82f6';
+    ctx.fillStyle = '#2563eb';
     ctx.font = 'bold 30px Inter, sans-serif';
     ctx.fillText(`POWERED BY AI ENGINE CO-PILOT: ${aiName.toUpperCase()}`, width / 2, aiBadgeY);
 
@@ -279,7 +277,7 @@ export class CertificateGenerator {
 
     // Left Signature Block
     ctx.textAlign = 'center';
-    ctx.strokeStyle = 'rgba(221, 228, 221, 0.4)';
+    ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(250, footerY);
@@ -287,7 +285,7 @@ export class CertificateGenerator {
     ctx.stroke();
 
     // Cursive Canvas Signature Line 1
-    ctx.strokeStyle = '#4edea3';
+    ctx.strokeStyle = '#059669';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(270, footerY - 25);
@@ -295,15 +293,15 @@ export class CertificateGenerator {
     ctx.bezierCurveTo(500, footerY - 50, 520, footerY - 15, 540, footerY - 30);
     ctx.stroke();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
     ctx.fillText('Dr. Alex V. Antigravity', 400, footerY + 30);
-    ctx.fillStyle = '#bbcabf';
+    ctx.fillStyle = '#64748b';
     ctx.font = '18px Inter, sans-serif';
     ctx.fillText('Head of AI Engineering', 400, footerY + 58);
 
     // Right Signature Block
-    ctx.strokeStyle = 'rgba(221, 228, 221, 0.4)';
+    ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(width - 550, footerY);
@@ -311,7 +309,7 @@ export class CertificateGenerator {
     ctx.stroke();
 
     // Cursive Canvas Signature Line 2
-    ctx.strokeStyle = '#ffb95f';
+    ctx.strokeStyle = '#d97706';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(width - 530, footerY - 30);
@@ -319,10 +317,10 @@ export class CertificateGenerator {
     ctx.bezierCurveTo(width - 300, footerY - 45, width - 270, footerY - 10, width - 260, footerY - 35);
     ctx.stroke();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
     ctx.fillText('Prof. Elena R. Rostova', width - 400, footerY + 30);
-    ctx.fillStyle = '#bbcabf';
+    ctx.fillStyle = '#64748b';
     ctx.font = '18px Inter, sans-serif';
     ctx.fillText('Chair of Global Accreditation', width - 400, footerY + 58);
 
@@ -331,7 +329,7 @@ export class CertificateGenerator {
     const sealY = footerY - 15;
 
     // Outer Ribbon Tails
-    ctx.fillStyle = '#d4af37';
+    ctx.fillStyle = '#b45309';
     ctx.beginPath();
     ctx.moveTo(sealX - 35, sealY + 40);
     ctx.lineTo(sealX - 60, sealY + 110);
@@ -352,9 +350,9 @@ export class CertificateGenerator {
     ctx.beginPath();
     ctx.arc(sealX, sealY, 65, 0, Math.PI * 2);
     const sealGrad = ctx.createRadialGradient(sealX - 20, sealY - 20, 10, sealX, sealY, 65);
-    sealGrad.addColorStop(0, '#ffe29a');
-    sealGrad.addColorStop(0.7, '#ffb95f');
-    sealGrad.addColorStop(1, '#996515');
+    sealGrad.addColorStop(0, '#fef08a');
+    sealGrad.addColorStop(0.7, '#f59e0b');
+    sealGrad.addColorStop(1, '#b45309');
     ctx.fillStyle = sealGrad;
     ctx.fill();
 
@@ -362,13 +360,13 @@ export class CertificateGenerator {
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.strokeStyle = '#996515';
+    ctx.strokeStyle = '#78350f';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(sealX, sealY, 56, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = '#003824';
+    ctx.fillStyle = '#451a03';
     ctx.font = '900 16px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('★ OFFICIAL ★', sealX, sealY - 12);
@@ -382,7 +380,7 @@ export class CertificateGenerator {
     const dateStr = new Date().toLocaleDateString('ru-RU');
     const cryptoHash = `0x8F4A${Math.floor(10000 + Math.random() * 90000)}B92C${Math.floor(1000 + Math.random() * 9000)}`;
 
-    ctx.fillStyle = '#86948a';
+    ctx.fillStyle = '#64748b';
     ctx.font = '16px monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`ID: ${certId}  |  DATE: ${dateStr}`, 100, height - 70);

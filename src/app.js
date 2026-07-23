@@ -7,7 +7,7 @@ class App {
   constructor() {
     this.currentStep = 'landing';
     this.userData = {
-      specId: 'fullstack',
+      specIds: ['fullstack'],
       specTitle: 'Fullstack Architect',
       skills: ['TypeScript', 'React', 'PostgreSQL', 'Docker', 'Microservices Architecture'],
       aiAssistant: AI_ASSISTANTS[0]
@@ -26,7 +26,7 @@ class App {
     const certContainer = document.getElementById('step-certificate');
 
     this.wizard = new PathfinderWizard(wizardContainer, (wizardData) => {
-      this.userData.specId = wizardData.specId;
+      this.userData.specIds = wizardData.specIds;
       this.userData.specTitle = wizardData.specTitle;
       this.userData.skills = wizardData.skills;
       this.showStep('ai');
@@ -51,13 +51,13 @@ class App {
     if (!container) return;
 
     container.innerHTML = TESTIMONIALS.map(item => `
-      <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-[#3c4a42]/40 hover:border-[#4edea3]/50 transition-colors">
-        <p class="text-xs text-[#bbcabf] italic leading-relaxed">"${item.quote}"</p>
-        <div class="flex items-center gap-3 pt-3 border-t border-[#3c4a42]/40">
-          <div class="w-9 h-9 rounded-full bg-[#161d19] flex items-center justify-center text-lg shadow-sm">${item.avatar}</div>
+      <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-[#e2e8f0] hover:border-[#10b981] transition-all bg-white shadow-sm">
+        <p class="text-xs text-[#475569] italic leading-relaxed">"${item.quote}"</p>
+        <div class="flex items-center gap-3 pt-3 border-t border-[#e2e8f0]">
+          <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-lg shadow-inner">${item.avatar}</div>
           <div>
-            <h4 class="text-xs font-bold text-white">${item.name}</h4>
-            <span class="text-[10px] text-[#4edea3] font-semibold">${item.role}</span>
+            <h4 class="text-xs font-bold text-[#0f172a]">${item.name}</h4>
+            <span class="text-[10px] text-[#059669] font-bold">${item.role}</span>
           </div>
         </div>
       </div>
