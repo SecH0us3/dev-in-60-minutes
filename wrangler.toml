@@ -1,0 +1,5 @@
+name = "dev-in-60-minutes"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "."
