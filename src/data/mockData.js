@@ -185,13 +185,5 @@ export const AI_ASSISTANTS = [
     badge: "Universal AI",
     icon: "fa-comments",
     color: "border-emerald-500 hover:shadow-[0_0_25px_rgba(16,185,129,0.3)]"
-  },
-  {
-    id: "ollama",
-    name: "Ollama / Local LLM",
-    desc: "100% локальный ИИ, работающий на вашем домашнем ноутбуке без интернета",
-    badge: "Privacy First",
-    icon: "fa-[#laptop-code]",
-    color: "border-gray-400 hover:shadow-[0_0_25px_rgba(156,163,175,0.3)]"
   }
 ];
