@@ -1,0 +1,106 @@
+import { TESTIMONIALS, SPECIALIZATIONS, TECH_STACK, AI_ASSISTANTS } from './data/mockData.js';
+import { PathfinderWizard } from './components/wizard.js';
+import { AISelector } from './components/aiSelector.js';
+import { CertificateGenerator } from './components/certificate.js';
+
+class App {
+  constructor() {
+    this.currentStep = 'landing';
+    this.userData = {
+      specId: 'fullstack',
+      specTitle: 'Fullstack Architect',
+      skills: ['TypeScript', 'React', 'PostgreSQL', 'Docker', 'Microservices Architecture'],
+      aiAssistant: AI_ASSISTANTS[0]
+    };
+
+    this.init();
+  }
+
+  init() {
+    this.renderLandingTestimonials();
+    this.attachLandingEvents();
+
+    // Initialize Sub-Components
+    const wizardContainer = document.getElementById('step-wizard');
+    const aiContainer = document.getElementById('step-ai');
+    const certContainer = document.getElementById('step-certificate');
+
+    this.wizard = new PathfinderWizard(wizardContainer, (wizardData) => {
+      this.userData.specId = wizardData.specId;
+      this.userData.specTitle = wizardData.specTitle;
+      this.userData.skills = wizardData.skills;
+      this.showStep('ai');
+    });
+
+    this.aiSelector = new AISelector(aiContainer, (chosenAI) => {
+      this.userData.aiAssistant = chosenAI;
+      this.certGen.init(this.userData);
+      this.showStep('certificate');
+    });
+
+    this.certGen = new CertificateGenerator(certContainer, () => {
+      this.showStep('landing');
+    });
+
+    this.wizard.init(SPECIALIZATIONS, TECH_STACK);
+    this.aiSelector.init(AI_ASSISTANTS);
+  }
+
+  renderLandingTestimonials() {
+    const container = document.getElementById('testimonials-grid');
+    if (!container) return;
+
+    container.innerHTML = TESTIMONIALS.map(item => `
+      <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-[#3c4a42]/40 hover:border-[#4edea3]/50 transition-colors">
+        <p class="text-xs text-[#bbcabf] italic leading-relaxed">"${item.quote}"</p>
+        <div class="flex items-center gap-3 pt-3 border-t border-[#3c4a42]/40">
+          <div class="w-9 h-9 rounded-full bg-[#161d19] flex items-center justify-center text-lg shadow-sm">${item.avatar}</div>
+          <div>
+            <h4 class="text-xs font-bold text-white">${item.name}</h4>
+            <span class="text-[10px] text-[#4edea3] font-semibold">${item.role}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  attachLandingEvents() {
+    const navBtn = document.getElementById('nav-cta-btn');
+    const heroBtn = document.getElementById('start-course-btn');
+    const demoBtn = document.getElementById('scroll-demo-btn');
+    const logo = document.getElementById('brand-logo');
+
+    if (navBtn) navBtn.addEventListener('click', () => this.showStep('wizard'));
+    if (heroBtn) heroBtn.addEventListener('click', () => this.showStep('wizard'));
+    if (logo) logo.addEventListener('click', () => this.showStep('landing'));
+
+    if (demoBtn) {
+      demoBtn.addEventListener('click', () => {
+        const preview = document.getElementById('video-preview-card');
+        if (preview) preview.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }
+
+  showStep(stepId) {
+    this.currentStep = stepId;
+    const steps = ['landing', 'wizard', 'ai', 'certificate'];
+    steps.forEach(id => {
+      const el = document.getElementById(`step-${id}`);
+      if (el) {
+        if (id === stepId) {
+          el.classList.remove('hidden');
+          el.classList.add('block');
+        } else {
+          el.classList.remove('block');
+          el.classList.add('hidden');
+        }
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  new App();
+});
