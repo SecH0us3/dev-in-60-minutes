@@ -331,10 +331,10 @@ export class CertificateGenerator {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
-    ctx.fillText('Dr. Alex V. Antigravity', 400, footerY + 30);
+    ctx.fillText('Dr. Prompt V. Vibe-Coder', 400, footerY + 30);
     ctx.fillStyle = '#64748b';
     ctx.font = '18px Inter, sans-serif';
-    ctx.fillText('Head of AI Engineering', 400, footerY + 58);
+    ctx.fillText('Head of Vibe Engineering & Bug Suppression', 400, footerY + 58);
 
     // Right Signature Base Line
     ctx.strokeStyle = '#94a3b8';
@@ -358,10 +358,10 @@ export class CertificateGenerator {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 22px Inter, sans-serif';
-    ctx.fillText('Prof. Elena R. Rostova', width - 400, footerY + 30);
+    ctx.fillText('Prof. Git F. Push-Force', width - 400, footerY + 30);
     ctx.fillStyle = '#64748b';
     ctx.font = '18px Inter, sans-serif';
-    ctx.fillText('Chair of Global Accreditation', width - 400, footerY + 58);
+    ctx.fillText('Chair of Friday Production Deploys', width - 400, footerY + 58);
 
     // Center Gold Embossed Official Seal
     const sealX = width / 2;
