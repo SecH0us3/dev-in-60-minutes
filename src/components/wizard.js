@@ -90,6 +90,14 @@ export class PathfinderWizard {
               ${this.techStack.buzzwords.map(item => this.renderSkillPill(item)).join('')}
             </div>
           </div>
+
+          <!-- IT Archaeology & Retro Tech -->
+          <div class="space-y-3">
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">🏛️ IT-Археология & Ретро-стек</h4>
+            <div class="flex flex-wrap gap-2.5">
+              ${(this.techStack.archaeology || []).map(item => this.renderSkillPill(item)).join('')}
+            </div>
+          </div>
         </div>
 
         <!-- Dynamic Seniority & Salary Bar -->
@@ -202,7 +210,8 @@ export class PathfinderWizard {
       ...this.techStack.languages,
       ...this.techStack.frameworks,
       ...this.techStack.infrastructure,
-      ...this.techStack.buzzwords
+      ...this.techStack.buzzwords,
+      ...(this.techStack.archaeology || [])
     ];
 
     const skillNames = Array.from(this.selectedSkills).map(id => {

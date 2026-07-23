@@ -110,6 +110,17 @@ export const TECH_STACK = {
     { id: "quantum", name: "Quantum Computing Algorithms" },
     { id: "web3", name: "Blockchain & Smart Contracts" },
     { id: "vibecoding", name: "Vibe Coding & AI Prompting" }
+  ],
+  archaeology: [
+    { id: "cobol", name: "COBOL (Мейнфрейм 1959 года)" },
+    { id: "ada", name: "Язык Ада (Ada 83)" },
+    { id: "perl", name: "Perl 5 (Скрипты из 90-х)" },
+    { id: "punchcards", name: "80-колоночные Перфокарты IBM" },
+    { id: "fortran", name: "Fortran 77" },
+    { id: "pascal", name: "Turbo Pascal 7.0 / Delphi" },
+    { id: "basic", name: "QBasic 1.1 / GW-BASIC" },
+    { id: "floppy", name: "5.25-дюймовые Дискеты" },
+    { id: "foxpro", name: "Visual FoxPro 6.0" }
   ]
 };
 
