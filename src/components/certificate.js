@@ -117,11 +117,19 @@ export class CertificateGenerator {
       skillLines.push(currentLine.join('   •   '));
     }
 
+    const rawRoles = (this.userData.specTitlesList && this.userData.specTitlesList.length > 0)
+      ? this.userData.specTitlesList
+      : (specTitle ? specTitle.split(' & ') : ['Fullstack Architect']);
+
+    const roleLineHeight = 56;
+    const rolesCount = rawRoles.length;
+    const rolesBoxHeight = rolesCount * roleLineHeight;
+
     // 2. Dynamic Height Calculation
     const skillLineHeight = 46;
     const skillBoxHeight = 85 + (skillLines.length * skillLineHeight) + 20;
-    const baseTopHeight = 720;
-    const bottomSpace = 400;
+    const baseTopHeight = 620 + rolesBoxHeight;
+    const bottomSpace = 440;
     const height = Math.max(1450, baseTopHeight + skillBoxHeight + bottomSpace);
 
     canvas.width = width;
@@ -229,22 +237,39 @@ export class CertificateGenerator {
     ctx.fillStyle = barGrad;
     ctx.fillRect(width / 2 - 300, 480, 600, 4);
 
-    // 7. Seniority Qualification Title
+    // 7. Seniority Qualification Title & Multiline Roles
+    const rawRoles = (this.userData.specTitlesList && this.userData.specTitlesList.length > 0)
+      ? this.userData.specTitlesList
+      : (specTitle ? specTitle.split(' & ') : ['Fullstack Architect']);
+
+    const roleLineHeight = 56;
+    const rolesCount = rawRoles.length;
+    const rolesBoxHeight = rolesCount * roleLineHeight;
+
+    const rolesStartY = 625;
+
     ctx.fillStyle = '#1e293b';
-    ctx.font = '600 32px Inter, sans-serif';
-    ctx.fillText('HAVING SUCCESSFULLY DEMONSTRATED MASTER KNOWLEDGE AS A', width / 2, 545);
+    ctx.font = '600 30px Inter, sans-serif';
+    ctx.fillText('HAVING SUCCESSFULLY DEMONSTRATED MASTER KNOWLEDGE AS A', width / 2, 540);
 
-    const cleanSpecTitle = specTitle ? specTitle.toUpperCase() : 'FULLSTACK ARCHITECT';
+    ctx.fillStyle = '#2563eb';
+    ctx.font = '800 32px Inter, sans-serif';
+    ctx.fillText('SENIOR STAFF LEAD', width / 2, 578);
+
+    // Draw each profession on its own line
     ctx.fillStyle = '#059669';
-    ctx.font = '900 52px Inter, sans-serif';
-    ctx.fillText(`SENIOR STAFF LEAD ${cleanSpecTitle}`, width / 2, 625);
+    ctx.font = '900 48px Inter, sans-serif';
+    rawRoles.forEach((roleName, idx) => {
+      ctx.fillText(roleName.toUpperCase(), width / 2, rolesStartY + (idx * roleLineHeight));
+    });
 
+    const subtextY = rolesStartY + rolesBoxHeight + 15;
     ctx.fillStyle = '#64748b';
     ctx.font = '500 24px Inter, sans-serif';
-    ctx.fillText('CONFIRMED AND VERIFIED BY GLOBAL INDUSTRY STANDARDS', width / 2, 675);
+    ctx.fillText('CONFIRMED AND VERIFIED BY GLOBAL INDUSTRY STANDARDS', width / 2, subtextY);
 
     // 8. Mastered Skills Container Box
-    const skillBoxY = 715;
+    const skillBoxY = subtextY + 40;
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(200, skillBoxY, width - 400, skillBoxHeight);
     ctx.strokeStyle = '#059669';

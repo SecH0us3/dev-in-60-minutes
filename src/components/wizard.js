@@ -194,7 +194,7 @@ export class PathfinderWizard {
     if (specTitles.length === 1) {
       combinedSpecTitle = specTitles[0];
     } else if (specTitles.length > 1) {
-      combinedSpecTitle = specTitles.slice(0, 3).join(' & ');
+      combinedSpecTitle = specTitles.join(' & ');
     }
 
     // Extract human-readable skill names
@@ -213,6 +213,7 @@ export class PathfinderWizard {
     return {
       specIds: Array.from(this.selectedSpecs),
       specTitle: combinedSpecTitle,
+      specTitlesList: specTitles.length > 0 ? specTitles : ['Fullstack Architect'],
       skills: skillNames,
       salary: this.baseSalary + (this.selectedSkills.size * 15000)
     };
