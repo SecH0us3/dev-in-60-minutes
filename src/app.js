@@ -1,4 +1,5 @@
-import { TESTIMONIALS, SPECIALIZATIONS, TECH_STACK, AI_ASSISTANTS } from './data/mockData.js';
+import { getTestimonials, getSpecializations, TECH_STACK, getAIAssistants } from './data/mockData.js';
+import { translations } from './i18n/translations.js';
 import { PathfinderWizard } from './components/wizard.js';
 import { AISelector } from './components/aiSelector.js';
 import { CertificateGenerator } from './components/certificate.js';
@@ -6,22 +7,20 @@ import { CertificateGenerator } from './components/certificate.js';
 class App {
   constructor() {
     this.currentStep = 'landing';
+    this.currentLang = localStorage.getItem('dev_course_lang') || 'ru';
+
+    const initialAI = getAIAssistants(this.currentLang)[0];
     this.userData = {
       specIds: ['fullstack'],
       specTitle: 'Fullstack Architect',
       skills: ['TypeScript', 'React', 'PostgreSQL', 'Docker', 'Microservices Architecture'],
-      aiAssistant: AI_ASSISTANTS[0]
+      aiAssistant: initialAI
     };
 
     this.init();
   }
 
   init() {
-    this.renderLandingTestimonials();
-    this.attachLandingEvents();
-    this.startGraduateCounter();
-
-    // Initialize Sub-Components
     const wizardContainer = document.getElementById('step-wizard');
     const aiContainer = document.getElementById('step-ai');
     const certContainer = document.getElementById('step-certificate');
@@ -35,7 +34,8 @@ class App {
 
     this.aiSelector = new AISelector(aiContainer, (chosenAI) => {
       this.userData.aiAssistant = chosenAI;
-      this.certGen.init(this.userData);
+      const t = translations[this.currentLang];
+      this.certGen.init(this.userData, t.certUI);
       this.showStep('certificate');
     });
 
@@ -43,15 +43,105 @@ class App {
       this.showStep('landing');
     });
 
-    this.wizard.init(SPECIALIZATIONS, TECH_STACK);
-    this.aiSelector.init(AI_ASSISTANTS);
+    this.attachLandingEvents();
+    this.startGraduateCounter();
+    this.applyLanguage();
+  }
+
+  applyLanguage() {
+    const t = translations[this.currentLang] || translations.ru;
+
+    // Update Lang Switcher Badge
+    const langTextEl = document.getElementById('current-lang-text');
+    if (langTextEl) langTextEl.textContent = this.currentLang.toUpperCase();
+
+    // Update Navbar & Hero
+    const navCtaBtn = document.getElementById('nav-cta-btn');
+    if (navCtaBtn) navCtaBtn.textContent = t.nav.startBtn;
+
+    const heroBadge = document.getElementById('hero-badge');
+    if (heroBadge) heroBadge.innerHTML = `<i class="fa-solid fa-bolt"></i> ${t.hero.badge}`;
+
+    const heroTitle = document.getElementById('hero-title');
+    if (heroTitle) {
+      heroTitle.innerHTML = `${t.hero.titleStart} <span class="text-[#059669]">${t.hero.titleHighlight}</span>.<br class="hidden sm:inline"/> ${t.hero.titleEnd}`;
+    }
+
+    const heroSubtitle = document.getElementById('hero-subtitle');
+    if (heroSubtitle) heroSubtitle.textContent = t.hero.subtitle;
+
+    const startCourseBtn = document.getElementById('start-course-btn');
+    if (startCourseBtn) startCourseBtn.textContent = t.hero.startBtn;
+
+    const scrollDemoBtn = document.getElementById('scroll-demo-btn');
+    if (scrollDemoBtn) scrollDemoBtn.textContent = t.hero.demoBtn;
+
+    // Update Metrics
+    const salaryVal = document.getElementById('metric-salary-val');
+    const salaryLbl = document.getElementById('metric-salary-lbl');
+    if (salaryVal) salaryVal.textContent = t.metrics.salary;
+    if (salaryLbl) salaryLbl.textContent = t.metrics.salaryLabel;
+
+    const faangVal = document.getElementById('metric-faang-val');
+    const faangLbl = document.getElementById('metric-faang-lbl');
+    if (faangVal) faangVal.textContent = t.metrics.faang;
+    if (faangLbl) faangLbl.textContent = t.metrics.faangLabel;
+
+    const timeVal = document.getElementById('metric-time-val');
+    const timeLbl = document.getElementById('metric-time-lbl');
+    if (timeVal) timeVal.textContent = t.metrics.time;
+    if (timeLbl) timeLbl.textContent = t.metrics.timeLabel;
+
+    // Update Video Workshop Card
+    const videoLiveBadge = document.getElementById('video-live-badge');
+    const videoTimeLeft = document.getElementById('video-time-left');
+    const videoPlayText = document.getElementById('video-play-text');
+    const videoModuleInfo = document.getElementById('video-module-info');
+    const videoCompletion = document.getElementById('video-completion');
+
+    if (videoLiveBadge) videoLiveBadge.textContent = t.videoCard.liveBadge;
+    if (videoTimeLeft) videoTimeLeft.textContent = t.videoCard.timeLeft;
+    if (videoPlayText) videoPlayText.textContent = t.videoCard.playText;
+    if (videoModuleInfo) videoModuleInfo.textContent = t.videoCard.moduleInfo;
+    if (videoCompletion) videoCompletion.textContent = t.videoCard.completion;
+
+    // Update Testimonials Heading
+    const testTitle = document.getElementById('testimonials-title');
+    const testSubtitle = document.getElementById('testimonials-subtitle');
+    if (testTitle) testTitle.textContent = t.testimonials.title;
+    if (testSubtitle) testSubtitle.textContent = t.testimonials.subtitle;
+
+    // Update Footer
+    const footerRights = document.getElementById('footer-rights-text');
+    if (footerRights) footerRights.textContent = t.footer.rights;
+
+    // Re-render Testimonials Grid
+    this.renderLandingTestimonials();
+
+    // Re-initialize Sub-Components with localized data
+    const specs = getSpecializations(this.currentLang);
+    const aiTools = getAIAssistants(this.currentLang);
+
+    this.wizard.init(specs, TECH_STACK, t.wizard, this.currentLang);
+    this.aiSelector.init(aiTools, t.ai, this.currentLang);
+    this.certGen.init(this.userData, t.certUI);
+
+    this.updateGraduateCounterText();
+  }
+
+  toggleLanguage() {
+    this.currentLang = this.currentLang === 'ru' ? 'en' : 'ru';
+    localStorage.setItem('dev_course_lang', this.currentLang);
+    this.applyLanguage();
   }
 
   renderLandingTestimonials() {
     const container = document.getElementById('testimonials-grid');
     if (!container) return;
 
-    container.innerHTML = TESTIMONIALS.map(item => `
+    const testimonialsList = getTestimonials(this.currentLang);
+
+    container.innerHTML = testimonialsList.map(item => `
       <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-[#e2e8f0] hover:border-[#10b981] transition-all bg-white shadow-sm">
         <p class="text-xs text-[#475569] italic leading-relaxed">"${item.quote}"</p>
         <div class="flex items-center gap-3 pt-3 border-t border-[#e2e8f0]">
@@ -66,12 +156,14 @@ class App {
   }
 
   attachLandingEvents() {
+    const langBtn = document.getElementById('lang-toggle-btn');
     const navBtn = document.getElementById('nav-cta-btn');
     const heroBtn = document.getElementById('start-course-btn');
     const demoBtn = document.getElementById('scroll-demo-btn');
     const videoCard = document.getElementById('video-preview-card');
     const logo = document.getElementById('brand-logo');
 
+    if (langBtn) langBtn.addEventListener('click', () => this.toggleLanguage());
     if (navBtn) navBtn.addEventListener('click', () => this.showStep('wizard'));
     if (heroBtn) heroBtn.addEventListener('click', () => this.showStep('wizard'));
     if (videoCard) videoCard.addEventListener('click', () => this.showStep('wizard'));
@@ -104,22 +196,24 @@ class App {
   }
 
   startGraduateCounter() {
+    this.updateGraduateCounterText();
+    setInterval(() => this.updateGraduateCounterText(), 1000);
+  }
+
+  updateGraduateCounterText() {
     const counterEl = document.getElementById('graduate-counter-text');
     if (!counterEl) return;
 
-    const updateCounter = () => {
-      const now = new Date();
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const minutesToday = Math.floor((now.getTime() - startOfDay) / 60000);
+    const now = new Date();
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const minutesToday = Math.floor((now.getTime() - startOfDay) / 60000);
 
-      // Base count (13,640 at midnight) + 1 graduate added for every minute elapsed today
-      const count = 13640 + minutesToday;
-      const formatted = count.toLocaleString('ru-RU');
-      counterEl.textContent = `${formatted} Senior-разработчиков выпущено сегодня`;
-    };
-
-    updateCounter();
-    setInterval(updateCounter, 1000);
+    const count = 13640 + minutesToday;
+    const locale = this.currentLang === 'en' ? 'en-US' : 'ru-RU';
+    const formatted = count.toLocaleString(locale);
+    const suffix = translations[this.currentLang]?.nav?.graduatesSuffix || 'Senior Developers Graduated Today';
+    
+    counterEl.textContent = `${formatted} ${suffix}`;
   }
 }
 

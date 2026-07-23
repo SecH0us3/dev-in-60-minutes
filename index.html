@@ -17,9 +17,14 @@
       <div class="max-w-7xl w-full mx-auto flex justify-between items-center">
         <div class="flex items-center gap-3 cursor-pointer" id="brand-logo">
           <span class="text-2xl">⚡</span>
-          <span class="text-xl font-extrabold tracking-tight text-[#0f172a]">Dev <span class="text-[#059669]">in 60 Mins</span></span>
+          <span class="text-xl font-extrabold tracking-tight text-[#0f172a]" id="nav-brand-text">Dev <span class="text-[#059669]">in 60 Mins</span></span>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Language Switcher Button -->
+          <button id="lang-toggle-btn" class="bg-slate-100 hover:bg-slate-200 text-[#0f172a] px-3 py-1.5 rounded-full font-extrabold text-xs border border-slate-300 transition-all flex items-center gap-1.5 shadow-sm">
+            <span>🌐</span> <span id="current-lang-text" class="tracking-wider">RU</span>
+          </button>
+
           <span class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 text-xs font-bold">
             <span class="w-2 h-2 rounded-full bg-[#059669] animate-pulse"></span>
             <span id="graduate-counter-text">14 892 Senior-разработчиков выпущено сегодня</span>
@@ -37,15 +42,15 @@
       <section id="step-landing" class="block space-y-16 py-8">
         <!-- Hero Header -->
         <div class="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] font-bold text-xs tracking-wide">
+          <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] font-bold text-xs tracking-wide">
             <i class="fa-solid fa-bolt"></i> НОВАЯ ЭРА В ОБУЧЕНИИ ПРОГРАММИРОВАНИЮ
           </div>
           
-          <h1 class="text-4xl sm:text-6xl font-black text-[#0f172a] leading-tight tracking-tight">
+          <h1 id="hero-title" class="text-4xl sm:text-6xl font-black text-[#0f172a] leading-tight tracking-tight">
             Войти в IT за <span class="text-[#059669]">60 минут</span>.<br class="hidden sm:inline"/> Абсолютно бесплатно.
           </h1>
           
-          <p class="text-lg sm:text-xl text-[#475569] max-w-2xl font-normal">
+          <p id="hero-subtitle" class="text-lg sm:text-xl text-[#475569] max-w-2xl font-normal">
             Хватит учиться годами и платить сотни тысяч рублей. Наш ультра-короткий интенсив открывает двери в Big Tech за один обеденный перерыв.
           </p>
 
@@ -62,16 +67,16 @@
         <!-- Metric Badges -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <div class="glass-card p-6 rounded-2xl text-center space-y-2">
-            <div class="text-3xl font-black text-amber-600">$180,000 / год</div>
-            <div class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Средний оклад выпускников</div>
+            <div id="metric-salary-val" class="text-3xl font-black text-amber-600">$180,000 / год</div>
+            <div id="metric-salary-lbl" class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Средний оклад выпускников</div>
           </div>
           <div class="glass-card p-6 rounded-2xl text-center space-y-2">
-            <div class="text-3xl font-black text-[#059669]">100% FAANG</div>
-            <div class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Востребованность на рынке</div>
+            <div id="metric-faang-val" class="text-3xl font-black text-[#059669]">100% FAANG</div>
+            <div id="metric-faang-lbl" class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Востребованность на рынке</div>
           </div>
           <div class="glass-card p-6 rounded-2xl text-center space-y-2">
-            <div class="text-3xl font-black text-blue-600">59 мин 59 сек</div>
-            <div class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Полное время прохождения</div>
+            <div id="metric-time-val" class="text-3xl font-black text-blue-600">59 мин 59 сек</div>
+            <div id="metric-time-lbl" class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Полное время прохождения</div>
           </div>
         </div>
 
@@ -80,21 +85,21 @@
           <div class="aspect-video bg-[#0f172a] rounded-2xl flex flex-col justify-between p-6 relative">
             <div class="flex justify-between items-center text-xs text-slate-300">
               <span class="inline-flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-full border border-slate-700 text-white font-semibold">
-                <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span> Прямой эфир интенсива
+                <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span> <span id="video-live-badge">Прямой эфир интенсива</span>
               </span>
-              <span class="font-mono text-sm text-[#34d399] font-bold">Осталось: 59:59</span>
+              <span id="video-time-left" class="font-mono text-sm text-[#34d399] font-bold">Осталось: 59:59</span>
             </div>
 
             <div class="my-auto flex flex-col items-center justify-center space-y-4 cursor-pointer">
               <div class="w-20 h-20 bg-[#059669] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_0_40px_rgba(16,185,129,0.5)] group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-play ml-1"></i>
               </div>
-              <span class="text-sm font-bold text-white tracking-wide">Нажмите для старта экспресс-лекции</span>
+              <span id="video-play-text" class="text-sm font-bold text-white tracking-wide">Нажмите для старта экспресс-лекции</span>
             </div>
 
             <div class="flex justify-between items-center text-xs text-slate-400 border-t border-slate-800 pt-4">
-              <span>Модуль 1 из 1: «Всё программирование мира»</span>
-              <span class="text-[#34d399] font-semibold">100% Завершение</span>
+              <span id="video-module-info">Модуль 1 из 1: «Всё программирование мира»</span>
+              <span id="video-completion" class="text-[#34d399] font-semibold">100% Завершение</span>
             </div>
           </div>
         </div>
@@ -102,8 +107,8 @@
         <!-- Satirical Alumni Testimonials -->
         <div class="max-w-4xl mx-auto space-y-6 pt-6">
           <div class="text-center space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Истории успеха выпускников</h2>
-            <p class="text-sm text-[#64748b]">Реальные отзывы тех, кто изменил жизнь за 1 час</p>
+            <h2 id="testimonials-title" class="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Истории успеха выпускников</h2>
+            <p id="testimonials-subtitle" class="text-sm text-[#64748b]">Реальные отзывы тех, кто изменил жизнь за 1 час</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="testimonials-grid">
@@ -127,7 +132,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-[#e2e8f0] py-6 text-center text-xs text-[#64748b] mt-12 bg-white">
-      <p>© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers.</p>
+      <p id="footer-rights-text">© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers.</p>
     </footer>
   </div>
 

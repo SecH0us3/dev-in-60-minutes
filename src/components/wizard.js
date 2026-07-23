@@ -7,13 +7,17 @@ export class PathfinderWizard {
     this.baseSalary = 120000;
   }
 
-  init(specs, techStack) {
+  init(specs, techStack, t, lang = 'ru') {
     this.specs = specs;
     this.techStack = techStack;
+    this.t = t || {};
+    this.lang = lang;
     this.render();
   }
 
   render() {
+    const t = this.t;
+
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
         <!-- Progress Segment Header -->
@@ -21,8 +25,8 @@ export class PathfinderWizard {
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">1</span>
             <div>
-              <h3 class="text-sm font-bold text-[#0f172a]">Карта навыков (Roadmap.sh Style)</h3>
-              <p class="text-xs text-[#64748b]">Отметьте интересующий стек и роли</p>
+              <h3 class="text-sm font-bold text-[#0f172a]">${t.roadmapTitle || 'Карта навыков'}</h3>
+              <p class="text-xs text-[#64748b]">${t.roadmapDesc || 'Отметьте интересующий стек и роли'}</p>
             </div>
           </div>
           <div class="flex items-center gap-4 w-full sm:w-auto">
@@ -36,8 +40,8 @@ export class PathfinderWizard {
         <!-- Step 1: Specializations Grid -->
         <div class="space-y-4">
           <div class="flex justify-between items-end">
-            <h3 class="text-lg font-bold text-[#0f172a]">1. Выберите ваши целевые роли</h3>
-            <span class="text-xs text-[#64748b] font-medium">Можно выбрать несколько направлений сразу</span>
+            <h3 class="text-lg font-bold text-[#0f172a]">${t.rolesTitle || '1. Выберите ваши целевые роли'}</h3>
+            <span class="text-xs text-[#64748b] font-medium">${t.rolesSubtitle || 'Можно выбрать несколько направлений сразу'}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="specs-grid">
             ${this.specs.map(spec => `
@@ -57,11 +61,11 @@ export class PathfinderWizard {
 
         <!-- Step 2: Interactive Skill Checkboxes -->
         <div class="space-y-6 pt-4">
-          <h3 class="text-lg font-bold text-[#0f172a]">2. Отметьте технологии для изучения (каждый клик приближает выпуск)</h3>
+          <h3 class="text-lg font-bold text-[#0f172a]">${t.techTitle || '2. Отметьте технологии для изучения'}</h3>
           
           <!-- Languages -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Языки программирования</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">${t.catLanguages || 'Языки программирования'}</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.languages.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -69,7 +73,7 @@ export class PathfinderWizard {
 
           <!-- Frameworks -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Фреймворки и Библиотеки</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">${t.catFrameworks || 'Фреймворки и Библиотеки'}</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.frameworks.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -77,7 +81,7 @@ export class PathfinderWizard {
 
           <!-- Infra & DB -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Инфраструктура и Базы данных</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">${t.catInfra || 'Инфраструктура и Базы данных'}</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.infrastructure.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -85,7 +89,7 @@ export class PathfinderWizard {
 
           <!-- Architecture & Buzzwords -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">Архитектура & Buzzwords</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">${t.catBuzzwords || 'Архитектура & Buzzwords'}</h4>
             <div class="flex flex-wrap gap-2.5">
               ${this.techStack.buzzwords.map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -93,7 +97,7 @@ export class PathfinderWizard {
 
           <!-- IT Archaeology & Retro Tech -->
           <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">🏛️ IT-Археология & Ретро-стек</h4>
+            <h4 class="text-xs uppercase tracking-widest text-[#64748b] font-bold">${t.catArchaeology || '🏛️ IT-Археология & Ретро-стек'}</h4>
             <div class="flex flex-wrap gap-2.5">
               ${(this.techStack.archaeology || []).map(item => this.renderSkillPill(item)).join('')}
             </div>
@@ -103,14 +107,14 @@ export class PathfinderWizard {
         <!-- Dynamic Seniority & Salary Bar -->
         <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-6 border-t-4 border-t-[#059669] bg-white">
           <div class="space-y-1 text-center sm:text-left">
-            <div class="text-xs text-[#64748b] font-medium">Расчётный уровень и оклад после 60 минут:</div>
+            <div class="text-xs text-[#64748b] font-medium">${t.calculatedSalaryLabel || 'Расчётный уровень и оклад после 60 минут:'}</div>
             <div class="text-2xl font-extrabold text-[#0f172a] flex items-center justify-center sm:justify-start gap-3">
-              <span id="calculated-salary" class="text-amber-600">$195,000 / год</span>
-              <span class="text-xs font-bold text-[#059669] bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">+100% Boost</span>
+              <span id="calculated-salary" class="text-amber-600">$195,000 ${t.perYr || '/ год'}</span>
+              <span class="text-xs font-bold text-[#059669] bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">${t.boost || '+100% Boost'}</span>
             </div>
           </div>
           <button id="finish-wizard-btn" class="w-full sm:w-auto bg-[#059669] hover:bg-emerald-700 text-white px-10 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-lg shadow-emerald-600/25">
-            Продолжить ➔
+            ${t.continueBtn || 'Продолжить ➔'}
           </button>
         </div>
       </div>
@@ -132,7 +136,6 @@ export class PathfinderWizard {
   }
 
   attachEvents() {
-    // Specialization cards multi-select click
     this.container.querySelectorAll('.spec-card').forEach(card => {
       card.addEventListener('click', () => {
         const specId = card.dataset.spec;
@@ -149,7 +152,6 @@ export class PathfinderWizard {
       });
     });
 
-    // Skill pills click
     this.container.querySelectorAll('.skill-pill').forEach(pill => {
       pill.addEventListener('click', (e) => {
         e.preventDefault();
@@ -160,7 +162,6 @@ export class PathfinderWizard {
           this.selectedSkills.add(skillId);
         }
         
-        // Re-render skill pill
         const isSelected = this.selectedSkills.has(skillId);
         pill.className = `skill-pill cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'bg-emerald-50 border-[#059669] text-[#0f172a] font-bold shadow-sm shadow-emerald-500/10' : 'bg-white border-[#cbd5e1] text-[#334155] hover:border-[#059669]'}`;
         pill.querySelector('i').className = `fa-solid ${isSelected ? 'fa-square-check text-[#059669]' : 'fa-square text-slate-300'}`;
@@ -169,7 +170,6 @@ export class PathfinderWizard {
       });
     });
 
-    // Finish wizard button
     const finishBtn = this.container.querySelector('#finish-wizard-btn');
     if (finishBtn) {
       finishBtn.addEventListener('click', () => {
@@ -189,7 +189,8 @@ export class PathfinderWizard {
     const barEl = this.container.querySelector('#seniority-progress-bar');
     const badgeEl = this.container.querySelector('#seniority-badge');
 
-    if (salaryEl) salaryEl.textContent = `$${calculatedSalary.toLocaleString()} / год`;
+    const perYr = this.t?.perYr || '/ год';
+    if (salaryEl) salaryEl.textContent = `$${calculatedSalary.toLocaleString()} ${perYr}`;
     if (barEl) barEl.style.width = `${seniority}%`;
     if (badgeEl) badgeEl.textContent = `Seniority: ${Math.floor(seniority)}%`;
   }
@@ -205,7 +206,6 @@ export class PathfinderWizard {
       combinedSpecTitle = specTitles.join(' & ');
     }
 
-    // Extract human-readable skill names
     const allSkillsList = [
       ...this.techStack.languages,
       ...this.techStack.frameworks,

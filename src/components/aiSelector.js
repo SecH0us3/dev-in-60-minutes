@@ -5,22 +5,26 @@ export class AISelector {
     this.selectedAI = 'antigravity';
   }
 
-  init(assistants) {
+  init(assistants, t, lang = 'ru') {
     this.assistants = assistants;
+    this.t = t || {};
+    this.lang = lang;
     this.render();
   }
 
   render() {
+    const t = this.t;
+
     this.container.innerHTML = `
       <div class="space-y-8 max-w-4xl mx-auto">
         <!-- Header Banner -->
         <div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-3 border-2 border-blue-200 bg-white relative overflow-hidden shadow-lg shadow-blue-500/5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold uppercase tracking-wider">
-            👑 Финальный Экзамен Курса
+            ${t.badge || '👑 Финальный Экзамен Курса'}
           </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-[#0f172a]">Выбери ассистента</h2>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-[#0f172a]">${t.title || 'Выбери ассистента'}</h2>
           <p class="text-sm sm:text-base text-[#64748b] max-w-xl mx-auto font-medium">
-            Настоящий секрет Senior-разработчика — правильный выбор ИИ-помощника! Выберите движок, который будет писать за вас весь код.
+            ${t.subtitle || 'Настоящий секрет Senior-разработчика — правильный выбор ИИ-помощника!'}
           </p>
         </div>
 
@@ -43,9 +47,9 @@ export class AISelector {
 
               <div class="pt-4 border-t border-[#e2e8f0] flex justify-between items-center text-xs">
                 <span class="text-[#059669] font-bold flex items-center gap-1">
-                  <i class="fa-solid fa-circle-check"></i> Поддерживает 100% стека
+                  <i class="fa-solid fa-circle-check"></i> ${t.supportsStack || 'Поддерживает 100% стека'}
                 </span>
-                <span class="text-amber-600 font-mono font-bold">FAANG Ready</span>
+                <span class="text-amber-600 font-mono font-bold">${t.faangReady || 'FAANG Ready'}</span>
               </div>
             </div>
           `).join('')}
@@ -54,10 +58,10 @@ export class AISelector {
         <!-- Confirm Selection Button -->
         <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4 bg-white">
           <div class="text-xs text-[#64748b] text-center sm:text-left font-medium">
-            После нажатия кнопки ИИ-ассистент сгенерирует ваш официальный диплом Senior-инженера!
+            ${t.footerNote || 'После нажатия кнопки ИИ-ассистент сгенерирует ваш официальный диплом Senior-инженера!'}
           </div>
           <button id="generate-cert-btn" class="w-full sm:w-auto bg-[#059669] hover:bg-emerald-700 text-white px-10 py-4 rounded-xl font-extrabold text-base shimmer-btn shadow-lg shadow-emerald-600/25">
-            Продолжить ➔
+            ${t.continueBtn || 'Продолжить ➔'}
           </button>
         </div>
       </div>

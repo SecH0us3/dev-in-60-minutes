@@ -2,23 +2,27 @@ export class CertificateGenerator {
   constructor(container, onReset) {
     this.container = container;
     this.onReset = onReset;
-    this.userName = 'Алексей Инженеров';
+    this.userName = 'Alexey Engineerov';
   }
 
-  init(userData) {
+  init(userData, tUI) {
     this.userData = userData;
+    this.t = tUI || {};
     this.render();
   }
 
   render() {
+    const t = this.t;
+    const tooltips = t.tooltips || {};
+
     this.container.innerHTML = `
       <div class="space-y-6 max-w-5xl mx-auto">
         <!-- Name Customizer Bar -->
         <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 border border-[#e2e8f0] bg-white">
-          <label class="text-xs font-bold text-[#64748b] uppercase tracking-wider whitespace-nowrap">Имя в дипломе:</label>
-          <input type="text" id="cert-name-input" value="${this.userName}" placeholder="Введите имя и фамилию" class="w-full bg-slate-50 border border-[#cbd5e1] rounded-xl px-4 py-2.5 text-sm font-bold text-[#0f172a] focus:outline-none focus:border-[#059669]">
+          <label class="text-xs font-bold text-[#64748b] uppercase tracking-wider whitespace-nowrap">${t.nameLabel || 'Имя в дипломе:'}</label>
+          <input type="text" id="cert-name-input" value="${this.userName}" placeholder="${t.namePlaceholder || 'Введите имя и фамилию'}" class="w-full bg-slate-50 border border-[#cbd5e1] rounded-xl px-4 py-2.5 text-sm font-bold text-[#0f172a] focus:outline-none focus:border-[#059669]">
           <button id="update-name-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-sm">
-            Обновить диплом
+            ${t.updateBtn || 'Обновить диплом'}
           </button>
         </div>
 
@@ -28,35 +32,35 @@ export class CertificateGenerator {
           <div class="flex-1 w-full glass-card p-3 sm:p-6 rounded-3xl border border-[#e2e8f0] bg-white flex flex-col items-center gap-3 shadow-2xl relative">
             <canvas id="certificate-canvas" class="w-full h-auto rounded-2xl max-w-full shadow-xl border border-slate-200"></canvas>
             <p class="text-center text-sm sm:text-base font-bold text-blue-600 pt-1">
-              при использовании ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}
+              ${t.poweredBy || 'при использовании'} ${this.userData?.aiAssistant?.name || 'ИИ-ассистента'}
             </p>
           </div>
 
           <!-- Icon-Only Action Toolbar (Placed to the Right) -->
           <div class="glass-card p-3 rounded-2xl bg-white border border-[#e2e8f0] flex flex-row lg:flex-col items-center justify-center gap-3 shadow-xl shrink-0">
-            <button id="download-cert-btn" title="Скачать PNG" class="w-12 h-12 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-emerald-600/20 hover:scale-110">
+            <button id="download-cert-btn" title="${tooltips.download || 'Скачать PNG'}" class="w-12 h-12 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-emerald-600/20 hover:scale-110">
               <i class="fa-solid fa-download"></i>
             </button>
 
-            <button id="copy-cert-btn" title="Копировать в буфер обмена" class="w-12 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-blue-600/20 hover:scale-110">
+            <button id="copy-cert-btn" title="${tooltips.copy || 'Копировать в буфер обмена'}" class="w-12 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md shadow-blue-600/20 hover:scale-110">
               <i class="fa-solid fa-copy"></i>
             </button>
 
-            <button id="share-linkedin-btn" title="Поделиться в LinkedIn" class="w-12 h-12 rounded-xl bg-[#0077b5] hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+            <button id="share-linkedin-btn" title="${tooltips.linkedin || 'Поделиться в LinkedIn'}" class="w-12 h-12 rounded-xl bg-[#0077b5] hover:bg-blue-700 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
               <i class="fa-brands fa-linkedin"></i>
             </button>
 
-            <button id="share-twitter-btn" title="Поделиться в X (Twitter)" class="w-12 h-12 rounded-xl bg-black hover:bg-slate-800 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+            <button id="share-twitter-btn" title="${tooltips.twitter || 'Поделиться в X (Twitter)'}" class="w-12 h-12 rounded-xl bg-black hover:bg-slate-800 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
               <span class="font-black text-lg leading-none">X</span>
             </button>
 
-            <button id="share-telegram-btn" title="Поделиться в Telegram" class="w-12 h-12 rounded-xl bg-[#24a1de] hover:bg-sky-500 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
+            <button id="share-telegram-btn" title="${tooltips.telegram || 'Поделиться в Telegram'}" class="w-12 h-12 rounded-xl bg-[#24a1de] hover:bg-sky-500 text-white text-lg flex items-center justify-center transition-all shadow-md hover:scale-110">
               <i class="fa-brands fa-telegram"></i>
             </button>
 
             <div class="hidden lg:block w-8 h-[1px] bg-slate-200 my-1"></div>
 
-            <button id="restart-btn" title="Пройти ещё один курс" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#64748b] hover:text-[#059669] text-lg flex items-center justify-center transition-all hover:scale-110 border border-slate-200">
+            <button id="restart-btn" title="${tooltips.restart || 'Пройти ещё один курс'}" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#64748b] hover:text-[#059669] text-lg flex items-center justify-center transition-all hover:scale-110 border border-slate-200">
               <i class="fa-solid fa-rotate-right"></i>
             </button>
           </div>
