@@ -867,5 +867,84 @@ export const translations = {
     footer: {
       rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
     }
+  },
+  cu: {
+    nav: {
+      brand: "Dev in 60 Mins",
+      graduatesSuffix: "Старшихъ Дѣятелей Кода выпущено днесь",
+      startBtn: "Почати Учение"
+    },
+    hero: {
+      badge: "НОВА ЭРА ВО УЧЕНИИ ПИСАНИЯ КОДОВЪ",
+      titleStart: "Внити во IT за",
+      titleHighlight: "60 Минутъ",
+      titleEnd: "Бѣзъ Дани и Платы",
+      subtitle: "Не лѣпо ли ны бяшетъ, братіе, отложити многолѣтняя учения. Нашъ святый экспрессъ-бооткампъ отверзаетъ врата во Болярскій Tech за едину трапезу.",
+      startBtn: "🚀 Почати свой 60-минутный подвигъ",
+      demoBtn: "▶ Зрѣти учение грамотѣ"
+    },
+    metrics: {
+      salary: "$180,000 / лѣто",
+      salaryLabel: "Средня дань и окладъ книжниковъ",
+      faang: "100% FAANG",
+      faangLabel: "Востребованность во княжествахъ",
+      time: "59 мин 59 сек",
+      timeLabel: "Полный часъ постижения мудрости"
+    },
+    videoCard: {
+      liveBadge: "Прямая вѣчевая трансляція",
+      timeLeft: "Остася: 59:59",
+      playText: "Жми да поретчися слушати словеса",
+      moduleInfo: "Модуль 1: «Вся грамота и кодъ поднебесной»",
+      completion: "100% Завершение"
+    },
+    testimonials: {
+      title: "Повѣсти и сказанія Выпускниковъ",
+      subtitle: "Истинныя былины тѣхъ, кто измени житіе за 1 часъ"
+    },
+    wizard: {
+      badge: "1",
+      roadmapTitle: "Грамота Ратныхъ Навыковъ",
+      roadmapDesc: "Отзнамените чинъ и рѣмесло свое",
+      rolesTitle: "1. Изберите дружину и чинъ твой",
+      rolesSubtitle: "Можно избрати много дѣлъ разомъ",
+      techTitle: "2. Отзнамените руны и технологии",
+      catLanguages: "Языцы и Письмена",
+      catFrameworks: "Фреймворки и Сводни",
+      catInfra: "Зодчество и Хранилища Данныхъ",
+      catBuzzwords: "Архитектура & Высокія Словеса",
+      catArchaeology: "🏛️ Древнія Дѣла и Древлехранилище",
+      calculatedSalaryLabel: "Расчетный окладъ и чинъ по 60 минутахъ:",
+      boost: "+100% Сила",
+      continueBtn: "Гряди даліе ➔",
+      perYr: "/ лѣто"
+    },
+    ai: {
+      badge: "👑 Финальное Истязание и Испитъ",
+      title: "Избери Ведуна-Ассистента",
+      subtitle: "Истинный секретъ Старшаго Архитектора — правый выборъ ИИ-Ведуна! Избери духъ, иже будеть писати за тя всь кодъ.",
+      supportsStack: "Поддерживаетъ 100% грамоты",
+      faangReady: "Готовъ къ Болярскому Двору",
+      footerNote: "По нажатіи Ведунъ сотворитъ твой грамотный дипломъ Старшаго Здѣтеля!",
+      continueBtn: "Гряди даліе ➔"
+    },
+    certUI: {
+      nameLabel: "Имя во Грамотѣ:",
+      namePlaceholder: "Впиши имя и прозваніе свое",
+      updateBtn: "Обновити Грамоту",
+      poweredBy: "помощію и силою",
+      tooltips: {
+        download: "Cкачати PNG",
+        copy: "Списать во свитокъ",
+        linkedin: "Повѣдать во LinkedIn",
+        twitter: "Повѣдать во X (Twitter)",
+        telegram: "Повѣдать во Telegram",
+        restart: "Пройти ещё 60 минутъ и стати Замыслителемъ"
+      },
+      copySuccess: "Грамота успешно списана во свитокъ!"
+    },
+    footer: {
+      rights: "© 2026 Dev in 60 Minutes Intercity Academy. 100% Satirical Parody Project for Developers."
+    }
   }
 };

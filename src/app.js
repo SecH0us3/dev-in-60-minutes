@@ -24,7 +24,7 @@ class App {
     if (!code || typeof code !== 'string') return null;
     const clean = code.toLowerCase().trim().replace('#', '').replace('lang=', '');
     const shortCode = clean.split('-')[0].split('_')[0];
-    const supported = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt'];
+    const supported = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt', 'cu'];
     return supported.includes(shortCode) ? shortCode : null;
   }
 
@@ -104,6 +104,7 @@ class App {
       case 'pt': return '🇵🇹';
       case 'ur': return '🇵🇰';
       case 'tt': return '🟢';
+      case 'cu': return '📜';
       default: return '🌐';
     }
   }
@@ -210,7 +211,7 @@ class App {
   }
 
   toggleLanguage() {
-    const langOrder = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt'];
+    const langOrder = ['ru', 'en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'tt', 'cu'];
     const nextIdx = (langOrder.indexOf(this.currentLang) + 1) % langOrder.length;
     this.setLanguage(langOrder[nextIdx], true);
   }
@@ -334,7 +335,8 @@ class App {
       bn: 'bn-BD',
       pt: 'pt-PT',
       ur: 'ur-PK',
-      tt: 'tt-RU'
+      tt: 'tt-RU',
+      cu: 'ru-RU'
     };
     const locale = localeMap[this.currentLang] || 'en-US';
 
