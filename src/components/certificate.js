@@ -84,25 +84,60 @@ export class CertificateGenerator {
 
     const ctx = canvas.getContext('2d');
     const width = 2000;
-    const height = 1400;
-    canvas.width = width;
-    canvas.height = height;
 
     const { specTitle, skills, aiAssistant } = this.userData;
     const studentName = this.userName || 'Senior Developer';
 
-    // 1. Dark Luxury Background
+    // 1. Calculate Skill Text Line Wrapping
+    const maxWidth = width - 480;
+    ctx.font = '600 24px Inter, sans-serif';
+
+    const skillLines = [];
+    let currentLine = [];
+    let currentWidth = 0;
+
+    const allSkills = (skills && skills.length > 0) ? skills : ['Fullstack Architect', 'Microservices', 'Docker', 'PostgreSQL'];
+
+    for (const skill of allSkills) {
+      const bullet = currentLine.length > 0 ? '   •   ' : '';
+      const itemText = bullet + skill;
+      const itemWidth = ctx.measureText(itemText).width;
+
+      if (currentWidth + itemWidth > maxWidth && currentLine.length > 0) {
+        skillLines.push(currentLine.join('   •   '));
+        currentLine = [skill];
+        currentWidth = ctx.measureText(skill).width;
+      } else {
+        currentLine.push(skill);
+        currentWidth += itemWidth;
+      }
+    }
+    if (currentLine.length > 0) {
+      skillLines.push(currentLine.join('   •   '));
+    }
+
+    // 2. Dynamic Height Calculation
+    const skillLineHeight = 44;
+    const skillBoxHeight = 80 + (skillLines.length * skillLineHeight) + 20;
+    const baseTopHeight = 660;
+    const bottomSpace = 320;
+    const height = Math.max(1300, baseTopHeight + skillBoxHeight + bottomSpace);
+
+    canvas.width = width;
+    canvas.height = height;
+
+    // 3. Dark Luxury Background
     ctx.fillStyle = '#0e1511';
     ctx.fillRect(0, 0, width, height);
 
     // Subtle Radial Background Glow
-    const bgGlow = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, 800);
+    const bgGlow = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) / 2);
     bgGlow.addColorStop(0, 'rgba(78, 222, 163, 0.08)');
     bgGlow.addColorStop(1, 'rgba(14, 21, 17, 0)');
     ctx.fillStyle = bgGlow;
     ctx.fillRect(0, 0, width, height);
 
-    // 2. High-Polish Multi-Color Gradient Border
+    // 4. High-Polish Multi-Color Gradient Border
     const grad = ctx.createLinearGradient(0, 0, width, height);
     grad.addColorStop(0, '#4edea3');
     grad.addColorStop(0.5, '#3b82f6');
@@ -123,11 +158,11 @@ export class CertificateGenerator {
     ctx.fillRect(60, height - 90, 30, 30);
     ctx.fillRect(width - 90, height - 90, 30, 30);
 
-    // 3. Header Text
+    // 5. Header Text
     ctx.fillStyle = '#4edea3';
     ctx.font = 'bold 36px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('DEV IN 60 MINUTES INTERNATIONAL ACADEMY', width / 2, 160);
+    ctx.fillText('INTERNATIONAL ACADEMY OF SOFTWARE ENGINEERING', width / 2, 160);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 68px Inter, sans-serif';
@@ -137,63 +172,68 @@ export class CertificateGenerator {
     ctx.font = '500 28px Inter, sans-serif';
     ctx.fillText('THIS IS TO OFFICIALLY CERTIFY THAT', width / 2, 340);
 
-    // 4. Student Name
+    // 6. Student Name
     ctx.fillStyle = '#ffb95f';
     ctx.font = '900 76px Inter, sans-serif';
-    ctx.fillText(studentName.toUpperCase(), width / 2, 450);
+    ctx.fillText(studentName.toUpperCase(), width / 2, 440);
 
-    // 5. Seniority Title
+    // 7. Seniority Title
     ctx.fillStyle = '#dde4dd';
     ctx.font = '600 34px Inter, sans-serif';
-    ctx.fillText('HAS SUCCESSFULLY BECOME A SENIOR STAFF LEAD', width / 2, 550);
+    ctx.fillText('HAS SUCCESSFULLY BECOME A SENIOR STAFF LEAD', width / 2, 530);
 
     ctx.fillStyle = '#4edea3';
     ctx.font = '900 52px Inter, sans-serif';
-    ctx.fillText(`${specTitle.toUpperCase()} ARCHITECT`, width / 2, 630);
+    ctx.fillText(`${specTitle.toUpperCase()} ARCHITECT`, width / 2, 605);
 
     ctx.fillStyle = '#bbcabf';
-    ctx.font = '400 26px Inter, sans-serif';
-    ctx.fillText('IN LITERALLY 60 MINUTES OF INTENSIVE DEV WORK', width / 2, 690);
+    ctx.font = '400 24px Inter, sans-serif';
+    ctx.fillText('OFFICIALLY VERIFIED AND CERTIFIED BY THE BOARD OF DIRECTORS', width / 2, 655);
 
-    // 6. Mastered Skills Box
+    // 8. Mastered Skills Container Box
+    const skillBoxY = 690;
     ctx.fillStyle = '#161d19';
-    ctx.fillRect(200, 740, width - 400, 260);
+    ctx.fillRect(200, skillBoxY, width - 400, skillBoxHeight);
     ctx.strokeStyle = 'rgba(78, 222, 163, 0.4)';
     ctx.lineWidth = 2;
-    ctx.strokeRect(200, 740, width - 400, 260);
+    ctx.strokeRect(200, skillBoxY, width - 400, skillBoxHeight);
 
     ctx.fillStyle = '#4edea3';
     ctx.font = 'bold 24px Inter, sans-serif';
-    ctx.fillText('VERIFIED MASTERED TECH STACK & ARCHITECTURE:', width / 2, 785);
+    ctx.fillText('VERIFIED MASTERED TECH STACK & ARCHITECTURE:', width / 2, skillBoxY + 45);
 
     ctx.fillStyle = '#dde4dd';
     ctx.font = '600 24px Inter, sans-serif';
-    const displaySkills = skills.length > 0 ? skills.slice(0, 10).join('   •   ') : 'Fullstack  •  Microservices  •  Docker  •  PostgreSQL';
-    ctx.fillText(displaySkills, width / 2, 855);
+    skillLines.forEach((lineText, idx) => {
+      ctx.fillText(lineText, width / 2, skillBoxY + 95 + (idx * skillLineHeight));
+    });
 
-    // 7. AI Co-Pilot Badge
+    // 9. AI Co-Pilot Badge
     const aiName = aiAssistant ? aiAssistant.name : 'Google Antigravity';
+    const aiBadgeY = skillBoxY + skillBoxHeight + 50;
+
     ctx.fillStyle = '#3b82f6';
     ctx.font = 'bold 30px Inter, sans-serif';
-    ctx.fillText(`POWERED BY AI CO-PILOT: ${aiName.toUpperCase()}`, width / 2, 945);
+    ctx.fillText(`POWERED BY AI CO-PILOT: ${aiName.toUpperCase()}`, width / 2, aiBadgeY);
 
-    // 8. Bottom Stamp & Verification Data
-    const certId = `CERT-60MIN-${Math.floor(100000 + Math.random() * 900000)}`;
+    // 10. Bottom Stamp & Verification Data
+    const certId = `CERT-SENIOR-${Math.floor(100000 + Math.random() * 900000)}`;
     const dateStr = new Date().toLocaleDateString('ru-RU');
+    const footerY = height - 100;
 
     ctx.fillStyle = '#bbcabf';
     ctx.font = '22px Inter, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`ID: ${certId}`, 120, 1260);
-    ctx.fillText(`DATE: ${dateStr}`, 120, 1295);
+    ctx.fillText(`ID: ${certId}`, 120, footerY - 20);
+    ctx.fillText(`DATE: ${dateStr}`, 120, footerY + 15);
 
     ctx.textAlign = 'right';
-    ctx.fillText('VERIFIED BY: DEV IN 60 MINS BOARD', width - 120, 1260);
-    ctx.fillText('STATUS: 100% FAANG READY', width - 120, 1295);
+    ctx.fillText('VERIFIED BY: GLOBAL SOFTWARE ACADEMY BOARD', width - 120, footerY - 20);
+    ctx.fillText('STATUS: 100% FAANG READY', width - 120, footerY + 15);
 
     // Golden Official Seal Badge (Center Bottom)
     ctx.beginPath();
-    ctx.arc(width / 2, 1240, 55, 0, Math.PI * 2);
+    ctx.arc(width / 2, footerY, 55, 0, Math.PI * 2);
     ctx.fillStyle = '#ffb95f';
     ctx.fill();
     ctx.strokeStyle = '#ffffff';
@@ -203,8 +243,8 @@ export class CertificateGenerator {
     ctx.fillStyle = '#003824';
     ctx.font = '900 18px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('OFFICIAL', width / 2, 1235);
-    ctx.fillText('VERIFIED', width / 2, 1255);
+    ctx.fillText('OFFICIAL', width / 2, footerY - 5);
+    ctx.fillText('VERIFIED', width / 2, footerY + 15);
   }
 
   attachEvents() {
